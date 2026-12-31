@@ -1,6 +1,6 @@
 <?php
 /**
- * AJAX handlers for Tools → Image Converter.
+ * AJAX handlers for Tools > Menagerie Image Converter.
  *
  * @package Menagerie
  */
@@ -35,7 +35,7 @@ final class ImageConverterAjax {
 	public function ajax_start(): void {
 		$this->guard();
 
-		$target = isset($_POST['target']) && is_string($_POST['target']) ? sanitize_key((string) wp_unslash($_POST['target'])) : '';
+		$target = isset($_POST['target']) && is_string($_POST['target']) ? sanitize_key((string) wp_unslash($_POST['target'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$mime   = $this->encoder->mime_for_target($target);
 		if ($mime === null) {
 			wp_send_json_error(
@@ -76,10 +76,10 @@ final class ImageConverterAjax {
 			wp_raise_memory_limit('image');
 		}
 		if (function_exists('set_time_limit')) {
-			@set_time_limit(120);
+			@set_time_limit(120); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 		}
 
-		$target = isset($_POST['target']) && is_string($_POST['target']) ? sanitize_key((string) wp_unslash($_POST['target'])) : '';
+		$target = isset($_POST['target']) && is_string($_POST['target']) ? sanitize_key((string) wp_unslash($_POST['target'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$mime   = $this->encoder->mime_for_target($target);
 		if ($mime === null) {
 			wp_send_json_error(
@@ -101,7 +101,7 @@ final class ImageConverterAjax {
 			);
 		}
 
-		$offset = isset($_POST['offset']) && is_scalar($_POST['offset']) ? max(0, (int) $_POST['offset']) : 0;
+		$offset = isset($_POST['offset']) ? absint(wp_unslash($_POST['offset'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$batch  = $this->query_image_attachment_batch($offset, self::BATCH_SIZE);
 		$ids    = $batch['ids'];
 		$total  = $batch['total'];
@@ -158,7 +158,7 @@ final class ImageConverterAjax {
 	}
 
 	private function guard(): void {
-		if (! current_user_can(ImageConverterPage::CAPABILITY)) {
+		if (! current_user_can(ToolsPage::CAPABILITY)) {
 			wp_send_json_error(
 				[ 'message' => __( 'You are not allowed to convert images.', 'menagerie' ) ],
 				403

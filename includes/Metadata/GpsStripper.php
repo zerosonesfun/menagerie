@@ -120,7 +120,7 @@ final class GpsStripper {
 	 * @return array{status: 'clean'|'failed'|'unverified', error: string}
 	 */
 	public function strip_file(string $path): array {
-		if ($path === '' || ! is_readable($path) || ! is_writable($path)) {
+		if ($path === '' || ! is_readable($path) || ! is_writable($path)) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable
 			return [
 				'status' => 'unverified',
 				'error'  => 'Image file is not writable.',
@@ -143,14 +143,14 @@ final class GpsStripper {
 		if ($result['bytes'] !== $bytes) {
 			$tmp = $path . '.menagerie-gps';
 			if (file_put_contents($tmp, $result['bytes']) === false) {
-				@unlink($tmp);
+				wp_delete_file($tmp);
 				return [
 					'status' => 'failed',
 					'error'  => 'Cleaned image could not be written.',
 				];
 			}
-			if (! @rename($tmp, $path)) {
-				@unlink($tmp);
+			if (! @rename($tmp, $path)) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
+				wp_delete_file($tmp);
 				return [
 					'status' => 'failed',
 					'error'  => 'Cleaned image could not replace the original write.',
@@ -207,26 +207,26 @@ final class GpsStripper {
 		file_put_contents($tmp_in, $bytes);
 		$editor = wp_get_image_editor($tmp_in);
 		if (is_wp_error($editor) || ! $editor->supports_mime_type($mime)) {
-			@unlink($tmp_in);
-			@unlink($tmp_out);
+			wp_delete_file($tmp_in);
+			wp_delete_file($tmp_out);
 			return null;
 		}
 		if (method_exists($editor, 'maybe_exif_rotate')) {
 			$editor->maybe_exif_rotate();
 		}
 		$saved = $editor->save($tmp_out, $mime);
-		@unlink($tmp_in);
+		wp_delete_file($tmp_in);
 		if (is_wp_error($saved)) {
-			@unlink($tmp_out);
+			wp_delete_file($tmp_out);
 			return null;
 		}
 		$out_path = isset($saved['path']) ? (string) $saved['path'] : $tmp_out;
 		$encoded  = is_readable($out_path) ? file_get_contents($out_path) : false;
 		if ($out_path !== $tmp_out && is_file($out_path)) {
-			@unlink($out_path);
+			wp_delete_file($out_path);
 		}
 		if (is_file($tmp_out)) {
-			@unlink($tmp_out);
+			wp_delete_file($tmp_out);
 		}
 		if (! is_string($encoded) || $encoded === '') {
 			return null;

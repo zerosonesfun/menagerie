@@ -29,7 +29,6 @@ final class AttachmentMetadata {
 		add_filter('attachment_fields_to_edit', [$this, 'fields_to_edit'], 20, 2);
 		add_filter('media_row_actions', [$this, 'row_actions'], 20, 2);
 		add_action('wp_ajax_' . self::AJAX_ACTION, [$this, 'ajax_read']);
-		add_action('add_meta_boxes_attachment', [$this, 'add_meta_box']);
 	}
 
 	/**
@@ -68,33 +67,13 @@ final class AttachmentMetadata {
 		return $actions;
 	}
 
-	public function add_meta_box(): void {
-		add_meta_box(
-			'menagerie-attachment-metadata',
-			__('Menagerie image metadata', 'menagerie'),
-			[$this, 'render_meta_box'],
-			'attachment',
-			'normal',
-			'default'
-		);
-	}
-
-	public function render_meta_box(\WP_Post $post): void {
-		if (! wp_attachment_is_image($post->ID) || ! current_user_can('edit_post', $post->ID)) {
-			echo '<p>' . esc_html__('Metadata is available for image attachments.', 'menagerie') . '</p>';
-			return;
-		}
-		echo $this->button_html((int) $post->ID); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<div class="menagerie-metadata-panel" hidden></div>';
-	}
-
 	public function ajax_read(): void {
 		if (! current_user_can('upload_files')) {
 			wp_send_json_error([ 'message' => __('You cannot view this metadata.', 'menagerie') ], 403);
 		}
 		check_ajax_referer(self::NONCE_ACTION, 'nonce');
 
-		$attachment_id = isset($_POST['attachment_id']) && is_scalar($_POST['attachment_id']) ? (int) $_POST['attachment_id'] : 0;
+		$attachment_id = isset($_POST['attachment_id']) ? absint(wp_unslash($_POST['attachment_id'])) : 0;
 		if ($attachment_id <= 0 || ! current_user_can('edit_post', $attachment_id) || ! wp_attachment_is_image($attachment_id)) {
 			wp_send_json_error([ 'message' => __('Image not found.', 'menagerie') ], 404);
 		}

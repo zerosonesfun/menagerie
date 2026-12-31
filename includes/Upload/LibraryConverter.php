@@ -161,7 +161,7 @@ final class LibraryConverter {
 
 		if (! $this->privacy->process_file($new_path)) {
 			if ($new_path !== $path && is_file($new_path)) {
-				@unlink($new_path);
+				wp_delete_file($new_path);
 			}
 			return [
 				'status'  => 'failed',
@@ -175,7 +175,7 @@ final class LibraryConverter {
 
 		if (! $force && ! empty($settings['convert_when_useful']) && $new_size >= $original_bytes) {
 			if ($new_path !== $path && is_file($new_path)) {
-				@unlink($new_path);
+				wp_delete_file($new_path);
 			}
 
 			// Fill a missing companion when the library file is already modern.
@@ -212,7 +212,7 @@ final class LibraryConverter {
 				$this->encoder->delete_intermediate_files($new_path, $new_metadata);
 			}
 			if ($new_path !== $path && is_file($new_path)) {
-				@unlink($new_path);
+				wp_delete_file($new_path);
 			}
 
 			return [
@@ -224,7 +224,7 @@ final class LibraryConverter {
 		$this->encoder->delete_intermediate_files($path, $old_metadata);
 
 		if ($new_path !== $path && is_file($path)) {
-			@unlink($path);
+			wp_delete_file($path);
 		}
 
 		/*

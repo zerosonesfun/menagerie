@@ -103,14 +103,14 @@ final class CacheStore {
 		if ($path === null) {
 			return null;
 		}
-		$fh = @fopen($path, 'c');
+		$fh = @fopen($path, 'c'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ($fh === false) {
 			return null;
 		}
 		$deadline = microtime(true) + 3.0;
 		while (! flock($fh, LOCK_EX | LOCK_NB)) {
 			if (microtime(true) >= $deadline) {
-				fclose($fh);
+				fclose($fh); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 				return null;
 			}
 			usleep(50000);
@@ -123,10 +123,10 @@ final class CacheStore {
 	 */
 	public function release_lock($fh, string $key): void {
 		flock($fh, LOCK_UN);
-		fclose($fh);
+		fclose($fh); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		$lock = $this->lock_path($key);
 		if (is_string($lock) && is_file($lock)) {
-			@unlink($lock);
+			wp_delete_file($lock);
 		}
 	}
 
@@ -146,15 +146,15 @@ final class CacheStore {
 		}
 		$tmp = $dest . '.' . bin2hex(random_bytes(4)) . '.tmp';
 		if (file_put_contents($tmp, $bytes) === false) {
-			@unlink($tmp);
+			wp_delete_file($tmp);
 			return false;
 		}
 		if (! $this->is_valid_file($tmp)) {
-			@unlink($tmp);
+			wp_delete_file($tmp);
 			return false;
 		}
-		if (! @rename($tmp, $dest)) {
-			@unlink($tmp);
+		if (! @rename($tmp, $dest)) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
+			wp_delete_file($tmp);
 			return false;
 		}
 		return $this->is_valid_file($dest);
@@ -411,18 +411,18 @@ final class CacheStore {
 		if (! is_file($lock)) {
 			return false;
 		}
-		$fh = @fopen($lock, 'c');
+		$fh = @fopen($lock, 'c'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ($fh === false) {
 			return true;
 		}
 		$acquired = flock($fh, LOCK_EX | LOCK_NB);
 		if (! $acquired) {
-			fclose($fh);
+			fclose($fh); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 			return true;
 		}
 		flock($fh, LOCK_UN);
-		fclose($fh);
-		@unlink($lock);
+		fclose($fh); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+		wp_delete_file($lock);
 		return false;
 	}
 
@@ -430,7 +430,7 @@ final class CacheStore {
 	 * @param callable(): void $callback
 	 */
 	private function with_file_lock(string $path, callable $callback): void {
-		$fh = @fopen($path, 'c+');
+		$fh = @fopen($path, 'c+'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ($fh === false) {
 			$callback();
 			return;
@@ -440,7 +440,7 @@ final class CacheStore {
 			$callback();
 		} finally {
 			flock($fh, LOCK_UN);
-			fclose($fh);
+			fclose($fh); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		}
 	}
 
@@ -520,7 +520,7 @@ final class CacheStore {
 
 	private function delete_file(string $path): void {
 		if (is_file($path) && $this->path_is_inside_cache($path)) {
-			@unlink($path);
+			wp_delete_file($path);
 		}
 	}
 
@@ -544,7 +544,7 @@ final class CacheStore {
 			}
 		}
 		if ($remove_self) {
-			@rmdir($dir);
+			@rmdir($dir); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
 		}
 	}
 }

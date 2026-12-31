@@ -19,7 +19,8 @@ final class I18n {
 	 * translation is needed. Safe on init for WordPress 6.7+.
 	 */
 	public function load(): void {
-		load_plugin_textdomain(
+		// Bundled translations live in /languages, including GitHub installs.
+		load_plugin_textdomain( // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
 			'menagerie',
 			false,
 			dirname(MENAGERIE_BASENAME) . '/languages'

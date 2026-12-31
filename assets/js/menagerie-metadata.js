@@ -7,70 +7,93 @@
 		return value == null ? '' : String(value);
 	}
 
-	function statusLabel(status, hasLocation) {
-		if (status === 'clean') {
-			return cfg.strings && cfg.strings.clean ? cfg.strings.clean : 'GPS removed and verified.';
-		}
-		if (status === 'failed' || status === 'unverified' || status === 'quarantined') {
-			return cfg.strings && cfg.strings.failed ? cfg.strings.failed : 'GPS could not be verified as removed.';
-		}
-		if (hasLocation) {
-			return cfg.strings && cfg.strings.present ? cfg.strings.present : 'This file still contains location metadata.';
-		}
-		return cfg.strings && cfg.strings.none ? cfg.strings.none : 'No location metadata found in this file.';
+	function stringOr(key, fallback) {
+		return cfg.strings && cfg.strings[key] ? cfg.strings[key] : fallback;
 	}
 
-	function renderGroup(title, rows) {
-		var html = '<h3>' + title + '</h3>';
-		if (!rows || !rows.length) {
-			html += '<p class="menagerie-metadata-empty">' + text(cfg.strings && cfg.strings.empty ? cfg.strings.empty : 'None') + '</p>';
-			return html;
+	function statusLabel(status, hasLocation) {
+		if (status === 'clean') {
+			return stringOr('clean', 'GPS removed and verified.');
 		}
-		html += '<table class="widefat striped"><tbody>';
+		if (status === 'failed' || status === 'unverified' || status === 'quarantined') {
+			return stringOr('failed', 'GPS could not be verified as removed.');
+		}
+		if (hasLocation) {
+			return stringOr('present', 'This file still contains location metadata.');
+		}
+		return stringOr('none', 'No location metadata found in this file.');
+	}
+
+	function appendGroup(panel, title, rows) {
+		var heading = document.createElement('h3');
+		heading.textContent = title;
+		panel.appendChild(heading);
+
+		if (!rows || !rows.length) {
+			var empty = document.createElement('p');
+			empty.className = 'menagerie-metadata-empty';
+			empty.textContent = stringOr('empty', 'None');
+			panel.appendChild(empty);
+			return;
+		}
+
+		var table = document.createElement('table');
+		table.className = 'widefat striped';
+		var tbody = document.createElement('tbody');
 		rows.forEach(function (row) {
-			html += '<tr' + (row.gps ? ' class="menagerie-metadata-gps"' : '') + '><th scope="row"></th><td></td></tr>';
-		});
-		html += '</tbody></table>';
-		var wrap = document.createElement('div');
-		wrap.innerHTML = html;
-		var trs = wrap.querySelectorAll('tr');
-		rows.forEach(function (row, index) {
-			if (!trs[index]) {
-				return;
+			var tr = document.createElement('tr');
+			if (row && row.gps) {
+				tr.className = 'menagerie-metadata-gps';
 			}
-			trs[index].querySelector('th').textContent = text(row.name);
-			trs[index].querySelector('td').textContent = text(row.value);
+			var th = document.createElement('th');
+			th.scope = 'row';
+			th.textContent = text(row && row.name);
+			var td = document.createElement('td');
+			td.textContent = text(row && row.value);
+			tr.appendChild(th);
+			tr.appendChild(td);
+			tbody.appendChild(tr);
 		});
-		return wrap.innerHTML;
+		table.appendChild(tbody);
+		panel.appendChild(table);
+	}
+
+	function appendError(panel, message) {
+		var error = document.createElement('p');
+		error.className = 'menagerie-metadata-error';
+		error.textContent = text(message);
+		panel.appendChild(error);
 	}
 
 	function render(panel, data) {
-		var html = '<p><strong>' + text(cfg.strings && cfg.strings.status ? cfg.strings.status : 'Privacy status') + ':</strong> ' + statusLabel(data.gpsStatus, data.hasLocation) + '</p>';
+		panel.textContent = '';
+
+		var status = document.createElement('p');
+		var strong = document.createElement('strong');
+		strong.textContent = stringOr('status', 'Privacy status') + ':';
+		status.appendChild(strong);
+		status.appendChild(document.createTextNode(' ' + statusLabel(data.gpsStatus, data.hasLocation)));
+		panel.appendChild(status);
+
 		if (data.gpsError) {
-			html += '<p class="menagerie-metadata-error"></p>';
+			appendError(panel, data.gpsError);
 		}
 		if (!data.readable) {
-			html += '<p class="menagerie-metadata-error"></p>';
+			appendError(panel, data.error || stringOr('unreadable', 'Metadata could not be read.'));
 		}
-		html += '<p>' + text(data.format) + ' · ' + text(data.width) + '×' + text(data.height) + '</p>';
-		html += renderGroup('EXIF', data.exif);
-		html += renderGroup('XMP', data.xmp);
-		html += renderGroup('IPTC', data.iptc);
-		panel.innerHTML = html;
-		var errors = panel.querySelectorAll('.menagerie-metadata-error');
-		var errorIndex = 0;
-		if (data.gpsError && errors[errorIndex]) {
-			errors[errorIndex].textContent = text(data.gpsError);
-			errorIndex += 1;
-		}
-		if (!data.readable && errors[errorIndex]) {
-			errors[errorIndex].textContent = text(data.error || (cfg.strings && cfg.strings.unreadable) || 'Metadata could not be read.');
-		}
+
+		var facts = document.createElement('p');
+		facts.textContent = text(data.format) + ' · ' + text(data.width) + '×' + text(data.height);
+		panel.appendChild(facts);
+
+		appendGroup(panel, 'EXIF', data.exif);
+		appendGroup(panel, 'XMP', data.xmp);
+		appendGroup(panel, 'IPTC', data.iptc);
 		panel.hidden = false;
 	}
 
 	function panelFor(button) {
-		var host = button.closest('.compat-field-menagerie_metadata, .menagerie-metadata-box, td, .media-modal');
+		var host = button.closest('.compat-field-menagerie_metadata, td, .media-modal');
 		var panel = host ? host.querySelector('.menagerie-metadata-panel') : null;
 		if (panel) {
 			return panel;
@@ -89,7 +112,7 @@
 		}
 		var panel = panelFor(button);
 		panel.hidden = false;
-		panel.textContent = cfg.strings && cfg.strings.loading ? cfg.strings.loading : 'Loading metadata…';
+		panel.textContent = stringOr('loading', 'Loading metadata…');
 
 		var body = new window.FormData();
 		body.append('action', 'menagerie_attachment_metadata');
@@ -104,12 +127,12 @@
 			return response.json();
 		}).then(function (payload) {
 			if (!payload || !payload.success || !payload.data) {
-				panel.textContent = cfg.strings && cfg.strings.error ? cfg.strings.error : 'Metadata could not be loaded.';
+				panel.textContent = stringOr('error', 'Metadata could not be loaded.');
 				return;
 			}
 			render(panel, payload.data);
 		}).catch(function () {
-			panel.textContent = cfg.strings && cfg.strings.error ? cfg.strings.error : 'Metadata could not be loaded.';
+			panel.textContent = stringOr('error', 'Metadata could not be loaded.');
 		});
 	}
 

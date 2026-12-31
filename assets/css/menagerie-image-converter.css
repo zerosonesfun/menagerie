@@ -1,10 +1,20 @@
 /**
- * Menagerie - Tools → Image Converter.
+ * Menagerie - Tools > Menagerie.
  *
  * @package Menagerie
  */
 
-.menagerie-converter-wrap .menagerie-converter-form {
+.menagerie-tools-wrap .nav-tab-wrapper {
+	margin-bottom: 1.25rem;
+}
+
+.menagerie-converter-wrap,
+.menagerie-cleanup-wrap {
+	margin-top: 1rem;
+}
+
+.menagerie-converter-wrap .menagerie-converter-form,
+.menagerie-cleanup-wrap .menagerie-cleanup-form {
 	max-width: 36rem;
 	margin-bottom: 1.5rem;
 }

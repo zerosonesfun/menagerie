@@ -707,13 +707,22 @@ final class OpenGraph {
 			return 0;
 		}
 
+		$cache_key = 'attached_file_' . md5($relative);
+		$cached    = wp_cache_get($cache_key, 'menagerie');
+		if ($cached !== false) {
+			return (int) $cached;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
 		$id = (int) $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1",
 				$relative
 			)
 		);
-		return $id > 0 ? $id : 0;
+		$id = $id > 0 ? $id : 0;
+		wp_cache_set($cache_key, $id, 'menagerie', HOUR_IN_SECONDS);
+		return $id;
 	}
 
 	/**

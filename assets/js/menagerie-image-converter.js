@@ -1,5 +1,5 @@
 /**
- * Menagerie - Tools → Image Converter (batched AJAX).
+ * Menagerie - Tools > Menagerie Image Converter (batched AJAX).
  *
  * @package Menagerie
  */

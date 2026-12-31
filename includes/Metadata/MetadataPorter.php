@@ -24,7 +24,7 @@ final class MetadataPorter {
 	}
 
 	public function copy_file(string $source_path, string $dest_path, bool $strip_location): bool {
-		if (! is_readable($source_path) || ! is_readable($dest_path) || ! is_writable($dest_path)) {
+		if (! is_readable($source_path) || ! is_readable($dest_path) || ! is_writable($dest_path)) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable
 			return false;
 		}
 		$source = file_get_contents($source_path);

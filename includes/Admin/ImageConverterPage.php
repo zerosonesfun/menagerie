@@ -1,6 +1,6 @@
 <?php
 /**
- * Tools → Image Converter admin screen.
+ * Image Converter tab on Tools > Menagerie.
  *
  * @package Menagerie
  */
@@ -16,26 +16,14 @@ if (! defined('ABSPATH')) {
 }
 
 final class ImageConverterPage {
-	public const SLUG = 'menagerie-image-converter';
-
-	public const CAPABILITY = 'manage_options';
+	public const CAPABILITY = ToolsPage::CAPABILITY;
 
 	public function __construct(
 		private ImageEncoder $encoder
 	) {
 	}
 
-	public function register(): void {
-		add_management_page(
-			__('Image Converter', 'menagerie'),
-			__('Image Converter', 'menagerie'),
-			self::CAPABILITY,
-			self::SLUG,
-			[$this, 'render_page']
-		);
-	}
-
-	public function render_page(): void {
+	public function render_converter(): void {
 		if (! current_user_can(self::CAPABILITY)) {
 			return;
 		}
@@ -63,10 +51,10 @@ final class ImageConverterPage {
 			],
 		];
 
-		echo '<div class="wrap menagerie-converter-wrap">';
-		echo '<h1>' . esc_html__('Image Converter', 'menagerie') . '</h1>';
+		echo '<div class="menagerie-converter-wrap">';
+		echo '<h2>' . esc_html__('Image Converter', 'menagerie') . '</h2>';
 		echo '<p class="description">' . esc_html__(
-			'Convert existing Media Library images to one format. Converter quality and “Convert when useful” follow Settings → Menagerie. GIF and SVG files are skipped. JPEG flattens transparency. When JPEG companion is enabled, AVIF/WebP conversions also generate JPEG companions (full and sized when enabled) as public files, not Media Library items. Images already in the target format are skipped.',
+			'Convert existing Media Library images to one format. Converter quality and "Convert when useful" follow Settings > Menagerie. GIF and SVG files are skipped. JPEG flattens transparency. When JPEG companion is enabled, AVIF/WebP conversions also generate JPEG companions (full and sized when enabled) as public files, not Media Library items. Images already in the target format are skipped.',
 			'menagerie'
 		) . '</p>';
 
@@ -87,7 +75,7 @@ final class ImageConverterPage {
 			echo esc_html(
 				sprintf(
 					/* translators: %s: comma-separated format names */
-					__('This host cannot encode: %s. Those options are disabled. Check Tools → Site Health → Info → Media handling.', 'menagerie'),
+					__('This host cannot encode: %s. Those options are disabled. Check Tools > Site Health > Info > Media handling.', 'menagerie'),
 					implode(', ', $names)
 				)
 			);

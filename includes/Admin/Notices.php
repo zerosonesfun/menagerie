@@ -37,7 +37,7 @@ final class Notices {
 		}
 
 		$screen = function_exists('get_current_screen') ? get_current_screen() : null;
-		if (! $screen || ! in_array($screen->id, [ 'settings_page_menagerie', 'tools_page_menagerie-image-converter' ], true)) {
+		if (! $screen || ! in_array($screen->id, [ 'settings_page_menagerie', 'tools_page_menagerie' ], true)) {
 			return;
 		}
 
@@ -51,7 +51,7 @@ final class Notices {
 			if (! $this->encoder->supports_output_mime($mime)) {
 				$problems[] = sprintf(
 					/* translators: %s: format name (AVIF or WebP) */
-					__('Upload output is set to %s, but this server cannot encode that format. Chrome/Edge with client-side media processing can still convert in the browser; other browsers fall back to the server and may leave JPEG/PNG unchanged. Check Tools → Site Health → Info → Media handling.', 'menagerie'),
+					__('Upload output is set to %s, but this server cannot encode that format. Chrome/Edge with client-side media processing can still convert in the browser; other browsers fall back to the server and may leave JPEG/PNG unchanged. Check Tools > Site Health > Info > Media handling.', 'menagerie'),
 					$label
 				);
 			}
@@ -74,7 +74,7 @@ final class Notices {
 		if ($cannot_decode !== [] && ! empty($settings['jpeg_companion'])) {
 			$problems[] = sprintf(
 				/* translators: %s: comma-separated format names */
-				__('This server may not decode %s. JPEG companions for those uploads may fail. Check Tools → Site Health → Info → Media handling.', 'menagerie'),
+				__('This server may not decode %s. JPEG companions for those uploads may fail. Check Tools > Site Health > Info > Media handling.', 'menagerie'),
 				implode(', ', $cannot_decode)
 			);
 		}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Create a distributable zip for manual / GitHub releases.
+# Create a distributable zip for manual, GitHub, or WordPress.org submission.
 #
-# - Zip filename includes the version: menagerie-3.2.0.zip
+# - Zip filename includes the version: menagerie-3.2.1.zip
 # - Folder inside the zip is always "menagerie" (never versioned) so WordPress
 #   updates replace the same plugin directory and keep working.
 set -euo pipefail
@@ -33,17 +33,27 @@ if command -v rsync >/dev/null 2>&1; then
 	rsync -a \
 		--exclude 'node_modules' \
 		--exclude '.git' \
+		--exclude '.gitignore' \
+		--exclude '.gitkeep' \
 		--exclude '.DS_Store' \
+		--exclude '.*' \
 		--exclude '*.zip' \
+		--exclude 'package.json' \
 		--exclude 'package-lock.json' \
+		--exclude 'scripts' \
 		--exclude 'src' \
 		"${PLUGIN_ROOT}/" "${STAGE}/${SLUG}/"
 else
 	tar -C "$PLUGIN_ROOT" \
 		--exclude=node_modules \
 		--exclude=.git \
+		--exclude=.gitignore \
+		--exclude=.gitkeep \
 		--exclude=.DS_Store \
+		--exclude=.* \
+		--exclude=package.json \
 		--exclude=package-lock.json \
+		--exclude=scripts \
 		--exclude=src \
 		-cf - . | tar -C "${STAGE}/${SLUG}" -xf -
 fi
@@ -51,7 +61,7 @@ fi
 rm -f "$OUT"
 (
 	cd "$STAGE"
-	zip -r "$OUT" "$SLUG" -x "*.DS_Store"
+	zip -r "$OUT" "$SLUG" -x "*.DS_Store" -x "*.zip"
 )
 
 echo "Created: $OUT"

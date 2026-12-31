@@ -83,7 +83,7 @@ final class DeliveryEndpoint {
 			return;
 		}
 
-		$uri  = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '';
+		$uri  = isset($_SERVER['REQUEST_URI']) ? sanitize_text_field(wp_unslash((string) $_SERVER['REQUEST_URI'])) : '';
 		$path = wp_parse_url($uri, PHP_URL_PATH);
 		if (! is_string($path) || $path === '') {
 			return;
@@ -313,7 +313,8 @@ final class DeliveryEndpoint {
 			exit;
 		}
 		$size = @filesize($path);
-		header('Content-Type: ' . $mime);
+		$safe_mime = sanitize_mime_type($mime);
+		header('Content-Type: ' . ( $safe_mime !== '' ? $safe_mime : 'application/octet-stream' ));
 		header('X-Content-Type-Options: nosniff');
 		if ($immutable) {
 			header('Cache-Control: public, max-age=31536000, immutable');
@@ -326,8 +327,9 @@ final class DeliveryEndpoint {
 		if ($size !== false) {
 			header('Content-Length: ' . (string) $size);
 		}
-		if (strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')) !== 'HEAD') {
-			readfile($path);
+		$method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper(sanitize_text_field(wp_unslash((string) $_SERVER['REQUEST_METHOD']))) : 'GET';
+		if ($method !== 'HEAD') {
+			readfile($path); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
 		}
 		exit;
 	}

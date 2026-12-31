@@ -111,7 +111,7 @@ add(
 	ja="画像コンバーター",
 )
 add(
-	"Convert existing Media Library images to one format. Converter quality and “Convert when useful” follow Settings → Menagerie. GIF and SVG files are skipped. JPEG flattens transparency. When JPEG companion is enabled, AVIF/WebP conversions also generate JPEG companions (full and sized when enabled) as public files, not Media Library items. Images already in the target format are skipped.",
+	'Convert existing Media Library images to one format. Converter quality and "Convert when useful" follow Settings > Menagerie. GIF and SVG files are skipped. JPEG flattens transparency. When JPEG companion is enabled, AVIF/WebP conversions also generate JPEG companions (full and sized when enabled) as public files, not Media Library items. Images already in the target format are skipped.',
 	es_ES="Convierte las imágenes existentes de la biblioteca de medios a un solo formato. La calidad del convertidor y “Convertir cuando sea útil” siguen Ajustes → Menagerie. Los archivos GIF y SVG se omiten. JPEG aplana la transparencia. Cuando el compañero JPEG está activado, las conversiones AVIF/WebP también generan compañeros JPEG (completos y por tamaño si está activado) como archivos públicos, no como elementos de la biblioteca de medios. Las imágenes que ya están en el formato de destino se omiten.",
 	fr_FR="Convertit les images existantes de la médiathèque vers un format unique. La qualité du convertisseur et « Convertir si utile » suivent Réglages → Menagerie. Les fichiers GIF et SVG sont ignorés. Le JPEG aplatit la transparence. Lorsque le compagnon JPEG est activé, les conversions AVIF/WebP génèrent aussi des compagnons JPEG (plein format et tailles si activé) en fichiers publics, pas en éléments de la médiathèque. Les images déjà au format cible sont ignorées.",
 	de_DE="Konvertiert vorhandene Mediathek-Bilder in ein Format. Konverterqualität und „Nur konvertieren, wenn sinnvoll“ folgen Einstellungen → Menagerie. GIF- und SVG-Dateien werden übersprungen. JPEG flacht Transparenz ab. Wenn der JPEG-Begleiter aktiviert ist, erzeugen AVIF/WebP-Konvertierungen auch JPEG-Begleiter (voll und in Zwischengrößen, falls aktiviert) als öffentliche Dateien, nicht als Mediathek-Einträge. Bilder, die bereits im Zielformat vorliegen, werden übersprungen.",
@@ -121,7 +121,7 @@ add(
 	ja="メディアライブラリの既存画像を1つの形式に変換します。変換品質と「有用な場合に変換」は 設定 → Menagerie に従います。GIF と SVG はスキップされます。JPEG は透明度を平坦化します。JPEG コンパニオンが有効な場合、AVIF/WebP 変換では JPEG コンパニオン（フルおよび有効時は各サイズ）もメディアライブラリ項目ではなく公開ファイルとして生成されます。すでに変換先形式の画像はスキップされます。",
 )
 add(
-	"This host cannot encode: %s. Those options are disabled. Check Tools → Site Health → Info → Media handling.",
+	"This host cannot encode: %s. Those options are disabled. Check Tools > Site Health > Info > Media handling.",
 	es_ES="Este servidor no puede codificar: %s. Esas opciones están desactivadas. Revisa Herramientas → Salud del sitio → Información → Gestión de medios.",
 	fr_FR="Cet hébergeur ne peut pas encoder : %s. Ces options sont désactivées. Vérifiez Outils → Santé du site → Infos → Gestion des médias.",
 	de_DE="Dieser Host kann nicht kodieren: %s. Diese Optionen sind deaktiviert. Prüfen Sie Werkzeuge → Website-Zustand → Info → Medienverarbeitung.",
@@ -161,7 +161,7 @@ add(
 	ja="このホストでは変換可能な形式がありません。",
 )
 add(
-	"Upload output is set to %s, but this server cannot encode that format. Chrome/Edge with client-side media processing can still convert in the browser; other browsers fall back to the server and may leave JPEG/PNG unchanged. Check Tools → Site Health → Info → Media handling.",
+	"Upload output is set to %s, but this server cannot encode that format. Chrome/Edge with client-side media processing can still convert in the browser; other browsers fall back to the server and may leave JPEG/PNG unchanged. Check Tools > Site Health > Info > Media handling.",
 	es_ES="La salida de subida está configurada en %s, pero este servidor no puede codificar ese formato. Chrome/Edge con procesamiento de medios en el cliente aún pueden convertir en el navegador; otros navegadores recurren al servidor y pueden dejar JPEG/PNG sin cambios. Revisa Herramientas → Salud del sitio → Información → Gestión de medios.",
 	fr_FR="La sortie d’envoi est réglée sur %s, mais ce serveur ne peut pas encoder ce format. Chrome/Edge avec le traitement média côté client peuvent encore convertir dans le navigateur ; les autres navigateurs basculent sur le serveur et peuvent laisser les JPEG/PNG inchangés. Vérifiez Outils → Santé du site → Infos → Gestion des médias.",
 	de_DE="Die Upload-Ausgabe ist auf %s eingestellt, aber dieser Server kann dieses Format nicht kodieren. Chrome/Edge mit clientseitiger Medienverarbeitung können weiterhin im Browser konvertieren; andere Browser fallen auf den Server zurück und lassen JPEG/PNG möglicherweise unverändert. Prüfen Sie Werkzeuge → Website-Zustand → Info → Medienverarbeitung.",
@@ -181,7 +181,7 @@ add(
 	ja="このサーバーは JPEG をエンコードできません。GD または ImageMagick が JPEG に対応するまで、JPEG コンパニオンとコンバーターの JPEG 出力は失敗します。",
 )
 add(
-	"This server may not decode %s. JPEG companions for those uploads may fail. Check Tools → Site Health → Info → Media handling.",
+	"This server may not decode %s. JPEG companions for those uploads may fail. Check Tools > Site Health > Info > Media handling.",
 	es_ES="Este servidor puede no decodificar %s. Los compañeros JPEG de esas subidas pueden fallar. Revisa Herramientas → Salud del sitio → Información → Gestión de medios.",
 	fr_FR="Ce serveur peut ne pas décoder %s. Les compagnons JPEG de ces envois peuvent échouer. Vérifiez Outils → Santé du site → Infos → Gestion des médias.",
 	de_DE="Dieser Server kann %s möglicherweise nicht dekodieren. JPEG-Begleiter für diese Uploads können fehlschlagen. Prüfen Sie Werkzeuge → Website-Zustand → Info → Medienverarbeitung.",
@@ -541,14 +541,14 @@ add(
 	ja="コンバーター品質（1〜100）",
 )
 add(
-	"Used by Tools → Image Converter when encoding to AVIF, WebP, JPEG, or PNG.",
-	es_ES="Lo usa Herramientas → Convertidor de imágenes al codificar a AVIF, WebP, JPEG o PNG.",
-	fr_FR="Utilisé par Outils → Convertisseur d’images lors de l’encodage en AVIF, WebP, JPEG ou PNG.",
-	de_DE="Wird von Werkzeuge → Bildkonverter beim Kodieren nach AVIF, WebP, JPEG oder PNG verwendet.",
-	nl_NL="Gebruikt door Gereedschap → Afbeeldingsconverter bij coderen naar AVIF, WebP, JPEG of PNG.",
-	ru_RU="Используется в Инструменты → Конвертер изображений при кодировании в AVIF, WebP, JPEG или PNG.",
-	zh_CN="由 工具 → 图片转换器 在编码为 AVIF、WebP、JPEG 或 PNG 时使用。",
-	ja="ツール → 画像コンバーター が AVIF、WebP、JPEG、PNG へエンコードするときに使用します。",
+	"Used by Tools > Menagerie > Image Converter when encoding to AVIF, WebP, JPEG, or PNG.",
+	es_ES="Lo usa Herramientas > Menagerie > Convertidor de imágenes al codificar a AVIF, WebP, JPEG o PNG.",
+	fr_FR="Utilisé par Outils > Menagerie > Convertisseur d’images lors de l’encodage en AVIF, WebP, JPEG ou PNG.",
+	de_DE="Wird von Werkzeuge > Menagerie > Bildkonverter beim Kodieren nach AVIF, WebP, JPEG oder PNG verwendet.",
+	nl_NL="Gebruikt door Gereedschap > Menagerie > Afbeeldingsconverter bij coderen naar AVIF, WebP, JPEG of PNG.",
+	ru_RU="Используется в Инструменты > Menagerie > Конвертер изображений при кодировании в AVIF, WebP, JPEG или PNG.",
+	zh_CN="由 工具 > Menagerie > 图片转换器 在编码为 AVIF、WebP、JPEG 或 PNG 时使用。",
+	ja="ツール > Menagerie > 画像コンバーター が AVIF、WebP、JPEG、PNG へエンコードするときに使用します。",
 )
 add(
 	"Convert when useful",
@@ -1683,6 +1683,236 @@ add(
 	zh_CN="无法从转换后的图像中移除 GPS 位置。",
 	ja="変換後の画像から GPS 位置情報を削除できませんでした。",
 )
+add(
+	"Unexpected error while cleaning this image.",
+	es_ES="Error inesperado al limpiar esta imagen.",
+	fr_FR="Erreur inattendue lors du nettoyage de cette image.",
+	de_DE="Unerwarteter Fehler beim Bereinigen dieses Bildes.",
+	nl_NL="Onverwachte fout bij het opschonen van deze afbeelding.",
+	ru_RU="Непредвиденная ошибка при очистке этого изображения.",
+	zh_CN="清理此图片时发生意外错误。",
+	ja="この画像のクリーンアップ中に予期しないエラーが発生しました。",
+)
+add(
+	"You are not allowed to clean up thumbnails.",
+	es_ES="No tienes permiso para limpiar miniaturas.",
+	fr_FR="Vous n’êtes pas autorisé à nettoyer les miniatures.",
+	de_DE="Sie dürfen keine Miniaturansichten bereinigen.",
+	nl_NL="Je mag geen miniaturen opschonen.",
+	ru_RU="Вам не разрешено очищать миниатюры.",
+	zh_CN="您无权清理缩略图。",
+	ja="サムネイルをクリーンアップする権限がありません。",
+)
+add(
+	"Turn on on-demand image generation before running cleanup.",
+	es_ES="Activa la generación de imágenes bajo demanda antes de ejecutar la limpieza.",
+	fr_FR="Activez la génération d’images à la demande avant de lancer le nettoyage.",
+	de_DE="Aktivieren Sie die bedarfsgesteuerte Bilderzeugung, bevor Sie die Bereinigung starten.",
+	nl_NL="Schakel afbeeldingen op aanvraag in voordat je de opschoning start.",
+	ru_RU="Включите генерацию изображений по запросу перед запуском очистки.",
+	zh_CN="请先开启按需图片生成，然后再运行清理。",
+	ja="クリーンアップを実行する前に、オンデマンド画像生成をオンにしてください。",
+)
+add(
+	"Menagerie tools",
+	es_ES="Herramientas de Menagerie",
+	fr_FR="Outils Menagerie",
+	de_DE="Menagerie-Werkzeuge",
+	nl_NL="Menagerie-gereedschap",
+	ru_RU="Инструменты Menagerie",
+	zh_CN="Menagerie 工具",
+	ja="Menagerie ツール",
+)
+add(
+	"Thumbnail cleanup",
+	es_ES="Limpieza de miniaturas",
+	fr_FR="Nettoyage des miniatures",
+	de_DE="Miniaturansichten bereinigen",
+	nl_NL="Miniaturen opschonen",
+	ru_RU="Очистка миниатюр",
+	zh_CN="缩略图清理",
+	ja="サムネイルのクリーンアップ",
+)
+add(
+	"Delete WordPress thumbnail files already in the Media Library. Originals, attachment posts, and full JPEG companions stay. After this, Menagerie creates sizes on demand and stores them in the cache.",
+	es_ES="Elimina los archivos de miniaturas de WordPress que ya están en la biblioteca de medios. Los originales, las entradas de adjuntos y los compañeros JPEG completos se conservan. Después, Menagerie crea los tamaños bajo demanda y los guarda en la caché.",
+	fr_FR="Supprime les fichiers de miniatures WordPress déjà présents dans la médiathèque. Les originaux, les articles d’attachement et les compagnons JPEG complets restent. Ensuite, Menagerie crée les tailles à la demande et les stocke dans le cache.",
+	de_DE="Löscht WordPress-Miniaturdateien, die bereits in der Mediathek liegen. Originale, Anhangsbeiträge und vollständige JPEG-Begleiter bleiben erhalten. Danach erzeugt Menagerie Größen bei Bedarf und speichert sie im Cache.",
+	nl_NL="Verwijdert WordPress-miniatuurbestanden die al in de mediabibliotheek staan. Originelen, bijlageberichten en volledige JPEG-companions blijven. Daarna maakt Menagerie formaten op aanvraag en slaat ze op in de cache.",
+	ru_RU="Удаляет файлы миниатюр WordPress, которые уже есть в медиатеке. Оригиналы, записи вложений и полные JPEG-компаньоны сохраняются. После этого Menagerie создаёт размеры по запросу и хранит их в кэше.",
+	zh_CN="删除媒体库中已有的 WordPress 缩略图文件。原图、附件文章和完整 JPEG 配套会保留。之后 Menagerie 会按需创建尺寸并保存在缓存中。",
+	ja="メディアライブラリにある WordPress のサムネイルファイルを削除します。オリジナル、添付投稿、フルサイズの JPEG コンパニオンは残ります。その後 Menagerie はオンデマンドでサイズを作成し、キャッシュに保存します。",
+)
+add(
+	"Direct links to old thumbnail files can 404 after cleanup, including CSS backgrounds and hotlinked -300x200.jpg URLs. Those files stay missing until a page Menagerie can rewrite requests the size again.",
+	es_ES="Los enlaces directos a miniaturas antiguas pueden devolver 404 después de la limpieza, incluidos fondos CSS y URL enlazadas como -300x200.jpg. Esos archivos siguen faltando hasta que una página que Menagerie puede reescribir vuelva a pedir ese tamaño.",
+	fr_FR="Les liens directs vers d’anciennes miniatures peuvent renvoyer 404 après le nettoyage, y compris les arrière-plans CSS et les URL liées comme -300x200.jpg. Ces fichiers restent absents jusqu’à ce qu’une page que Menagerie peut réécrire redemande cette taille.",
+	de_DE="Direkte Links zu alten Miniaturdateien können nach der Bereinigung 404 liefern, einschließlich CSS-Hintergründen und hotlinked -300x200.jpg-URLs. Diese Dateien fehlen, bis eine Seite, die Menagerie umschreiben kann, die Größe erneut anfordert.",
+	nl_NL="Directe links naar oude miniatuurbestanden kunnen na het opschonen 404 geven, inclusief CSS-achtergronden en hotlinked -300x200.jpg-URL’s. Die bestanden blijven ontbreken tot een pagina die Menagerie kan herschrijven het formaat opnieuw vraagt.",
+	ru_RU="Прямые ссылки на старые миниатюры после очистки могут возвращать 404, включая CSS-фоны и внешние URL вида -300x200.jpg. Эти файлы остаются отсутствующими, пока страница, которую Menagerie может переписать, снова не запросит этот размер.",
+	zh_CN="清理后，旧缩略图的直接链接可能返回 404，包括 CSS 背景和热链的 -300x200.jpg 网址。这些文件会一直缺失，直到 Menagerie 能改写的页面再次请求该尺寸。",
+	ja="クリーンアップ後、古いサムネイルファイルへの直接リンクは 404 になることがあります。CSS 背景やホットリンクされた -300x200.jpg の URL も含まれます。Menagerie が書き換えできるページがそのサイズを再度要求するまで、それらのファイルは見つかりません。",
+)
+add(
+	"Turn on on-demand image generation before running cleanup. Otherwise pages that ask for a missing size can break.",
+	es_ES="Activa la generación de imágenes bajo demanda antes de ejecutar la limpieza. Si no, las páginas que pidan un tamaño que falta pueden fallar.",
+	fr_FR="Activez la génération d’images à la demande avant de lancer le nettoyage. Sinon, les pages qui demandent une taille manquante peuvent casser.",
+	de_DE="Aktivieren Sie die bedarfsgesteuerte Bilderzeugung, bevor Sie die Bereinigung starten. Sonst können Seiten fehlschlagen, die eine fehlende Größe anfordern.",
+	nl_NL="Schakel afbeeldingen op aanvraag in voordat je de opschoning start. Anders kunnen pagina’s die een ontbrekend formaat vragen, kapotgaan.",
+	ru_RU="Включите генерацию изображений по запросу перед запуском очистки. Иначе страницы, которые запрашивают отсутствующий размер, могут сломаться.",
+	zh_CN="请先开启按需图片生成，然后再运行清理。否则请求缺失尺寸的页面可能会出错。",
+	ja="クリーンアップを実行する前に、オンデマンド画像生成をオンにしてください。そうしないと、不足しているサイズを要求するページが壊れることがあります。",
+)
+add(
+	"Open Settings > Menagerie",
+	es_ES="Abrir Ajustes > Menagerie",
+	fr_FR="Ouvrir Réglages > Menagerie",
+	de_DE="Einstellungen > Menagerie öffnen",
+	nl_NL="Instellingen > Menagerie openen",
+	ru_RU="Открыть Настройки > Menagerie",
+	zh_CN="打开 设置 > Menagerie",
+	ja="設定 > Menagerie を開く",
+)
+add(
+	"Clean up thumbnails",
+	es_ES="Limpiar miniaturas",
+	fr_FR="Nettoyer les miniatures",
+	de_DE="Miniaturansichten bereinigen",
+	nl_NL="Miniaturen opschonen",
+	ru_RU="Очистить миниатюры",
+	zh_CN="清理缩略图",
+	ja="サムネイルをクリーンアップ",
+)
+add(
+	"Cleaning %1$s of %2$s…",
+	es_ES="Limpiando %1$s de %2$s…",
+	fr_FR="Nettoyage de %1$s sur %2$s…",
+	de_DE="Bereinige %1$s von %2$s…",
+	nl_NL="%1$s van %2$s opschonen…",
+	ru_RU="Очистка %1$s из %2$s…",
+	zh_CN="正在清理 %1$s / %2$s…",
+	ja="%2$s 件中 %1$s 件をクリーンアップしています…",
+)
+add(
+	"Cleanup finished.",
+	es_ES="Limpieza terminada.",
+	fr_FR="Nettoyage terminé.",
+	de_DE="Bereinigung abgeschlossen.",
+	nl_NL="Opschonen voltooid.",
+	ru_RU="Очистка завершена.",
+	zh_CN="清理完成。",
+	ja="クリーンアップが完了しました。",
+)
+add(
+	"Delete existing WordPress thumbnails for every image in the Media Library? Originals stay. This cannot be undone.",
+	es_ES="¿Eliminar las miniaturas de WordPress existentes de todas las imágenes de la biblioteca de medios? Los originales se conservan. Esto no se puede deshacer.",
+	fr_FR="Supprimer les miniatures WordPress existantes de toutes les images de la médiathèque ? Les originaux restent. Cette action est irréversible.",
+	de_DE="Vorhandene WordPress-Miniaturansichten für jedes Bild in der Mediathek löschen? Originale bleiben erhalten. Dies kann nicht rückgängig gemacht werden.",
+	nl_NL="Bestaande WordPress-miniaturen verwijderen voor elke afbeelding in de mediabibliotheek? Originelen blijven. Dit kan niet ongedaan worden gemaakt.",
+	ru_RU="Удалить существующие миниатюры WordPress для всех изображений в медиатеке? Оригиналы сохраняются. Это действие нельзя отменить.",
+	zh_CN="删除媒体库中每张图片的现有 WordPress 缩略图？原图会保留。此操作无法撤销。",
+	ja="メディアライブラリのすべての画像について、既存の WordPress サムネイルを削除しますか？オリジナルは残ります。この操作は元に戻せません。",
+)
+add(
+	"Cleaned: %d",
+	es_ES="Limpiadas: %d",
+	fr_FR="Nettoyées : %d",
+	de_DE="Bereinigt: %d",
+	nl_NL="Opgeschoond: %d",
+	ru_RU="Очищено: %d",
+	zh_CN="已清理：%d",
+	ja="クリーンアップ済み: %d",
+)
+add(
+	"Failed cleanups",
+	es_ES="Limpiezas fallidas",
+	fr_FR="Nettoyages échoués",
+	de_DE="Fehlgeschlagene Bereinigungen",
+	nl_NL="Mislukte opschoningen",
+	ru_RU="Неудачные очистки",
+	zh_CN="清理失败",
+	ja="クリーンアップに失敗",
+)
+add(
+	"On-demand image generation must be on before thumbnails can be cleaned up.",
+	es_ES="La generación de imágenes bajo demanda debe estar activa antes de limpiar las miniaturas.",
+	fr_FR="La génération d’images à la demande doit être activée avant de pouvoir nettoyer les miniatures.",
+	de_DE="Die bedarfsgesteuerte Bilderzeugung muss aktiv sein, bevor Miniaturansichten bereinigt werden können.",
+	nl_NL="Afbeeldingen op aanvraag moet aan staan voordat miniaturen kunnen worden opgeschoond.",
+	ru_RU="Генерация изображений по запросу должна быть включена, прежде чем можно будет очистить миниатюры.",
+	zh_CN="清理缩略图之前必须开启按需图片生成。",
+	ja="サムネイルをクリーンアップする前に、オンデマンド画像生成をオンにする必要があります。",
+)
+add(
+	"Not an image attachment.",
+	es_ES="No es un adjunto de imagen.",
+	fr_FR="Ce n’est pas une pièce jointe image.",
+	de_DE="Kein Bildanhang.",
+	nl_NL="Geen afbeeldingsbijlage.",
+	ru_RU="Это не вложение-изображение.",
+	zh_CN="不是图片附件。",
+	ja="画像の添付ファイルではありません。",
+)
+add(
+	"Uploads folder is not available.",
+	es_ES="La carpeta de subidas no está disponible.",
+	fr_FR="Le dossier des téléversements n’est pas disponible.",
+	de_DE="Der Upload-Ordner ist nicht verfügbar.",
+	nl_NL="De uploadmap is niet beschikbaar.",
+	ru_RU="Папка загрузок недоступна.",
+	zh_CN="上传文件夹不可用。",
+	ja="アップロードフォルダーを利用できません。",
+)
+add(
+	"Attachment file is outside the uploads folder.",
+	es_ES="El archivo del adjunto está fuera de la carpeta de subidas.",
+	fr_FR="Le fichier de la pièce jointe se trouve hors du dossier des téléversements.",
+	de_DE="Die Anhangsdatei liegt außerhalb des Upload-Ordners.",
+	nl_NL="Het bijlagebestand staat buiten de uploadmap.",
+	ru_RU="Файл вложения находится вне папки загрузок.",
+	zh_CN="附件文件位于上传文件夹之外。",
+	ja="添付ファイルがアップロードフォルダーの外にあります。",
+)
+add(
+	"GIF and SVG files are left alone.",
+	es_ES="Los archivos GIF y SVG no se modifican.",
+	fr_FR="Les fichiers GIF et SVG restent inchangés.",
+	de_DE="GIF- und SVG-Dateien bleiben unverändert.",
+	nl_NL="GIF- en SVG-bestanden blijven ongemoeid.",
+	ru_RU="Файлы GIF и SVG не изменяются.",
+	zh_CN="GIF 和 SVG 文件保持不变。",
+	ja="GIF と SVG ファイルはそのままにします。",
+)
+add(
+	"Some thumbnail files could not be deleted.",
+	es_ES="No se pudieron eliminar algunos archivos de miniaturas.",
+	fr_FR="Certains fichiers de miniatures n’ont pas pu être supprimés.",
+	de_DE="Einige Miniaturdateien konnten nicht gelöscht werden.",
+	nl_NL="Sommige miniatuurbestanden konden niet worden verwijderd.",
+	ru_RU="Некоторые файлы миниатюр не удалось удалить.",
+	zh_CN="部分缩略图文件无法删除。",
+	ja="一部のサムネイルファイルを削除できませんでした。",
+)
+add(
+	"No thumbnail files to remove.",
+	es_ES="No hay archivos de miniaturas que eliminar.",
+	fr_FR="Aucun fichier de miniature à supprimer.",
+	de_DE="Keine Miniaturdateien zum Entfernen.",
+	nl_NL="Geen miniatuurbestanden om te verwijderen.",
+	ru_RU="Нет файлов миниатюр для удаления.",
+	zh_CN="没有可删除的缩略图文件。",
+	ja="削除するサムネイルファイルはありません。",
+)
+add(
+	"Thumbnails removed.",
+	es_ES="Miniaturas eliminadas.",
+	fr_FR="Miniatures supprimées.",
+	de_DE="Miniaturansichten entfernt.",
+	nl_NL="Miniaturen verwijderd.",
+	ru_RU="Миниатюры удалены.",
+	zh_CN="缩略图已删除。",
+	ja="サムネイルを削除しました。",
+)
 
 LOCALES = {
 	"es_ES": "Spanish",
@@ -1714,7 +1944,7 @@ def main() -> None:
 			"#",
 			'msgid ""',
 			'msgstr ""',
-			'"Project-Id-Version: Menagerie 3.2.0\\n"',
+			'"Project-Id-Version: Menagerie 3.2.1\\n"',
 			'"Report-Msgid-Bugs-To: https://wilcosky.com\\n"',
 			'"POT-Creation-Date: 2026-11-07\\n"',
 			'"PO-Revision-Date: 2026-11-07 12:00-0500\\n"',

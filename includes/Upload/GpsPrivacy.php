@@ -285,7 +285,7 @@ final class GpsPrivacy {
 		if (! isset($_GET['menagerie_quarantine'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return;
 		}
-		$id = is_scalar($_GET['menagerie_quarantine']) ? (int) $_GET['menagerie_quarantine'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$id = isset($_GET['menagerie_quarantine']) ? absint(wp_unslash($_GET['menagerie_quarantine'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ($id <= 0 || ! $this->attachment_blocks_derivatives($id)) {
 			status_header(404);
 			exit;
@@ -307,11 +307,11 @@ final class GpsPrivacy {
 			status_header(404);
 			exit;
 		}
-		$mime = (string) get_post_mime_type($id);
+		$mime = sanitize_mime_type((string) get_post_mime_type($id));
 		header('Content-Type: ' . ( $mime !== '' ? $mime : 'application/octet-stream' ));
 		header('X-Content-Type-Options: nosniff');
 		header('Cache-Control: private, no-store');
-		readfile($real);
+		readfile($real); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
 		exit;
 	}
 
@@ -356,7 +356,7 @@ final class GpsPrivacy {
 			return;
 		}
 		if (! @copy($file, $tmp)) {
-			@unlink($tmp);
+			wp_delete_file($tmp);
 			return;
 		}
 		$this->stashed_uploads[ $attachment_id ] = $tmp;
@@ -396,7 +396,7 @@ final class GpsPrivacy {
 
 	private function clear_stash(int $attachment_id): void {
 		if (! empty($this->stashed_uploads[ $attachment_id ]) && is_file($this->stashed_uploads[ $attachment_id ])) {
-			@unlink($this->stashed_uploads[ $attachment_id ]);
+			wp_delete_file($this->stashed_uploads[ $attachment_id ]);
 		}
 		unset($this->stashed_uploads[ $attachment_id ]);
 	}
@@ -483,9 +483,10 @@ final class GpsPrivacy {
 			}
 			$name = $attachment_id . '-' . wp_generate_password(20, false, false) . '.bin';
 			$dest = path_join($dir, $name);
-			$ok = @rename($path, $dest);
+			$ok = @rename($path, $dest); // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
 			if (! $ok && @copy($path, $dest)) {
-				$ok = @unlink($path);
+				wp_delete_file($path);
+				$ok = ! is_file($path);
 			}
 			if (! $ok || is_file($path)) {
 				continue;

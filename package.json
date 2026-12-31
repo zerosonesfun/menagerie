@@ -1,6 +1,6 @@
 {
   "name": "menagerie",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "Menagerie WordPress plugin - packaging helpers",
   "private": true,
   "scripts": {

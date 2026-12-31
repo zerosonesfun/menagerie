@@ -34,6 +34,6 @@ final class AccessTracker {
 		if (! is_dir($dir)) {
 			return;
 		}
-		@touch($path);
+		@touch($path); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_touch
 	}
 }

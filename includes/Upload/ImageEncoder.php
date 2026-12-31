@@ -134,13 +134,13 @@ final class ImageEncoder {
 	 */
 	public function try_encode(string $source_file, array $mimes, int $quality, int $max_w, int $max_h): ?array {
 		$dir = dirname($source_file);
-		if ($dir === '' || $dir === '.' || ! is_dir($dir) || ! is_writable($dir)) {
+		if ($dir === '' || $dir === '.' || ! is_dir($dir) || ! is_writable($dir)) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable
 			$upload_dir = wp_upload_dir();
 			if (! empty($upload_dir['error'])) {
 				return null;
 			}
 			$dir = $upload_dir['path'];
-			if ($dir === '' || ! is_dir($dir) || ! is_writable($dir)) {
+			if ($dir === '' || ! is_dir($dir) || ! is_writable($dir)) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable
 				return null;
 			}
 		}
@@ -236,7 +236,7 @@ final class ImageEncoder {
 		}
 		$bytes = @filesize($out_path);
 		if ($bytes === false) {
-			@unlink($out_path);
+			wp_delete_file($out_path);
 			return null;
 		}
 		$out_mime = isset($saved['mime-type']) ? (string) $saved['mime-type'] : $mime;
@@ -294,14 +294,14 @@ final class ImageEncoder {
 				}
 				$p = path_join($dir, (string) $info['file']);
 				if ($p !== $main_file && is_file($p)) {
-					@unlink($p);
+					wp_delete_file($p);
 				}
 			}
 		}
 		if (! empty($metadata['original_image']) && is_string($metadata['original_image'])) {
 			$p = path_join($dir, $metadata['original_image']);
 			if ($p !== $main_file && is_file($p)) {
-				@unlink($p);
+				wp_delete_file($p);
 			}
 		}
 	}

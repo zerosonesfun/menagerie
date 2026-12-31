@@ -29,11 +29,15 @@ final class Plugin {
 		$settings = $this->container->get(Admin\SettingsPage::class);
 		add_action('admin_menu', [$settings, 'register']);
 
-		$converter = $this->container->get(Admin\ImageConverterPage::class);
-		add_action('admin_menu', [$converter, 'register']);
+		$tools = $this->container->get(Admin\ToolsPage::class);
+		add_action('admin_menu', [$tools, 'register']);
+		add_action('admin_init', [$tools, 'redirect_legacy_converter']);
 
 		$converter_ajax = $this->container->get(Admin\ImageConverterAjax::class);
 		$converter_ajax->register();
+
+		$cleanup_ajax = $this->container->get(Admin\ThumbnailCleanupAjax::class);
+		$cleanup_ajax->register();
 
 		$notices = $this->container->get(Admin\Notices::class);
 		$notices->register();

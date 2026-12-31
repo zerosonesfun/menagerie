@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Menagerie 3.2.0\n"
+"Project-Id-Version: Menagerie 3.2.1\n"
 "Report-Msgid-Bugs-To: https://wilcosky.com\n"
 "POT-Creation-Date: 2026-11-07\n"
 "PO-Revision-Date: 2026-11-07 12:00-0500\n"
@@ -21,6 +21,9 @@ msgstr ""
 #: includes/Admin/SettingsPage.php:30
 #: includes/Admin/SettingsPage.php:31
 #: includes/Admin/SettingsPage.php:46
+#: includes/Admin/ToolsPage.php:37
+#: includes/Admin/ToolsPage.php:38
+#: includes/Admin/ToolsPage.php:76
 msgid "Menagerie"
 msgstr "Menagerie"
 
@@ -40,32 +43,24 @@ msgstr "最新フォーマット、オンデマンドサイズ、レスポンシ
 msgid "Billy Wilcosky"
 msgstr "Billy Wilcosky"
 
-#: includes/Admin/AttachmentMetadata.php:48
+#: includes/Admin/AttachmentMetadata.php:47
 msgid "Image metadata"
 msgstr "画像メタデータ"
 
-#: includes/Admin/AttachmentMetadata.php:67
-#: includes/Admin/AttachmentMetadata.php:126
+#: includes/Admin/AttachmentMetadata.php:66
+#: includes/Admin/AttachmentMetadata.php:105
 msgid "View metadata"
 msgstr "メタデータを表示"
 
-#: includes/Admin/AttachmentMetadata.php:74
-msgid "Menagerie image metadata"
-msgstr "Menagerie の画像メタデータ"
-
-#: includes/Admin/AttachmentMetadata.php:84
-msgid "Metadata is available for image attachments."
-msgstr "画像添付ファイルのメタデータを表示できます。"
-
-#: includes/Admin/AttachmentMetadata.php:93
+#: includes/Admin/AttachmentMetadata.php:72
 msgid "You cannot view this metadata."
 msgstr "このメタデータを表示する権限がありません。"
 
-#: includes/Admin/AttachmentMetadata.php:99
+#: includes/Admin/AttachmentMetadata.php:78
 msgid "Image not found."
 msgstr "画像が見つかりません。"
 
-#: includes/Admin/AttachmentMetadata.php:104
+#: includes/Admin/AttachmentMetadata.php:83
 msgid "The image file could not be read."
 msgstr "画像ファイルを読み取れませんでした。"
 
@@ -91,11 +86,13 @@ msgstr "この画像の変換中に予期しないエラーが発生しました
 
 #. translators: %d: attachment ID
 #: includes/Admin/ImageConverterAjax.php:132
+#: includes/Admin/ThumbnailCleanupAjax.php:83
 #, php-format
 msgid "Attachment #%d"
 msgstr "添付ファイル #%d"
 
 #: includes/Admin/ImageConverterAjax.php:139
+#: includes/Admin/ThumbnailCleanupAjax.php:90
 msgid "Unknown error."
 msgstr "不明なエラーです。"
 
@@ -104,42 +101,44 @@ msgid "You are not allowed to convert images."
 msgstr "画像を変換する権限がありません。"
 
 #: includes/Admin/ImageConverterAjax.php:169
+#: includes/Admin/ThumbnailCleanupAjax.php:120
 msgid "Security check failed. Reload the page and try again."
 msgstr "セキュリティチェックに失敗しました。ページを再読み込みして再試行してください。"
 
-#: includes/Admin/ImageConverterPage.php:30
-#: includes/Admin/ImageConverterPage.php:31
-#: includes/Admin/ImageConverterPage.php:67
+#: includes/Admin/ImageConverterPage.php:55
 #: includes/Admin/SettingsPage.php:262
+#: includes/Admin/ToolsPage.php:45
+#: includes/Admin/ToolsPage.php:46
+#: includes/Admin/ToolsPage.php:78
 msgid "Image Converter"
 msgstr "画像コンバーター"
 
-#: includes/Admin/ImageConverterPage.php:68
-msgid "Convert existing Media Library images to one format. Converter quality and “Convert when useful” follow Settings → Menagerie. GIF and SVG files are skipped. JPEG flattens transparency. When JPEG companion is enabled, AVIF/WebP conversions also generate JPEG companions (full and sized when enabled) as public files, not Media Library items. Images already in the target format are skipped."
+#: includes/Admin/ImageConverterPage.php:56
+msgid "Convert existing Media Library images to one format. Converter quality and \"Convert when useful\" follow Settings > Menagerie. GIF and SVG files are skipped. JPEG flattens transparency. When JPEG companion is enabled, AVIF/WebP conversions also generate JPEG companions (full and sized when enabled) as public files, not Media Library items. Images already in the target format are skipped."
 msgstr "メディアライブラリの既存画像を1つの形式に変換します。変換品質と「有用な場合に変換」は 設定 → Menagerie に従います。GIF と SVG はスキップされます。JPEG は透明度を平坦化します。JPEG コンパニオンが有効な場合、AVIF/WebP 変換では JPEG コンパニオン（フルおよび有効時は各サイズ）もメディアライブラリ項目ではなく公開ファイルとして生成されます。すでに変換先形式の画像はスキップされます。"
 
 #. translators: %s: comma-separated format names
-#: includes/Admin/ImageConverterPage.php:90
+#: includes/Admin/ImageConverterPage.php:78
 #, php-format
-msgid "This host cannot encode: %s. Those options are disabled. Check Tools → Site Health → Info → Media handling."
+msgid "This host cannot encode: %s. Those options are disabled. Check Tools > Site Health > Info > Media handling."
 msgstr "このホストはエンコードできません: %s。それらのオプションは無効です。ツール → サイトヘルス → 情報 → メディア処理 を確認してください。"
 
-#: includes/Admin/ImageConverterPage.php:99
+#: includes/Admin/ImageConverterPage.php:87
 msgid "Convert to"
 msgstr "変換先"
 
-#: includes/Admin/ImageConverterPage.php:133
+#: includes/Admin/ImageConverterPage.php:121
 msgid "Convert library"
 msgstr "ライブラリを変換"
 
-#: includes/Admin/ImageConverterPage.php:135
+#: includes/Admin/ImageConverterPage.php:123
 msgid "No convertible formats are available on this host."
 msgstr "このホストでは変換可能な形式がありません。"
 
 #. translators: %s: format name (AVIF or WebP)
 #: includes/Admin/Notices.php:54
 #, php-format
-msgid "Upload output is set to %s, but this server cannot encode that format. Chrome/Edge with client-side media processing can still convert in the browser; other browsers fall back to the server and may leave JPEG/PNG unchanged. Check Tools → Site Health → Info → Media handling."
+msgid "Upload output is set to %s, but this server cannot encode that format. Chrome/Edge with client-side media processing can still convert in the browser; other browsers fall back to the server and may leave JPEG/PNG unchanged. Check Tools > Site Health > Info > Media handling."
 msgstr "アップロード出力は %s に設定されていますが、このサーバーはその形式をエンコードできません。クライアント側メディア処理対応の Chrome/Edge はブラウザで変換できます。他のブラウザはサーバーにフォールバックし、JPEG/PNG のままになる場合があります。ツール → サイトヘルス → 情報 → メディア処理 を確認してください。"
 
 #: includes/Admin/Notices.php:61
@@ -149,7 +148,7 @@ msgstr "このサーバーは JPEG をエンコードできません。GD また
 #. translators: %s: comma-separated format names
 #: includes/Admin/Notices.php:77
 #, php-format
-msgid "This server may not decode %s. JPEG companions for those uploads may fail. Check Tools → Site Health → Info → Media handling."
+msgid "This server may not decode %s. JPEG companions for those uploads may fail. Check Tools > Site Health > Info > Media handling."
 msgstr "このサーバーは %s をデコードできない可能性があります。それらのアップロードの JPEG コンパニオンは失敗する場合があります。ツール → サイトヘルス → 情報 → メディア処理 を確認してください。"
 
 #: includes/Admin/Notices.php:84
@@ -413,8 +412,8 @@ msgid "Converter quality (1-100)"
 msgstr "コンバーター品質（1〜100）"
 
 #: includes/Admin/SettingsPage.php:269
-msgid "Used by Tools → Image Converter when encoding to AVIF, WebP, JPEG, or PNG."
-msgstr "ツール → 画像コンバーター が AVIF、WebP、JPEG、PNG へエンコードするときに使用します。"
+msgid "Used by Tools > Menagerie > Image Converter when encoding to AVIF, WebP, JPEG, or PNG."
+msgstr "ツール > Menagerie > 画像コンバーター が AVIF、WebP、JPEG、PNG へエンコードするときに使用します。"
 
 #: includes/Admin/SettingsPage.php:273
 msgid "Convert when useful"
@@ -486,109 +485,180 @@ msgstr "生成されたキャッシュファイルを削除しますか？元の
 msgid "Clear generated cache"
 msgstr "生成キャッシュを消去"
 
-#: includes/Assets/AssetLoader.php:145
+#: includes/Admin/ThumbnailCleanupAjax.php:70
+msgid "Unexpected error while cleaning this image."
+msgstr "この画像のクリーンアップ中に予期しないエラーが発生しました。"
+
+#: includes/Admin/ThumbnailCleanupAjax.php:114
+msgid "You are not allowed to clean up thumbnails."
+msgstr "サムネイルをクリーンアップする権限がありません。"
+
+#: includes/Admin/ThumbnailCleanupAjax.php:131
+msgid "Turn on on-demand image generation before running cleanup."
+msgstr "クリーンアップを実行する前に、オンデマンド画像生成をオンにしてください。"
+
+#: includes/Admin/ToolsPage.php:77
+msgid "Menagerie tools"
+msgstr "Menagerie ツール"
+
+#: includes/Admin/ToolsPage.php:79
+#: includes/Admin/ToolsPage.php:122
+msgid "Thumbnail cleanup"
+msgstr "サムネイルのクリーンアップ"
+
+#: includes/Admin/ToolsPage.php:123
+msgid "Delete WordPress thumbnail files already in the Media Library. Originals, attachment posts, and full JPEG companions stay. After this, Menagerie creates sizes on demand and stores them in the cache."
+msgstr "メディアライブラリにある WordPress のサムネイルファイルを削除します。オリジナル、添付投稿、フルサイズの JPEG コンパニオンは残ります。その後 Menagerie はオンデマンドでサイズを作成し、キャッシュに保存します。"
+
+#: includes/Admin/ToolsPage.php:127
+msgid "Direct links to old thumbnail files can 404 after cleanup, including CSS backgrounds and hotlinked -300x200.jpg URLs. Those files stay missing until a page Menagerie can rewrite requests the size again."
+msgstr "クリーンアップ後、古いサムネイルファイルへの直接リンクは 404 になることがあります。CSS 背景やホットリンクされた -300x200.jpg の URL も含まれます。Menagerie が書き換えできるページがそのサイズを再度要求するまで、それらのファイルは見つかりません。"
+
+#: includes/Admin/ToolsPage.php:134
+msgid "Turn on on-demand image generation before running cleanup. Otherwise pages that ask for a missing size can break."
+msgstr "クリーンアップを実行する前に、オンデマンド画像生成をオンにしてください。そうしないと、不足しているサイズを要求するページが壊れることがあります。"
+
+#: includes/Admin/ToolsPage.php:135
+msgid "Open Settings > Menagerie"
+msgstr "設定 > Menagerie を開く"
+
+#: includes/Admin/ToolsPage.php:141
+msgid "Clean up thumbnails"
+msgstr "サムネイルをクリーンアップ"
+
+#: includes/Assets/AssetLoader.php:173
+#: includes/Assets/AssetLoader.php:219
 msgid "Starting…"
 msgstr "開始しています…"
 
-#: includes/Assets/AssetLoader.php:146
+#: includes/Assets/AssetLoader.php:174
 msgid "Converting…"
 msgstr "変換中…"
 
 #. translators: 1: current count, 2: total count
-#: includes/Assets/AssetLoader.php:148
+#: includes/Assets/AssetLoader.php:176
 #, php-format
 msgid "Converting %1$s of %2$s…"
 msgstr "%2$s 件中 %1$s 件を変換中…"
 
-#: includes/Assets/AssetLoader.php:149
+#: includes/Assets/AssetLoader.php:177
 msgid "Conversion finished."
 msgstr "変換が完了しました。"
 
-#: includes/Assets/AssetLoader.php:150
+#: includes/Assets/AssetLoader.php:178
 msgid "Convert all Media Library images to the selected format? This cannot be undone."
 msgstr "メディアライブラリのすべての画像を選択した形式に変換しますか？この操作は元に戻せません。"
 
-#: includes/Assets/AssetLoader.php:151
+#: includes/Assets/AssetLoader.php:179
+#: includes/Assets/AssetLoader.php:224
 msgid "No images found in the Media Library."
 msgstr "メディアライブラリに画像が見つかりません。"
 
 #. translators: %d: number of converted images
-#: includes/Assets/AssetLoader.php:153
+#: includes/Assets/AssetLoader.php:181
 #, php-format
 msgid "Converted: %d"
 msgstr "変換済み: %d"
 
 #. translators: %d: number of skipped images
-#: includes/Assets/AssetLoader.php:155
+#: includes/Assets/AssetLoader.php:183
+#: includes/Assets/AssetLoader.php:228
 #, php-format
 msgid "Skipped: %d"
 msgstr "スキップ: %d"
 
 #. translators: %d: number of failed images
-#: includes/Assets/AssetLoader.php:157
+#: includes/Assets/AssetLoader.php:185
+#: includes/Assets/AssetLoader.php:230
 #, php-format
 msgid "Failed: %d"
 msgstr "失敗: %d"
 
-#: includes/Assets/AssetLoader.php:158
+#: includes/Assets/AssetLoader.php:186
 msgid "Failed conversions"
 msgstr "失敗した変換"
 
 #. translators: %d: number of additional failures not listed
-#: includes/Assets/AssetLoader.php:160
+#: includes/Assets/AssetLoader.php:188
+#: includes/Assets/AssetLoader.php:233
 #, php-format
 msgid "…and %d more."
 msgstr "…他 %d 件。"
 
-#: includes/Assets/AssetLoader.php:161
+#: includes/Assets/AssetLoader.php:189
 msgid "Converted"
 msgstr "変換済み"
 
-#: includes/Assets/AssetLoader.php:162
+#: includes/Assets/AssetLoader.php:190
 msgid "Skipped"
 msgstr "スキップ"
 
-#: includes/Assets/AssetLoader.php:163
+#: includes/Assets/AssetLoader.php:191
 msgid "Failed"
 msgstr "失敗"
 
-#: includes/Assets/AssetLoader.php:164
+#: includes/Assets/AssetLoader.php:192
+#: includes/Assets/AssetLoader.php:234
 msgid "Something went wrong. Please try again."
 msgstr "問題が発生しました。もう一度お試しください。"
 
-#: includes/Assets/AssetLoader.php:197
+#. translators: 1: current count, 2: total count
+#: includes/Assets/AssetLoader.php:221
+#, php-format
+msgid "Cleaning %1$s of %2$s…"
+msgstr "%2$s 件中 %1$s 件をクリーンアップしています…"
+
+#: includes/Assets/AssetLoader.php:222
+msgid "Cleanup finished."
+msgstr "クリーンアップが完了しました。"
+
+#: includes/Assets/AssetLoader.php:223
+msgid "Delete existing WordPress thumbnails for every image in the Media Library? Originals stay. This cannot be undone."
+msgstr "メディアライブラリのすべての画像について、既存の WordPress サムネイルを削除しますか？オリジナルは残ります。この操作は元に戻せません。"
+
+#. translators: %d: number of cleaned images
+#: includes/Assets/AssetLoader.php:226
+#, php-format
+msgid "Cleaned: %d"
+msgstr "クリーンアップ済み: %d"
+
+#: includes/Assets/AssetLoader.php:231
+msgid "Failed cleanups"
+msgstr "クリーンアップに失敗"
+
+#: includes/Assets/AssetLoader.php:267
 msgid "Loading metadata…"
 msgstr "メタデータを読み込み中…"
 
-#: includes/Assets/AssetLoader.php:198
+#: includes/Assets/AssetLoader.php:268
 msgid "Metadata could not be loaded."
 msgstr "メタデータを読み込めませんでした。"
 
-#: includes/Assets/AssetLoader.php:199
+#: includes/Assets/AssetLoader.php:269
 msgid "Privacy status"
 msgstr "プライバシー状態"
 
-#: includes/Assets/AssetLoader.php:200
+#: includes/Assets/AssetLoader.php:270
 msgid "GPS removed and verified."
 msgstr "GPS を削除し、確認しました。"
 
-#: includes/Assets/AssetLoader.php:201
+#: includes/Assets/AssetLoader.php:271
 msgid "GPS could not be verified as removed."
 msgstr "GPS が削除されたことを確認できませんでした。"
 
-#: includes/Assets/AssetLoader.php:202
+#: includes/Assets/AssetLoader.php:272
 msgid "This file still contains location metadata."
 msgstr "このファイルにはまだ位置メタデータがあります。"
 
-#: includes/Assets/AssetLoader.php:203
+#: includes/Assets/AssetLoader.php:273
 msgid "No location metadata found in this file."
 msgstr "このファイルに位置メタデータは見つかりませんでした。"
 
-#: includes/Assets/AssetLoader.php:204
+#: includes/Assets/AssetLoader.php:274
 msgid "None"
 msgstr "なし"
 
-#: includes/Assets/AssetLoader.php:205
+#: includes/Assets/AssetLoader.php:275
 msgid "Metadata could not be read."
 msgstr "メタデータを読み取れませんでした。"
 
@@ -642,6 +712,7 @@ msgid "Already in the target format."
 msgstr "すでに変換先形式です。"
 
 #: includes/Upload/LibraryConverter.php:117
+#: includes/Upload/ThumbnailCleanup.php:48
 msgid "File is missing or unreadable."
 msgstr "ファイルが見つからないか、読み取れません。"
 
@@ -664,4 +735,36 @@ msgstr "十分に小さいため、変更しませんでした。"
 #: includes/Upload/LibraryConverter.php:220
 msgid "Could not regenerate image sizes."
 msgstr "画像サイズを再生成できませんでした。"
+
+#: includes/Upload/ThumbnailCleanup.php:33
+msgid "On-demand image generation must be on before thumbnails can be cleaned up."
+msgstr "サムネイルをクリーンアップする前に、オンデマンド画像生成をオンにする必要があります。"
+
+#: includes/Upload/ThumbnailCleanup.php:40
+msgid "Not an image attachment."
+msgstr "画像の添付ファイルではありません。"
+
+#: includes/Upload/ThumbnailCleanup.php:56
+msgid "Uploads folder is not available."
+msgstr "アップロードフォルダーを利用できません。"
+
+#: includes/Upload/ThumbnailCleanup.php:64
+msgid "Attachment file is outside the uploads folder."
+msgstr "添付ファイルがアップロードフォルダーの外にあります。"
+
+#: includes/Upload/ThumbnailCleanup.php:79
+msgid "GIF and SVG files are left alone."
+msgstr "GIF と SVG ファイルはそのままにします。"
+
+#: includes/Upload/ThumbnailCleanup.php:126
+msgid "Some thumbnail files could not be deleted."
+msgstr "一部のサムネイルファイルを削除できませんでした。"
+
+#: includes/Upload/ThumbnailCleanup.php:139
+msgid "No thumbnail files to remove."
+msgstr "削除するサムネイルファイルはありません。"
+
+#: includes/Upload/ThumbnailCleanup.php:145
+msgid "Thumbnails removed."
+msgstr "サムネイルを削除しました。"
 

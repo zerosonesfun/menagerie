@@ -3,7 +3,7 @@
  * Plugin Name:       Menagerie
  * Plugin URI:        https://wilcosky.com
  * Description:       Modern formats, on-demand sizes, responsive delivery, JPEG fallbacks, and GPS privacy in one shared-hosting-friendly plugin.
- * Version:           3.2.0
+ * Version:           3.2.1
  * Requires at least: 7.1
  * Requires PHP:      8.0
  * Author:            Billy Wilcosky
@@ -24,7 +24,7 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
-define('MENAGERIE_VERSION', '3.2.0');
+define('MENAGERIE_VERSION', '3.2.1');
 define('MENAGERIE_FILE', __FILE__);
 define('MENAGERIE_PATH', plugin_dir_path(__FILE__));
 define('MENAGERIE_URL', plugin_dir_url(__FILE__));

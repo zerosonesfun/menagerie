@@ -151,7 +151,7 @@ final class JpegCompanion {
 			}
 			$bytes = file_get_contents($result['path']);
 			if ($result['path'] !== $path && is_file($result['path'])) {
-				@unlink($result['path']);
+				wp_delete_file($result['path']);
 			}
 			if ($bytes === false || $bytes === '') {
 				$this->remember_frontend_companion_failure($attachment_id);
@@ -256,7 +256,7 @@ final class JpegCompanion {
 				}
 				$bytes = file_get_contents($result['path']);
 				if ($result['path'] !== $src && is_file($result['path'])) {
-					@unlink($result['path']);
+					wp_delete_file($result['path']);
 				}
 				if ($bytes === false || $bytes === '') {
 					continue;
@@ -322,7 +322,7 @@ final class JpegCompanion {
 		}
 		file_put_contents($tmp, $contents);
 		$check = wp_check_filetype_and_ext($tmp, $preferred_name, [ 'jpg|jpeg|jpe' => 'image/jpeg' ]);
-		@unlink($tmp);
+		wp_delete_file($tmp);
 
 		$mime = isset($check['type']) ? (string) $check['type'] : '';
 		if ($mime !== 'image/jpeg') {
@@ -396,13 +396,13 @@ final class JpegCompanion {
 
 		$path = $upload['file'];
 		if (! is_readable($path)) {
-			@unlink($path);
+			wp_delete_file($path);
 			return null;
 		}
 
 		$relative = _wp_relative_upload_path($path);
 		if (! is_string($relative) || $relative === '' || $this->resolve_under_uploads($relative) === null) {
-			@unlink($path);
+			wp_delete_file($path);
 			return null;
 		}
 
@@ -696,7 +696,7 @@ final class JpegCompanion {
 		delete_post_meta($attachment_id, MetaKeys::JPEG_HEIGHT);
 	}
 
-	private function delete_sized_companions(int $attachment_id): void {
+	public function delete_sized_companions(int $attachment_id): void {
 		$map = $this->get_sizes_map($attachment_id);
 		foreach ($map as $relative) {
 			$path = $this->resolve_under_uploads((string) $relative);
@@ -854,12 +854,8 @@ final class JpegCompanion {
 
 	private function delete_upload_file(string $path): void {
 		$this->ensure_upload_functions();
-		if (function_exists('wp_delete_file')) {
-			wp_delete_file($path);
-			return;
-		}
 		if (is_file($path)) {
-			@unlink($path);
+			wp_delete_file($path);
 		}
 	}
 
@@ -894,7 +890,7 @@ final class JpegCompanion {
 		if (defined('REST_REQUEST') && REST_REQUEST) {
 			return false;
 		}
-		$method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
+		$method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper(sanitize_text_field(wp_unslash((string) $_SERVER['REQUEST_METHOD']))) : 'GET';
 		return $method === 'GET' || $method === 'HEAD';
 	}
 

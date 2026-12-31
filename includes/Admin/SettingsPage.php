@@ -266,7 +266,7 @@ final class SettingsPage {
 			1,
 			100,
 			$settings,
-			__('Used by Tools → Image Converter when encoding to AVIF, WebP, JPEG, or PNG.', 'menagerie')
+			__('Used by Tools > Menagerie > Image Converter when encoding to AVIF, WebP, JPEG, or PNG.', 'menagerie')
 		);
 		$this->checkbox_row(
 			'convert_when_useful',
@@ -291,7 +291,7 @@ final class SettingsPage {
 		if ($state === 'cleared') {
 			echo '<div class="notice notice-success"><p>' . esc_html__('Generated image cache cleared. Original uploads were not deleted.', 'menagerie') . '</p></div>';
 		} elseif ($state === 'cleaned') {
-			$deleted = isset($_GET['menagerie_deleted']) ? (int) $_GET['menagerie_deleted'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$deleted = isset($_GET['menagerie_deleted']) ? absint(wp_unslash($_GET['menagerie_deleted'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			echo '<div class="notice notice-success"><p>' . esc_html(
 				sprintf(
 					/* translators: %d: number of cached files removed */
@@ -396,12 +396,12 @@ final class SettingsPage {
 		$val  = isset($settings[ $key ]) ? (int) $settings[ $key ] : 0;
 		echo '<tr><th scope="row"><label for="menagerie-' . esc_attr($key) . '">' . esc_html($label) . '</label></th><td>';
 		printf(
-			'<input type="number" class="small-text" name="%s" id="menagerie-%s" min="%d" max="%d" value="%d" />',
+			'<input type="number" class="small-text" name="%s" id="menagerie-%s" min="%s" max="%s" value="%s" />',
 			esc_attr($name),
 			esc_attr($key),
-			$min,
-			$max,
-			$val
+			esc_attr((string) $min),
+			esc_attr((string) $max),
+			esc_attr((string) $val)
 		);
 		if ($help !== null && $help !== '') {
 			echo '<p class="description">' . esc_html($help) . '</p>';

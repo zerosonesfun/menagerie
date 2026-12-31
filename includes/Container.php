@@ -104,10 +104,27 @@ final class Container {
 					$c->get(Upload\ImageEncoder::class)
 				);
 			},
+			Admin\ToolsPage::class => static function (self $c): Admin\ToolsPage {
+				return new Admin\ToolsPage(
+					$c->get(Admin\ImageConverterPage::class),
+					$c->get(Settings\Registry::class)
+				);
+			},
 			Admin\ImageConverterAjax::class => static function (self $c): Admin\ImageConverterAjax {
 				return new Admin\ImageConverterAjax(
 					$c->get(Upload\ImageEncoder::class),
 					$c->get(Upload\LibraryConverter::class)
+				);
+			},
+			Upload\ThumbnailCleanup::class => static function (self $c): Upload\ThumbnailCleanup {
+				return new Upload\ThumbnailCleanup(
+					$c->get(Settings\Registry::class)
+				);
+			},
+			Admin\ThumbnailCleanupAjax::class => static function (self $c): Admin\ThumbnailCleanupAjax {
+				return new Admin\ThumbnailCleanupAjax(
+					$c->get(Settings\Registry::class),
+					$c->get(Upload\ThumbnailCleanup::class)
 				);
 			},
 			Frontend\PictureFallback::class => static function (self $c): Frontend\PictureFallback {
@@ -213,7 +230,7 @@ final class Container {
 	public function get(string $id): object {
 		if (! isset($this->instances[$id])) {
 			if (! isset($this->factories[$id])) {
-				throw new \InvalidArgumentException('Unknown service: ' . $id);
+				throw new \InvalidArgumentException(esc_html('Unknown service: ' . $id));
 			}
 			$this->instances[$id] = ($this->factories[$id])($this);
 		}

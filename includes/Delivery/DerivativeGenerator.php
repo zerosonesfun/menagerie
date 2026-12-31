@@ -147,16 +147,16 @@ final class DerivativeGenerator {
 			}
 			$saved = $editor->save($tmp, $mime);
 			if (is_wp_error($saved)) {
-				@unlink($tmp);
+				wp_delete_file($tmp);
 				return null;
 			}
 			$out = isset($saved['path']) ? (string) $saved['path'] : $tmp;
 			$bytes = is_readable($out) ? file_get_contents($out) : false;
 			if ($out !== $tmp && is_file($out)) {
-				@unlink($out);
+				wp_delete_file($out);
 			}
 			if (is_file($tmp)) {
-				@unlink($tmp);
+				wp_delete_file($tmp);
 			}
 			if (! is_string($bytes) || $bytes === '') {
 				return null;

@@ -443,12 +443,12 @@ final class SourceResolver {
 	}
 
 	private function gif_is_animated(string $path): bool {
-		$fh = @fopen($path, 'rb');
+		$fh = @fopen($path, 'rb'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ($fh === false) {
 			return true;
 		}
-		$chunk = (string) fread($fh, 1024 * 256);
-		fclose($fh);
+		$chunk = (string) fread($fh, 1024 * 256); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+		fclose($fh); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		// Animated GIFs contain more than one image descriptor.
 		return substr_count($chunk, "\x00\x21\xF9\x04") > 1 || substr_count($chunk, "\x21\xF9\x04") > 1;
 	}

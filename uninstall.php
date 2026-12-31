@@ -23,6 +23,7 @@ $menagerie_uninstall_blog = static function (): void {
 	delete_option('menagerie_cache_stats');
 	delete_transient('menagerie_conflict_scan');
 	delete_transient('menagerie_cache_cleanup_lock');
+	delete_transient('menagerie_gen_unsigned');
 	wp_clear_scheduled_hook('menagerie_cache_cleanup');
 
 	$uploads_cache = wp_get_upload_dir();
@@ -58,7 +59,7 @@ $menagerie_uninstall_blog = static function (): void {
 							wp_delete_file($real);
 						}
 					}
-					@rmdir($dir);
+					@rmdir($dir); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
 				};
 				$menagerie_delete_cache_tree($cache_real);
 			}
@@ -190,7 +191,7 @@ $menagerie_uninstall_blog = static function (): void {
 						if (! is_dir($from_dir)) {
 							wp_mkdir_p($from_dir);
 						}
-						@rename($to_path, $from_path);
+						@rename($to_path, $from_path); // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
 					} elseif (is_file($to_path)) {
 						wp_delete_file($to_path);
 					}
@@ -211,7 +212,7 @@ $menagerie_uninstall_blog = static function (): void {
 					}
 				}
 			}
-			@rmdir($quarantine_dir);
+			@rmdir($quarantine_dir); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
 		}
 	}
 
@@ -234,23 +235,23 @@ $menagerie_uninstall_blog = static function (): void {
 	];
 
 	foreach ($meta_keys as $key) {
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 		$wpdb->delete($wpdb->postmeta, [ 'meta_key' => $key ], [ '%s' ]);
 	}
 
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	$wpdb->delete(
 		$wpdb->usermeta,
-		[ 'meta_key' => 'menagerie_dismiss_conflict_notice' ],
+		[ 'meta_key' => 'menagerie_dismiss_conflict_notice' ], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 		[ '%s' ]
 	);
 };
 
 if (is_multisite()) {
-	$site_ids = get_sites([ 'fields' => 'ids', 'number' => 0 ]);
-	if (is_array($site_ids)) {
-		foreach ($site_ids as $site_id) {
-			switch_to_blog((int) $site_id);
+	$menagerie_site_ids = get_sites([ 'fields' => 'ids', 'number' => 0 ]);
+	if (is_array($menagerie_site_ids)) {
+		foreach ($menagerie_site_ids as $menagerie_site_id) {
+			switch_to_blog((int) $menagerie_site_id);
 			$menagerie_uninstall_blog();
 			restore_current_blog();
 		}

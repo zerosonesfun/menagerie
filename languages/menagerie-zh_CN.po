@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Menagerie 3.2.0\n"
+"Project-Id-Version: Menagerie 3.2.1\n"
 "Report-Msgid-Bugs-To: https://wilcosky.com\n"
 "POT-Creation-Date: 2026-11-07\n"
 "PO-Revision-Date: 2026-11-07 12:00-0500\n"
@@ -21,6 +21,9 @@ msgstr ""
 #: includes/Admin/SettingsPage.php:30
 #: includes/Admin/SettingsPage.php:31
 #: includes/Admin/SettingsPage.php:46
+#: includes/Admin/ToolsPage.php:37
+#: includes/Admin/ToolsPage.php:38
+#: includes/Admin/ToolsPage.php:76
 msgid "Menagerie"
 msgstr "Menagerie"
 
@@ -40,32 +43,24 @@ msgstr "现代格式、按需尺寸、响应式交付、JPEG 回退和 GPS 隐�
 msgid "Billy Wilcosky"
 msgstr "Billy Wilcosky"
 
-#: includes/Admin/AttachmentMetadata.php:48
+#: includes/Admin/AttachmentMetadata.php:47
 msgid "Image metadata"
 msgstr "图像元数据"
 
-#: includes/Admin/AttachmentMetadata.php:67
-#: includes/Admin/AttachmentMetadata.php:126
+#: includes/Admin/AttachmentMetadata.php:66
+#: includes/Admin/AttachmentMetadata.php:105
 msgid "View metadata"
 msgstr "查看元数据"
 
-#: includes/Admin/AttachmentMetadata.php:74
-msgid "Menagerie image metadata"
-msgstr "Menagerie 图像元数据"
-
-#: includes/Admin/AttachmentMetadata.php:84
-msgid "Metadata is available for image attachments."
-msgstr "图像附件可以查看元数据。"
-
-#: includes/Admin/AttachmentMetadata.php:93
+#: includes/Admin/AttachmentMetadata.php:72
 msgid "You cannot view this metadata."
 msgstr "你无法查看这些元数据。"
 
-#: includes/Admin/AttachmentMetadata.php:99
+#: includes/Admin/AttachmentMetadata.php:78
 msgid "Image not found."
 msgstr "未找到图像。"
 
-#: includes/Admin/AttachmentMetadata.php:104
+#: includes/Admin/AttachmentMetadata.php:83
 msgid "The image file could not be read."
 msgstr "无法读取图像文件。"
 
@@ -91,11 +86,13 @@ msgstr "转换此图片时发生意外错误。"
 
 #. translators: %d: attachment ID
 #: includes/Admin/ImageConverterAjax.php:132
+#: includes/Admin/ThumbnailCleanupAjax.php:83
 #, php-format
 msgid "Attachment #%d"
 msgstr "附件 #%d"
 
 #: includes/Admin/ImageConverterAjax.php:139
+#: includes/Admin/ThumbnailCleanupAjax.php:90
 msgid "Unknown error."
 msgstr "未知错误。"
 
@@ -104,42 +101,44 @@ msgid "You are not allowed to convert images."
 msgstr "你无权转换图片。"
 
 #: includes/Admin/ImageConverterAjax.php:169
+#: includes/Admin/ThumbnailCleanupAjax.php:120
 msgid "Security check failed. Reload the page and try again."
 msgstr "安全检查失败。请重新加载页面后再试。"
 
-#: includes/Admin/ImageConverterPage.php:30
-#: includes/Admin/ImageConverterPage.php:31
-#: includes/Admin/ImageConverterPage.php:67
+#: includes/Admin/ImageConverterPage.php:55
 #: includes/Admin/SettingsPage.php:262
+#: includes/Admin/ToolsPage.php:45
+#: includes/Admin/ToolsPage.php:46
+#: includes/Admin/ToolsPage.php:78
 msgid "Image Converter"
 msgstr "图片转换器"
 
-#: includes/Admin/ImageConverterPage.php:68
-msgid "Convert existing Media Library images to one format. Converter quality and “Convert when useful” follow Settings → Menagerie. GIF and SVG files are skipped. JPEG flattens transparency. When JPEG companion is enabled, AVIF/WebP conversions also generate JPEG companions (full and sized when enabled) as public files, not Media Library items. Images already in the target format are skipped."
+#: includes/Admin/ImageConverterPage.php:56
+msgid "Convert existing Media Library images to one format. Converter quality and \"Convert when useful\" follow Settings > Menagerie. GIF and SVG files are skipped. JPEG flattens transparency. When JPEG companion is enabled, AVIF/WebP conversions also generate JPEG companions (full and sized when enabled) as public files, not Media Library items. Images already in the target format are skipped."
 msgstr "将媒体库中的现有图片转换为一种格式。转换器质量以及“有益时才转换”遵循 设置 → Menagerie。会跳过 GIF 和 SVG。JPEG 会扁平化透明区域。启用 JPEG 配套时，AVIF/WebP 转换还会生成 JPEG 配套（完整及启用时的各尺寸）作为公开文件，而不是媒体库项目。已是目标格式的图片会跳过。"
 
 #. translators: %s: comma-separated format names
-#: includes/Admin/ImageConverterPage.php:90
+#: includes/Admin/ImageConverterPage.php:78
 #, php-format
-msgid "This host cannot encode: %s. Those options are disabled. Check Tools → Site Health → Info → Media handling."
+msgid "This host cannot encode: %s. Those options are disabled. Check Tools > Site Health > Info > Media handling."
 msgstr "此主机无法编码：%s。这些选项已禁用。请查看 工具 → 站点健康 → 信息 → 媒体处理。"
 
-#: includes/Admin/ImageConverterPage.php:99
+#: includes/Admin/ImageConverterPage.php:87
 msgid "Convert to"
 msgstr "转换为"
 
-#: includes/Admin/ImageConverterPage.php:133
+#: includes/Admin/ImageConverterPage.php:121
 msgid "Convert library"
 msgstr "转换媒体库"
 
-#: includes/Admin/ImageConverterPage.php:135
+#: includes/Admin/ImageConverterPage.php:123
 msgid "No convertible formats are available on this host."
 msgstr "此主机上没有可用的可转换格式。"
 
 #. translators: %s: format name (AVIF or WebP)
 #: includes/Admin/Notices.php:54
 #, php-format
-msgid "Upload output is set to %s, but this server cannot encode that format. Chrome/Edge with client-side media processing can still convert in the browser; other browsers fall back to the server and may leave JPEG/PNG unchanged. Check Tools → Site Health → Info → Media handling."
+msgid "Upload output is set to %s, but this server cannot encode that format. Chrome/Edge with client-side media processing can still convert in the browser; other browsers fall back to the server and may leave JPEG/PNG unchanged. Check Tools > Site Health > Info > Media handling."
 msgstr "上传输出已设为 %s，但此服务器无法编码该格式。支持客户端媒体处理的 Chrome/Edge 仍可在浏览器中转换；其他浏览器会回退到服务器，并可能保持 JPEG/PNG 不变。请查看 工具 → 站点健康 → 信息 → 媒体处理。"
 
 #: includes/Admin/Notices.php:61
@@ -149,7 +148,7 @@ msgstr "此服务器无法编码 JPEG。在 GD 或 ImageMagick 支持 JPEG 之�
 #. translators: %s: comma-separated format names
 #: includes/Admin/Notices.php:77
 #, php-format
-msgid "This server may not decode %s. JPEG companions for those uploads may fail. Check Tools → Site Health → Info → Media handling."
+msgid "This server may not decode %s. JPEG companions for those uploads may fail. Check Tools > Site Health > Info > Media handling."
 msgstr "此服务器可能无法解码 %s。这些上传的 JPEG 配套可能会失败。请查看 工具 → 站点健康 → 信息 → 媒体处理。"
 
 #: includes/Admin/Notices.php:84
@@ -413,8 +412,8 @@ msgid "Converter quality (1-100)"
 msgstr "转换器质量（1-100）"
 
 #: includes/Admin/SettingsPage.php:269
-msgid "Used by Tools → Image Converter when encoding to AVIF, WebP, JPEG, or PNG."
-msgstr "由 工具 → 图片转换器 在编码为 AVIF、WebP、JPEG 或 PNG 时使用。"
+msgid "Used by Tools > Menagerie > Image Converter when encoding to AVIF, WebP, JPEG, or PNG."
+msgstr "由 工具 > Menagerie > 图片转换器 在编码为 AVIF、WebP、JPEG 或 PNG 时使用。"
 
 #: includes/Admin/SettingsPage.php:273
 msgid "Convert when useful"
@@ -486,109 +485,180 @@ msgstr "删除生成的缓存文件？原始上传会保留。"
 msgid "Clear generated cache"
 msgstr "清除生成的缓存"
 
-#: includes/Assets/AssetLoader.php:145
+#: includes/Admin/ThumbnailCleanupAjax.php:70
+msgid "Unexpected error while cleaning this image."
+msgstr "清理此图片时发生意外错误。"
+
+#: includes/Admin/ThumbnailCleanupAjax.php:114
+msgid "You are not allowed to clean up thumbnails."
+msgstr "您无权清理缩略图。"
+
+#: includes/Admin/ThumbnailCleanupAjax.php:131
+msgid "Turn on on-demand image generation before running cleanup."
+msgstr "请先开启按需图片生成，然后再运行清理。"
+
+#: includes/Admin/ToolsPage.php:77
+msgid "Menagerie tools"
+msgstr "Menagerie 工具"
+
+#: includes/Admin/ToolsPage.php:79
+#: includes/Admin/ToolsPage.php:122
+msgid "Thumbnail cleanup"
+msgstr "缩略图清理"
+
+#: includes/Admin/ToolsPage.php:123
+msgid "Delete WordPress thumbnail files already in the Media Library. Originals, attachment posts, and full JPEG companions stay. After this, Menagerie creates sizes on demand and stores them in the cache."
+msgstr "删除媒体库中已有的 WordPress 缩略图文件。原图、附件文章和完整 JPEG 配套会保留。之后 Menagerie 会按需创建尺寸并保存在缓存中。"
+
+#: includes/Admin/ToolsPage.php:127
+msgid "Direct links to old thumbnail files can 404 after cleanup, including CSS backgrounds and hotlinked -300x200.jpg URLs. Those files stay missing until a page Menagerie can rewrite requests the size again."
+msgstr "清理后，旧缩略图的直接链接可能返回 404，包括 CSS 背景和热链的 -300x200.jpg 网址。这些文件会一直缺失，直到 Menagerie 能改写的页面再次请求该尺寸。"
+
+#: includes/Admin/ToolsPage.php:134
+msgid "Turn on on-demand image generation before running cleanup. Otherwise pages that ask for a missing size can break."
+msgstr "请先开启按需图片生成，然后再运行清理。否则请求缺失尺寸的页面可能会出错。"
+
+#: includes/Admin/ToolsPage.php:135
+msgid "Open Settings > Menagerie"
+msgstr "打开 设置 > Menagerie"
+
+#: includes/Admin/ToolsPage.php:141
+msgid "Clean up thumbnails"
+msgstr "清理缩略图"
+
+#: includes/Assets/AssetLoader.php:173
+#: includes/Assets/AssetLoader.php:219
 msgid "Starting…"
 msgstr "正在开始…"
 
-#: includes/Assets/AssetLoader.php:146
+#: includes/Assets/AssetLoader.php:174
 msgid "Converting…"
 msgstr "正在转换…"
 
 #. translators: 1: current count, 2: total count
-#: includes/Assets/AssetLoader.php:148
+#: includes/Assets/AssetLoader.php:176
 #, php-format
 msgid "Converting %1$s of %2$s…"
 msgstr "正在转换第 %1$s 张，共 %2$s 张…"
 
-#: includes/Assets/AssetLoader.php:149
+#: includes/Assets/AssetLoader.php:177
 msgid "Conversion finished."
 msgstr "转换完成。"
 
-#: includes/Assets/AssetLoader.php:150
+#: includes/Assets/AssetLoader.php:178
 msgid "Convert all Media Library images to the selected format? This cannot be undone."
 msgstr "要将媒体库中的所有图片转换为所选格式吗？此操作无法撤销。"
 
-#: includes/Assets/AssetLoader.php:151
+#: includes/Assets/AssetLoader.php:179
+#: includes/Assets/AssetLoader.php:224
 msgid "No images found in the Media Library."
 msgstr "媒体库中未找到图片。"
 
 #. translators: %d: number of converted images
-#: includes/Assets/AssetLoader.php:153
+#: includes/Assets/AssetLoader.php:181
 #, php-format
 msgid "Converted: %d"
 msgstr "已转换：%d"
 
 #. translators: %d: number of skipped images
-#: includes/Assets/AssetLoader.php:155
+#: includes/Assets/AssetLoader.php:183
+#: includes/Assets/AssetLoader.php:228
 #, php-format
 msgid "Skipped: %d"
 msgstr "已跳过：%d"
 
 #. translators: %d: number of failed images
-#: includes/Assets/AssetLoader.php:157
+#: includes/Assets/AssetLoader.php:185
+#: includes/Assets/AssetLoader.php:230
 #, php-format
 msgid "Failed: %d"
 msgstr "失败：%d"
 
-#: includes/Assets/AssetLoader.php:158
+#: includes/Assets/AssetLoader.php:186
 msgid "Failed conversions"
 msgstr "转换失败"
 
 #. translators: %d: number of additional failures not listed
-#: includes/Assets/AssetLoader.php:160
+#: includes/Assets/AssetLoader.php:188
+#: includes/Assets/AssetLoader.php:233
 #, php-format
 msgid "…and %d more."
 msgstr "…还有 %d 个。"
 
-#: includes/Assets/AssetLoader.php:161
+#: includes/Assets/AssetLoader.php:189
 msgid "Converted"
 msgstr "已转换"
 
-#: includes/Assets/AssetLoader.php:162
+#: includes/Assets/AssetLoader.php:190
 msgid "Skipped"
 msgstr "已跳过"
 
-#: includes/Assets/AssetLoader.php:163
+#: includes/Assets/AssetLoader.php:191
 msgid "Failed"
 msgstr "失败"
 
-#: includes/Assets/AssetLoader.php:164
+#: includes/Assets/AssetLoader.php:192
+#: includes/Assets/AssetLoader.php:234
 msgid "Something went wrong. Please try again."
 msgstr "出了点问题。请重试。"
 
-#: includes/Assets/AssetLoader.php:197
+#. translators: 1: current count, 2: total count
+#: includes/Assets/AssetLoader.php:221
+#, php-format
+msgid "Cleaning %1$s of %2$s…"
+msgstr "正在清理 %1$s / %2$s…"
+
+#: includes/Assets/AssetLoader.php:222
+msgid "Cleanup finished."
+msgstr "清理完成。"
+
+#: includes/Assets/AssetLoader.php:223
+msgid "Delete existing WordPress thumbnails for every image in the Media Library? Originals stay. This cannot be undone."
+msgstr "删除媒体库中每张图片的现有 WordPress 缩略图？原图会保留。此操作无法撤销。"
+
+#. translators: %d: number of cleaned images
+#: includes/Assets/AssetLoader.php:226
+#, php-format
+msgid "Cleaned: %d"
+msgstr "已清理：%d"
+
+#: includes/Assets/AssetLoader.php:231
+msgid "Failed cleanups"
+msgstr "清理失败"
+
+#: includes/Assets/AssetLoader.php:267
 msgid "Loading metadata…"
 msgstr "正在加载元数据…"
 
-#: includes/Assets/AssetLoader.php:198
+#: includes/Assets/AssetLoader.php:268
 msgid "Metadata could not be loaded."
 msgstr "无法加载元数据。"
 
-#: includes/Assets/AssetLoader.php:199
+#: includes/Assets/AssetLoader.php:269
 msgid "Privacy status"
 msgstr "隐私状态"
 
-#: includes/Assets/AssetLoader.php:200
+#: includes/Assets/AssetLoader.php:270
 msgid "GPS removed and verified."
 msgstr "已移除并验证 GPS。"
 
-#: includes/Assets/AssetLoader.php:201
+#: includes/Assets/AssetLoader.php:271
 msgid "GPS could not be verified as removed."
 msgstr "无法确认 GPS 已被移除。"
 
-#: includes/Assets/AssetLoader.php:202
+#: includes/Assets/AssetLoader.php:272
 msgid "This file still contains location metadata."
 msgstr "此文件仍包含位置元数据。"
 
-#: includes/Assets/AssetLoader.php:203
+#: includes/Assets/AssetLoader.php:273
 msgid "No location metadata found in this file."
 msgstr "此文件中未找到位置元数据。"
 
-#: includes/Assets/AssetLoader.php:204
+#: includes/Assets/AssetLoader.php:274
 msgid "None"
 msgstr "无"
 
-#: includes/Assets/AssetLoader.php:205
+#: includes/Assets/AssetLoader.php:275
 msgid "Metadata could not be read."
 msgstr "无法读取元数据。"
 
@@ -642,6 +712,7 @@ msgid "Already in the target format."
 msgstr "已是目标格式。"
 
 #: includes/Upload/LibraryConverter.php:117
+#: includes/Upload/ThumbnailCleanup.php:48
 msgid "File is missing or unreadable."
 msgstr "文件缺失或不可读。"
 
@@ -664,4 +735,36 @@ msgstr "已经足够小；未作更改。"
 #: includes/Upload/LibraryConverter.php:220
 msgid "Could not regenerate image sizes."
 msgstr "无法重新生成图片尺寸。"
+
+#: includes/Upload/ThumbnailCleanup.php:33
+msgid "On-demand image generation must be on before thumbnails can be cleaned up."
+msgstr "清理缩略图之前必须开启按需图片生成。"
+
+#: includes/Upload/ThumbnailCleanup.php:40
+msgid "Not an image attachment."
+msgstr "不是图片附件。"
+
+#: includes/Upload/ThumbnailCleanup.php:56
+msgid "Uploads folder is not available."
+msgstr "上传文件夹不可用。"
+
+#: includes/Upload/ThumbnailCleanup.php:64
+msgid "Attachment file is outside the uploads folder."
+msgstr "附件文件位于上传文件夹之外。"
+
+#: includes/Upload/ThumbnailCleanup.php:79
+msgid "GIF and SVG files are left alone."
+msgstr "GIF 和 SVG 文件保持不变。"
+
+#: includes/Upload/ThumbnailCleanup.php:126
+msgid "Some thumbnail files could not be deleted."
+msgstr "部分缩略图文件无法删除。"
+
+#: includes/Upload/ThumbnailCleanup.php:139
+msgid "No thumbnail files to remove."
+msgstr "没有可删除的缩略图文件。"
+
+#: includes/Upload/ThumbnailCleanup.php:145
+msgid "Thumbnails removed."
+msgstr "缩略图已删除。"
 
