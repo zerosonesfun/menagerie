@@ -21,6 +21,16 @@ def add(en: str, **langs: str) -> None:
 
 
 add(
+	"https://github.com/zerosonesfun/menagerie",
+	es_ES="https://github.com/zerosonesfun/menagerie",
+	fr_FR="https://github.com/zerosonesfun/menagerie",
+	de_DE="https://github.com/zerosonesfun/menagerie",
+	nl_NL="https://github.com/zerosonesfun/menagerie",
+	ru_RU="https://github.com/zerosonesfun/menagerie",
+	zh_CN="https://github.com/zerosonesfun/menagerie",
+	ja="https://github.com/zerosonesfun/menagerie",
+)
+add(
 	"https://wilcosky.com",
 	es_ES="https://wilcosky.com",
 	fr_FR="https://wilcosky.com",

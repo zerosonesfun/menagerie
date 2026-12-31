@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Menagerie
- * Plugin URI:        https://wilcosky.com
+ * Plugin URI:        https://github.com/zerosonesfun/menagerie
  * Description:       Modern formats, on-demand sizes, responsive delivery, JPEG fallbacks, and GPS privacy in one shared-hosting-friendly plugin.
  * Version:           3.2.1
  * Requires at least: 7.1

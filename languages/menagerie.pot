@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T21:36:29+00:00\n"
+"POT-Creation-Date: 2026-12-31T23:25:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: menagerie\n"
@@ -26,9 +26,8 @@ msgid "Menagerie"
 msgstr ""
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: menagerie.php
-msgid "https://wilcosky.com"
+msgid "https://github.com/zerosonesfun/menagerie"
 msgstr ""
 
 #. Description of the plugin
@@ -39,6 +38,11 @@ msgstr ""
 #. Author of the plugin
 #: menagerie.php
 msgid "Billy Wilcosky"
+msgstr ""
+
+#. Author URI of the plugin
+#: menagerie.php
+msgid "https://wilcosky.com"
 msgstr ""
 
 #: includes/Admin/AttachmentMetadata.php:47

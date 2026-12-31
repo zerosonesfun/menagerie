@@ -28,10 +28,9 @@ msgid "Menagerie"
 msgstr "Menagerie"
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: menagerie.php
-msgid "https://wilcosky.com"
-msgstr "https://wilcosky.com"
+msgid "https://github.com/zerosonesfun/menagerie"
+msgstr "https://github.com/zerosonesfun/menagerie"
 
 #. Description of the plugin
 #: menagerie.php
@@ -42,6 +41,11 @@ msgstr "Moderne formaten, formaten op aanvraag, responsive levering, JPEG-fallba
 #: menagerie.php
 msgid "Billy Wilcosky"
 msgstr "Billy Wilcosky"
+
+#. Author URI of the plugin
+#: menagerie.php
+msgid "https://wilcosky.com"
+msgstr "https://wilcosky.com"
 
 #: includes/Admin/AttachmentMetadata.php:47
 msgid "Image metadata"
