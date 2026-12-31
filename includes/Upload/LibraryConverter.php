@@ -21,7 +21,8 @@ final class LibraryConverter {
 	public function __construct(
 		private Registry $registry,
 		private ImageEncoder $encoder,
-		private JpegCompanion $companion
+		private JpegCompanion $companion,
+		private GpsPrivacy $privacy
 	) {
 	}
 
@@ -156,6 +157,22 @@ final class LibraryConverter {
 		$new_mime = $result['mime'];
 		$new_size = $result['bytes'];
 
+		$this->privacy->copy_metadata($path, $new_path, true);
+
+		if (! $this->privacy->process_file($new_path)) {
+			if ($new_path !== $path && is_file($new_path)) {
+				@unlink($new_path);
+			}
+			return [
+				'status'  => 'failed',
+				'message' => __('GPS location could not be removed from the converted image.', 'menagerie'),
+			];
+		}
+		$clean_size = @filesize($new_path);
+		if ($clean_size !== false) {
+			$new_size = (int) $clean_size;
+		}
+
 		if (! $force && ! empty($settings['convert_when_useful']) && $new_size >= $original_bytes) {
 			if ($new_path !== $path && is_file($new_path)) {
 				@unlink($new_path);
@@ -241,6 +258,8 @@ final class LibraryConverter {
 			// Primary is no longer modern - drop any leftover companion file/meta.
 			$this->companion->delete_for_attachment($attachment_id);
 		}
+
+		$this->privacy->process_attachment($attachment_id);
 
 		return [
 			'status'         => 'converted',

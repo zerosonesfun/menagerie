@@ -246,9 +246,32 @@ final class UploadOutcome {
 
 		$notify = $outcome !== self::OUTCOME_NONE;
 		$this->store_outcome($attachment_id, $outcome, $notify);
+		$this->sync_attachment_mime($attachment_id);
 		$this->handled_this_request[ $attachment_id ] = true;
 
 		return $rescued;
+	}
+
+	/**
+	 * WordPress can convert the uploaded file without updating post_mime_type.
+	 */
+	private function sync_attachment_mime(int $attachment_id): void {
+		$path = get_attached_file($attachment_id, true);
+		if (! is_string($path) || $path === '' || ! is_readable($path)) {
+			return;
+		}
+		$check = wp_check_filetype($path);
+		$file_mime = isset($check['type']) ? (string) $check['type'] : '';
+		$post_mime = (string) get_post_mime_type($attachment_id);
+		if ($file_mime === '' || $file_mime === $post_mime || ! str_starts_with($file_mime, 'image/')) {
+			return;
+		}
+		wp_update_post(
+			[
+				'ID'             => $attachment_id,
+				'post_mime_type' => $file_mime,
+			]
+		);
 	}
 
 	private function is_terminal_outcome(string $outcome): bool {

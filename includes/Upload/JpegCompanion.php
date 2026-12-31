@@ -18,9 +18,12 @@ if (! defined('ABSPATH')) {
 }
 
 final class JpegCompanion {
+	private int $frontend_recoveries = 0;
+
 	public function __construct(
 		private Registry $registry,
-		private ImageEncoder $encoder
+		private ImageEncoder $encoder,
+		private GpsPrivacy $privacy
 	) {
 	}
 
@@ -110,7 +113,7 @@ final class JpegCompanion {
 	 *
 	 * @param array<string, mixed>|null $metadata Live metadata when available.
 	 */
-	public function ensure_from_attachment(int $attachment_id, ?array $metadata = null): bool {
+	public function ensure_from_attachment(int $attachment_id, ?array $metadata = null, bool $priority_frontend = false): bool {
 		$settings = $this->registry->get();
 		if (empty($settings['jpeg_companion'])) {
 			return false;
@@ -122,6 +125,10 @@ final class JpegCompanion {
 
 		$path = get_attached_file($attachment_id, true);
 		if (! is_string($path) || $path === '' || ! is_readable($path)) {
+			return false;
+		}
+
+		if (! $this->allow_frontend_recovery($attachment_id, $priority_frontend)) {
 			return false;
 		}
 
@@ -139,6 +146,7 @@ final class JpegCompanion {
 				$max
 			);
 			if ($result === null) {
+				$this->remember_frontend_companion_failure($attachment_id);
 				return false;
 			}
 			$bytes = file_get_contents($result['path']);
@@ -146,6 +154,7 @@ final class JpegCompanion {
 				@unlink($result['path']);
 			}
 			if ($bytes === false || $bytes === '') {
+				$this->remember_frontend_companion_failure($attachment_id);
 				return false;
 			}
 		}
@@ -153,9 +162,20 @@ final class JpegCompanion {
 		$base = pathinfo($path, PATHINFO_FILENAME);
 		$name = (is_string($base) && $base !== '' ? $base : 'image') . '-menagerie-fb.jpg';
 
-		if (! $this->store_bytes($attachment_id, $bytes, $name)) {
+		$bytes = $this->privacy->copy_metadata_bytes($path, $bytes);
+		$clean = $this->privacy->process_bytes($bytes);
+		if ($clean === null) {
+			$this->remember_frontend_companion_failure($attachment_id);
 			return false;
 		}
+		$bytes = $clean;
+
+		if (! $this->store_bytes($attachment_id, $bytes, $name)) {
+			$this->remember_frontend_companion_failure($attachment_id);
+			return false;
+		}
+
+		delete_transient($this->failure_transient_key($attachment_id));
 
 		if (! empty($settings['jpeg_companion_sizes'])) {
 			$this->ensure_sized_companions($attachment_id, true, $metadata);
@@ -247,6 +267,13 @@ final class JpegCompanion {
 			$stem = is_string($stem) && $stem !== '' ? $stem : 'image';
 			$name = sanitize_file_name($stem . '-menagerie-fb-' . $size_name . '.jpg');
 
+			$bytes = $this->privacy->copy_metadata_bytes($src, $bytes);
+			$clean = $this->privacy->process_bytes($bytes);
+			if ($clean === null) {
+				continue;
+			}
+			$bytes = $clean;
+
 			$relative = $this->write_companion_file($attachment_id, $bytes, $name, $map[ $size_name ] ?? null);
 			if ($relative !== null) {
 				$map[ $size_name ] = $relative;
@@ -259,7 +286,7 @@ final class JpegCompanion {
 			if (! in_array($key, $valid_names, true)) {
 				$old = $this->resolve_under_uploads((string) $map[ $key ]);
 				if ($old !== null && is_file($old)) {
-					wp_delete_file($old);
+					$this->delete_upload_file($old);
 				}
 				unset($map[ $key ]);
 			}
@@ -288,7 +315,8 @@ final class JpegCompanion {
 			return false;
 		}
 
-		$tmp = wp_tempnam('menagerie-jpeg-check');
+		$this->ensure_upload_functions();
+		$tmp = function_exists('wp_tempnam') ? wp_tempnam('menagerie-jpeg-check') : tempnam(sys_get_temp_dir(), 'menagerie-jpeg-check');
 		if (! is_string($tmp) || $tmp === '') {
 			return false;
 		}
@@ -342,7 +370,7 @@ final class JpegCompanion {
 		update_post_meta($attachment_id, MetaKeys::JPEG_HEIGHT, $height);
 
 		if ($old_path !== null && $old_path !== $path && is_file($old_path)) {
-			wp_delete_file($old_path);
+			$this->delete_upload_file($old_path);
 		}
 
 		return true;
@@ -360,6 +388,7 @@ final class JpegCompanion {
 		?string $replace_relative
 	): ?string {
 		unset($attachment_id);
+		$this->ensure_upload_functions();
 		$upload = wp_upload_bits($filename, null, $contents);
 		if (! empty($upload['error']) || empty($upload['file']) || ! is_string($upload['file'])) {
 			return null;
@@ -380,7 +409,7 @@ final class JpegCompanion {
 		if ($replace_relative !== null && $replace_relative !== $relative) {
 			$old = $this->resolve_under_uploads($replace_relative);
 			if ($old !== null && $old !== $path && is_file($old)) {
-				wp_delete_file($old);
+				$this->delete_upload_file($old);
 			}
 		}
 
@@ -660,7 +689,7 @@ final class JpegCompanion {
 
 		$path = $this->get_path($attachment_id);
 		if ($path !== null && is_file($path)) {
-			wp_delete_file($path);
+			$this->delete_upload_file($path);
 		}
 		delete_post_meta($attachment_id, MetaKeys::JPEG_RELATIVE);
 		delete_post_meta($attachment_id, MetaKeys::JPEG_WIDTH);
@@ -672,7 +701,7 @@ final class JpegCompanion {
 		foreach ($map as $relative) {
 			$path = $this->resolve_under_uploads((string) $relative);
 			if ($path !== null && is_file($path)) {
-				wp_delete_file($path);
+				$this->delete_upload_file($path);
 			}
 		}
 		delete_post_meta($attachment_id, MetaKeys::JPEG_SIZES);
@@ -810,6 +839,73 @@ final class JpegCompanion {
 		}
 
 		return $path;
+	}
+
+	/**
+	 * Front-end Open Graph and picture fallback can regenerate a missing companion.
+	 * wp_tempnam(), wp_upload_bits(), and wp_delete_file() live in wp-admin.
+	 */
+	private function ensure_upload_functions(): void {
+		if (function_exists('wp_tempnam') && function_exists('wp_upload_bits') && function_exists('wp_delete_file')) {
+			return;
+		}
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+	}
+
+	private function delete_upload_file(string $path): void {
+		$this->ensure_upload_functions();
+		if (function_exists('wp_delete_file')) {
+			wp_delete_file($path);
+			return;
+		}
+		if (is_file($path)) {
+			@unlink($path);
+		}
+	}
+
+	/**
+	 * Public page renders may rebuild a missing companion, but only a couple
+	 * per request so a gallery cannot encode dozens of JPEGs before HTML is sent.
+	 */
+	private function allow_frontend_recovery(int $attachment_id, bool $priority_frontend): bool {
+		if (! $this->is_frontend_page_render()) {
+			return true;
+		}
+		if (get_transient($this->failure_transient_key($attachment_id))) {
+			return false;
+		}
+		if ($priority_frontend) {
+			return true;
+		}
+		if ($this->frontend_recoveries >= 2) {
+			return false;
+		}
+		++$this->frontend_recoveries;
+		return true;
+	}
+
+	private function is_frontend_page_render(): bool {
+		if (is_admin() || wp_doing_ajax() || wp_doing_cron()) {
+			return false;
+		}
+		if (defined('WP_CLI') && WP_CLI) {
+			return false;
+		}
+		if (defined('REST_REQUEST') && REST_REQUEST) {
+			return false;
+		}
+		$method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
+		return $method === 'GET' || $method === 'HEAD';
+	}
+
+	private function remember_frontend_companion_failure(int $attachment_id): void {
+		if ($attachment_id > 0 && $this->is_frontend_page_render()) {
+			set_transient($this->failure_transient_key($attachment_id), 1, 15 * MINUTE_IN_SECONDS);
+		}
+	}
+
+	private function failure_transient_key(int $attachment_id): string {
+		return 'menagerie_fb_fail_' . $attachment_id;
 	}
 
 	private function bytes_look_like_jpeg(string $contents): bool {

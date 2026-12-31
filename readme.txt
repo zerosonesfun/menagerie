@@ -1,64 +1,131 @@
 === Menagerie ===
 Contributors: billywilcosky
-Tags: images, jpeg, webp, avif, media, companion, fallback
+Tags: images, webp, avif, performance, cache, privacy
 Requires at least: 7.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.0.4
+Stable tag: 3.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Optional WebP/AVIF upload conversion, JPEG companions, picture/OG fallback, and bulk library conversion for WordPress 7.1+.
+Modern formats, on-demand sizes, responsive delivery, JPEG fallbacks, and GPS privacy in one plugin that runs on shared hosting.
 
 == Description ==
 
-Menagerie by Billy Wilcosky (https://wilcosky.com) is the compatibility layer around WordPress 7.1+ client-side media processing:
+Menagerie is a WordPress image plugin. It converts uploads, serves smaller sizes when a page needs them, keeps JPEG fallbacks for older browsers and social previews, and can strip GPS from new photos.
 
-* Optional upload output: keep as uploaded, or convert JPEG/PNG to WebP or AVIF via WordPress’s native format filter (CSMP and server uploads)
-* If AVIF is selected but does not land, Menagerie may rescue to WebP on the server when the host supports it
-* Menagerie adds JPEG companions for older browsers and social previews
-* Editable admin and front-end upload toasts so you can see what format uploaded
-* Automatic `<picture>` fallback (modern srcset + JPEG fallback srcset)
-* Open Graph replaces existing og:image / Twitter image URLs with the JPEG companion when they map to that attachment (SEO plugins, Jetpack, or other head output)
-* Tools → Image Converter for bulk Media Library format conversion
+A lot of sites end up with separate plugins for those jobs, plus a CDN. Menagerie does the work on your own host with GD or Imagick. There is no outside encoding service and no extra account.
 
-No outside encode services - everything stays on your site.
+WordPress 7.1 already processes uploads. Menagerie adds:
+
+* WebP or AVIF output for JPEG and PNG uploads, or leave files as uploaded
+* On-demand sizes, so new uploads can skip the usual thumbnail pile
+* `srcset` so phones get a smaller file and large screens still get a sharp one
+* WebP and AVIF delivery when the server can encode them
+* JPEG companions, `<picture>` fallback, and Open Graph / Twitter image rewrites
+* A cache in `uploads/menagerie-cache/` with size limits, expiration, and batched cleanup
+* GPS removal from new JPEG, PNG, WebP, and AVIF files, including latitude, longitude, altitude, time, direction, and matching XMP or IPTC location fields
+
+Copyright and creator stay, including after a format conversion. Existing library files are left alone until Menagerie converts, compresses, or generates a copy of them. If a new upload cannot be verified as GPS-clean, Menagerie does not serve that file publicly.
+
+Existing images keep working. If a thumbnail is already on disk, WordPress keeps serving it. If a new size cannot be generated, the original image is served.
+
+= After activation =
+
+On-demand generation, skipping new WordPress thumbnails, responsive delivery, WebP delivery, AVIF delivery, and GPS privacy are on by default. Change any of that in **Settings > Menagerie**.
+
+You also get upload toasts, **Tools > Image Converter**, a **View metadata** action in the Media Library, and cache stats with cleanup and clear-cache buttons. Clearing the cache leaves originals alone.
 
 == Installation ==
 
-1. Upload the plugin and activate it (WordPress 7.1+)
-2. Go to **Settings → Menagerie** and choose upload format, companion, and converter options
-3. Upload images as usual - WordPress processes them; Menagerie adds JPEG companions when needed
+1. Upload the plugin and activate it. Menagerie needs WordPress 7.1 or newer.
+2. Open **Settings > Menagerie**.
+3. Leave the defaults on, or change upload format, fallbacks, cache limits, and the GPS setting.
+4. Upload images as usual.
 
-To convert images already in your Media Library, use **Tools → Image Converter**.
+To convert images already in the Media Library, use **Tools > Image Converter**.
 
 == Frequently Asked Questions ==
 
-= Does Menagerie still optimize uploads in the browser? =
+= Do I still need a CDN or other image plugins? =
 
-No. WordPress 7.1+ owns upload processing. Use **Upload output format** to ask WordPress to convert JPEG/PNG to WebP or AVIF. Menagerie also provides JPEG companions, picture/OG fallback, and the Image Converter.
+Menagerie covers conversion, on-demand resizing, responsive delivery, JPEG fallbacks, Open Graph images, and cache cleanup on your own host. A CDN can still sit in front of the site if you already use one.
 
-= How do I convert new uploads to WebP or AVIF? =
+= Will this break images that are already on my site? =
 
-**Settings → Menagerie → Upload output format.** Choose WebP or AVIF. This uses WordPress’s `image_editor_output_format` filter so client-side media processing and server uploads stay in sync. Leave “Keep as uploaded” for stock WordPress behavior.
+No. Existing originals and thumbnail files stay where they are. Menagerie only creates a new copy when a requested size file is missing. Clearing the cache never deletes Media Library files.
+
+= Does Menagerie delete my original uploads? =
+
+Originals, WordPress attachment files, and JPEG companions stay in place. Cache cleanup only removes generated copies in `uploads/menagerie-cache/`. The exception is a new upload that still cannot be verified clean after GPS removal. That file is moved out of the public uploads path so location data is not served.
+
+= Why skip WordPress thumbnails? =
+
+WordPress normally writes several extra files for every upload, even if a page never uses them. With on-demand generation on, new uploads keep the original, and Menagerie creates a size the first time it is requested. Later requests reuse the cached copy.
 
 = What is the JPEG companion? =
 
-An extra JPEG kept alongside AVIF/WebP so older browsers and social networks can still show the image. It is generated on the server after upload (WordPress does not expose a client-side companion API for format conversion). It lives in uploads and is linked to the attachment - it is not a separate Media Library item. Optionally, sized JPEG companions are generated for intermediate sizes.
+AVIF and WebP are smaller, but some browsers and social networks still need JPEG. The companion is an extra JPEG stored in uploads and linked to the attachment. It is not a second Media Library item. Social previews use that JPEG when Open Graph rewriting is on.
 
-= Will this break my uploads? =
+= How do I convert new uploads to WebP or AVIF? =
 
-No. Menagerie does not intercept the upload pipeline. If companion generation fails, the primary AVIF/WebP attachment still works.
-
-= Are GIFs converted? =
-
-No. GIFs (and SVGs) are left alone by the Image Converter. Upload output format only maps JPEG and PNG.
+Go to **Settings > Menagerie > Upload output format**. Choose WebP or AVIF. Leave **Keep as uploaded** if you want stock WordPress behavior.
 
 = How do I convert old Media Library images? =
 
-**Tools → Image Converter**. Pick a format and run the batch. Quality and “Convert when useful” are in Settings → Menagerie.
+Use **Tools > Image Converter**. Pick a format and run the batch. Quality and **Convert when useful** are in **Settings > Menagerie**.
+
+= Are GIFs and SVGs converted? =
+
+No. Animated GIFs, GIFs in the Image Converter, and SVGs are left alone. Upload output format only maps JPEG and PNG.
+
+= Does Menagerie remove GPS from photos? =
+
+Yes, when **Remove GPS location from new images** is on. Menagerie removes GPS and matching location fields from the image file itself. This works for JPEG, PNG, WebP, and AVIF.
+
+= Will it change images already in my library? =
+
+No. Existing files stay as they are when you update or activate the plugin. GPS is removed from a library image only when Menagerie later converts, compresses, or generates a new copy of it. A newly generated copy does not keep GPS, even if the older original still has it.
+
+= What metadata is kept? =
+
+Copyright, creator, camera, orientation, and other non-location metadata stay. After a format conversion, Menagerie copies that metadata onto the new file.
+
+= What if GPS cannot be removed? =
+
+Menagerie first tries to rewrite the file, then re-encodes it if the rewrite cannot be verified. If the image still cannot be verified clean, Menagerie moves it out of the public uploads path, logs the problem, and does not mark the image clean. Editors can still open it from the Media Library. Use **View metadata** to see the status.
+
+= How do I see an image's metadata? =
+
+In the Media Library, open the image and use **View metadata**. Menagerie reads the image file and shows EXIF, XMP, and IPTC fields, including any location data that is still present.
+
+= What happens on shared hosting? =
+
+Menagerie generates one requested size at a time, stores it in the cache, and cleans unused copies in batches. If the host cannot encode WebP or AVIF, Menagerie falls back to a format the server can write. If generation fails, the original image is served.
 
 == Changelog ==
+
+= 3.2.0 =
+* Format conversion now copies copyright, creator, and other non-location metadata onto the converted file, including AVIF.
+* XMP location cleanup parses the packet, so unusual location markup is removed when it can be verified.
+* If a new upload still cannot be verified clean, Menagerie re-encodes it when possible. If that also fails, the file is moved out of the public uploads path so GPS is not served.
+* Plugin description, documentation, and translations now include GPS privacy.
+
+= 3.1.0 =
+* New uploads can have GPS and matching XMP/IPTC location data removed from the image file. Copyright and other non-location metadata stay.
+* Existing library files are not rewritten on update. Converted, companion, and on-demand copies are stripped when they are created.
+* If GPS cannot be verified as removed, Menagerie logs the failure, does not mark the image clean, and does not serve an unverified processed copy.
+* Media Library images have a View metadata action that shows the file's EXIF, XMP, and IPTC fields.
+* On-demand delivery is more reliable: cache writes, signed URLs, missing size files, srcset, REST sizes, and picture fallbacks were reviewed and fixed.
+* Cache responses now send long-lived cache headers, and leftover generation locks no longer block cleanup.
+* Existing originals and thumbnail files are still left in place.
+* Tested up to WordPress 7.2.
+
+= 3.0.0 =
+* On-demand image generation: new uploads can skip WordPress intermediate sizes, and Menagerie creates a resized copy only when requested.
+* Responsive delivery rewrites local images with srcset candidates and can serve WebP or AVIF when the server can encode them.
+* Generated copies live in a separate uploads cache with cleanup, inactivity expiration, and a maximum size. Clearing the cache never deletes original uploads.
+* Existing thumbnail files are left in place. If generation fails, the original image is served.
 
 = 2.0.4 =
 * Open Graph: regenerate missing JPEG companions on demand when building og:image.
@@ -88,7 +155,7 @@ No. GIFs (and SVGs) are left alone by the Image Converter. Upload output format 
 * Optional JPEG companion generated in the browser from the original image (not a Media Library attachment).
 * Automatic `<picture>` fallback for AVIF/WebP when a companion exists.
 * Open Graph prefers the JPEG companion (Yoast/Rank Math filters or native tags).
-* Tools → Image Converter generates companions for AVIF/WebP when enabled in Settings.
+* Tools > Image Converter generates companions for AVIF/WebP when enabled in Settings.
 * Companion files and meta cleaned on attachment delete and uninstall.
 * Admin notice when the server cannot encode the selected modern format for intermediate sizes.
 
@@ -96,15 +163,15 @@ No. GIFs (and SVGs) are left alone by the Image Converter. Upload output format 
 * Rename Tools menu/page to Image Converter.
 
 = 1.1.0 =
-* Tools → Image Converter: batch-convert the Media Library to AVIF, WebP, PNG, or JPG with a progress bar and failure summary.
-* Uses Menagerie quality, max dimensions, and “Convert when useful”; skips GIF/SVG; respects host encoder support.
+* Tools > Image Converter: batch-convert the Media Library to AVIF, WebP, PNG, or JPG with a progress bar and failure summary.
+* Uses Menagerie quality, max dimensions, and "Convert when useful"; skips GIF/SVG; respects host encoder support.
 
 = 1.0.4 =
 * WordPress 7.1 compatibility: disable core client-side media processing while Menagerie handles uploads to avoid double compression.
 * Fix nonce verification so valid half-life tickets are accepted for upload meta and notice dismiss.
 * Accessibility: settings checkbox labels use the control title; toast region label is localized; dismiss glyph is hidden from assistive tech; reduced-motion skips toast auto-dismiss.
 * Harden upload meta (non-negative byte sizes, image MIME only); clean attachment/user meta on uninstall.
-* Server-side fallback skips the metadata “update” pass used by deferred/finalize flows.
+* Server-side fallback skips the metadata "update" pass used by deferred/finalize flows.
 * Tested up to WordPress 7.1.
 
 = 1.0.3 =
@@ -123,6 +190,12 @@ No. GIFs (and SVGs) are left alone by the Image Converter. Upload output format 
 
 == Upgrade Notice ==
 
+= 3.2.0 =
+Keeps copyright through format conversion, hardens GPS cleanup, and stops serving a new upload that could not be verified clean. Existing library files stay in place until Menagerie processes them.
+
+= 3.1.0 =
+Adds GPS privacy for new and generated images, a Media Library metadata viewer, clearer documentation, and more reliable on-demand delivery. Existing library files stay in place until Menagerie processes them.
+
 = 2.0.4 =
 Regenerates missing JPEG companions when Open Graph needs them (e.g. after uninstall or Media Cleaner).
 
@@ -136,16 +209,16 @@ Fixes Open Graph JPEG companion replacement when attachment URL lookup fails or 
 Fixes Open Graph so social previews use the JPEG companion when a theme or Jetpack already prints og:image as AVIF/WebP.
 
 = 2.0.0 =
-Requires WordPress 7.1+. Optional WebP/AVIF upload conversion via WordPress’s native format filter; JPEG companions, picture/OG fallback, and Image Converter.
+Requires WordPress 7.1+. Optional WebP/AVIF upload conversion via WordPress's native format filter; JPEG companions, picture/OG fallback, and Image Converter.
 
 = 1.2.0 =
-Adds JPEG companion files, picture fallback, and Open Graph JPEG support. Disable “JPEG companion” in Settings for previous upload-only behavior.
+Adds JPEG companion files, picture fallback, and Open Graph JPEG support. Disable "JPEG companion" in Settings for previous upload-only behavior.
 
 = 1.1.1 =
 Tools menu renamed to Image Converter.
 
 = 1.1.0 =
-Adds Tools → Image Converter for batch Media Library format conversion.
+Adds Tools > Image Converter for batch Media Library format conversion.
 
 = 1.0.4 =
 WordPress 7.1 compatibility, security and accessibility fixes. Recommended update.

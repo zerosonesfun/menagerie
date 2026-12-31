@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Menagerie\Admin;
 
+use Menagerie\Delivery\CacheStore;
 use Menagerie\Settings\Registry;
 
 if (! defined('ABSPATH')) {
@@ -19,7 +20,8 @@ final class SettingsPage {
 	private const SLUG = 'menagerie';
 
 	public function __construct(
-		private Registry $registry
+		private Registry $registry,
+		private CacheStore $cache
 	) {
 	}
 
@@ -43,9 +45,11 @@ final class SettingsPage {
 		echo '<div class="wrap menagerie-settings-wrap">';
 		echo '<h1>' . esc_html__('Menagerie', 'menagerie') . '</h1>';
 		echo '<p class="description">' . esc_html__(
-			'WordPress 7.1+ handles upload encoding and thumbnails. Menagerie adds JPEG companions for older browsers and social previews, plus Tools → Image Converter for bulk library conversion.',
+			'WordPress 7.1+ handles upload encoding. Menagerie can skip unused thumbnails, generate sizes when they are requested, and keep JPEG companions for older browsers and social previews.',
 			'menagerie'
 		) . '</p>';
+
+		$this->render_cache_notice();
 
 		echo '<form method="post" action="options.php">';
 		settings_fields(Registry::SETTINGS_GROUP);
@@ -104,10 +108,99 @@ final class SettingsPage {
 			$settings
 		);
 		$this->checkbox_row(
+			'strip_gps_metadata',
+			__('Remove GPS location from new images', 'menagerie'),
+			__('Strip GPS latitude, longitude, altitude, time, direction, and matching XMP/IPTC location data from new JPEG, PNG, WebP, and AVIF uploads, and from copies Menagerie later converts or generates. Copyright and creator stay. Existing library files are not rewritten until they are processed. If a file cannot be verified clean, Menagerie does not mark it clean and does not serve it publicly.', 'menagerie'),
+			$settings
+		);
+		$this->checkbox_row(
 			'og_jpeg_companion',
 			__('Open Graph uses JPEG companion', 'menagerie'),
 			__('Replace an existing og:image / Twitter image URL with the full-size JPEG companion when that URL maps to the attachment (SEO plugins, Jetpack, or other head output). If nothing else prints og:image, Menagerie adds one.', 'menagerie'),
 			$settings
+		);
+
+		echo '<tr><th scope="row" colspan="2"><h2 class="title" style="margin:1em 0 0;">' . esc_html__('Image generation', 'menagerie') . '</h2></th></tr>';
+		$this->checkbox_row(
+			'on_demand_generation',
+			__('On-demand image generation', 'menagerie'),
+			__('Create resized copies only when a page or browser asks for them, then reuse the cached copy.', 'menagerie'),
+			$settings
+		);
+		$this->checkbox_row(
+			'skip_wp_thumbnails',
+			__('Skip automatic WordPress thumbnails', 'menagerie'),
+			__('On new uploads, keep the original and do not pre-generate thumbnail, medium, large, or theme sizes. Existing thumbnail files are left in place. Requires on-demand generation.', 'menagerie'),
+			$settings
+		);
+		$this->checkbox_row(
+			'responsive_delivery',
+			__('Responsive image delivery', 'menagerie'),
+			__('Add srcset candidates so browsers can download a size that matches the layout and screen density.', 'menagerie'),
+			$settings
+		);
+		$this->checkbox_row(
+			'deliver_webp',
+			__('Deliver WebP', 'menagerie'),
+			__('When the server can encode WebP, offer WebP derivatives to browsers that support it.', 'menagerie'),
+			$settings
+		);
+		$this->checkbox_row(
+			'deliver_avif',
+			__('Deliver AVIF', 'menagerie'),
+			__('When the server can encode AVIF, offer AVIF derivatives to browsers that support it.', 'menagerie'),
+			$settings
+		);
+		$this->textarea_row(
+			'image_exclusions',
+			__('Image exclusions', 'menagerie'),
+			$settings,
+			__('One URL fragment per line. Matching images are left unchanged. You can also add the class menagerie-skip to an image.', 'menagerie')
+		);
+
+		echo '<tr><th scope="row" colspan="2"><h2 class="title" style="margin:1em 0 0;">' . esc_html__('Cache management', 'menagerie') . '</h2></th></tr>';
+		$this->number_row(
+			'cache_max_mb',
+			__('Maximum cache size (MB)', 'menagerie'),
+			64,
+			102400,
+			$settings,
+			__('Default 2048 (2 GB). Only generated copies count. Original uploads are never included.', 'menagerie')
+		);
+		$this->number_row(
+			'cache_inactive_days',
+			__('Remove unused copies after (days)', 'menagerie'),
+			1,
+			3650,
+			$settings,
+			__('Default 30. A copy is unused when it has not been requested for this many days.', 'menagerie')
+		);
+		$this->select_row(
+			'cache_cleanup',
+			__('Cleanup frequency', 'menagerie'),
+			[
+				'daily'      => __('Daily', 'menagerie'),
+				'twicedaily' => __('Twice daily', 'menagerie'),
+				'weekly'     => __('Weekly', 'menagerie'),
+			],
+			$settings,
+			__('Cleanup runs in small batches and catches up if a scheduled run was missed.', 'menagerie')
+		);
+		$this->number_row(
+			'cache_min_age_days',
+			__('Minimum age before size eviction (days)', 'menagerie'),
+			0,
+			365,
+			$settings,
+			__('Default 7. When the cache is over the size limit, newer copies are kept when possible.', 'menagerie')
+		);
+		$this->number_row(
+			'cache_batch_size',
+			__('Cleanup batch size', 'menagerie'),
+			10,
+			1000,
+			$settings,
+			__('Default 100 files per cleanup pass.', 'menagerie')
 		);
 
 		echo '<tr><th scope="row" colspan="2"><h2 class="title" style="margin:1em 0 0;">' . esc_html__('Upload toasts', 'menagerie') . '</h2></th></tr>';
@@ -184,7 +277,63 @@ final class SettingsPage {
 
 		echo '</table>';
 		submit_button(__('Save Changes', 'menagerie'));
-		echo '</form></div>';
+		echo '</form>';
+
+		$this->render_maintenance();
+		echo '</div>';
+	}
+
+	private function render_cache_notice(): void {
+		if (! isset($_GET['menagerie_cache'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+		$state = sanitize_key((string) wp_unslash($_GET['menagerie_cache'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ($state === 'cleared') {
+			echo '<div class="notice notice-success"><p>' . esc_html__('Generated image cache cleared. Original uploads were not deleted.', 'menagerie') . '</p></div>';
+		} elseif ($state === 'cleaned') {
+			$deleted = isset($_GET['menagerie_deleted']) ? (int) $_GET['menagerie_deleted'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			echo '<div class="notice notice-success"><p>' . esc_html(
+				sprintf(
+					/* translators: %d: number of cached files removed */
+					__('Cache cleanup finished. Removed %d generated files. Original uploads were not deleted.', 'menagerie'),
+					$deleted
+				)
+			) . '</p></div>';
+		}
+	}
+
+	private function render_maintenance(): void {
+		$stats = $this->cache->stats();
+		$last  = (int) $stats['last_cleanup'];
+		echo '<h2>' . esc_html__('Cache maintenance', 'menagerie') . '</h2>';
+		echo '<p class="description">' . esc_html__('These actions only affect generated copies in the Menagerie cache. They never delete original uploads or Media Library files.', 'menagerie') . '</p>';
+		echo '<table class="widefat striped" style="max-width:48rem;"><tbody>';
+		$this->stat_row(__('Current cache size', 'menagerie'), size_format((int) $stats['bytes']));
+		$this->stat_row(__('Generated copies', 'menagerie'), (string) (int) $stats['derivatives']);
+		$this->stat_row(__('Original images in cache', 'menagerie'), (string) (int) $stats['originals']);
+		$this->stat_row(
+			__('Last cleanup', 'menagerie'),
+			$last > 0 ? wp_date(get_option('date_format') . ' ' . get_option('time_format'), $last) : __('Never', 'menagerie')
+		);
+		$status = (string) $stats['last_status'];
+		$this->stat_row(__('Cleanup status', 'menagerie'), $status !== '' ? $status : __('Not run yet', 'menagerie'));
+		echo '</tbody></table>';
+
+		echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="margin-top:1em;display:inline-block;margin-right:0.5em;">';
+		echo '<input type="hidden" name="action" value="menagerie_cache_cleanup" />';
+		wp_nonce_field(CacheMaintenance::NONCE_ACTION);
+		submit_button(__('Run cache cleanup', 'menagerie'), 'secondary', 'submit', false);
+		echo '</form>';
+
+		echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="margin-top:1em;display:inline-block;" onsubmit="return confirm(\'' . esc_js(__('Delete generated cache files? Original uploads will be kept.', 'menagerie')) . '\');">';
+		echo '<input type="hidden" name="action" value="menagerie_cache_clear" />';
+		wp_nonce_field(CacheMaintenance::NONCE_ACTION);
+		submit_button(__('Clear generated cache', 'menagerie'), 'delete', 'submit', false);
+		echo '</form>';
+	}
+
+	private function stat_row(string $label, string $value): void {
+		echo '<tr><th scope="row">' . esc_html($label) . '</th><td>' . esc_html($value) . '</td></tr>';
 	}
 
 	/**
@@ -272,6 +421,26 @@ final class SettingsPage {
 			esc_attr($name),
 			esc_attr($key),
 			esc_attr($val)
+		);
+		if ($help !== null && $help !== '') {
+			echo '<p class="description">' . esc_html($help) . '</p>';
+		}
+		echo '</td></tr>';
+	}
+
+	/**
+	 * @param array<string, mixed> $settings
+	 */
+	private function textarea_row(string $key, string $label, array $settings, ?string $help = null): void {
+		$name = Registry::OPTION_NAME . '[' . $key . ']';
+		$val  = isset($settings[ $key ]) ? (string) $settings[ $key ] : '';
+		$id   = 'menagerie-' . $key;
+		echo '<tr><th scope="row"><label for="' . esc_attr($id) . '">' . esc_html($label) . '</label></th><td>';
+		printf(
+			'<textarea class="large-text" rows="4" name="%1$s" id="%2$s">%3$s</textarea>',
+			esc_attr($name),
+			esc_attr($id),
+			esc_textarea($val)
 		);
 		if ($help !== null && $help !== '') {
 			echo '<p class="description">' . esc_html($help) . '</p>';

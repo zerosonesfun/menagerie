@@ -1,0 +1,17 @@
+.menagerie-metadata-panel {
+	margin-top: 0.75em;
+	max-width: 52rem;
+}
+
+.menagerie-metadata-panel h3 {
+	margin: 0.8em 0 0.3em;
+}
+
+.menagerie-metadata-gps th,
+.menagerie-metadata-gps td {
+	background: #fcf0f1;
+}
+
+.menagerie-metadata-error {
+	color: #8a2424;
+}

@@ -48,6 +48,12 @@ final class Plugin {
 		$jpeg_companion = $this->container->get(Upload\JpegCompanion::class);
 		add_action('init', [$jpeg_companion, 'register']);
 
+		$gps = $this->container->get(Upload\GpsPrivacy::class);
+		add_action('init', [$gps, 'register']);
+
+		$metadata_viewer = $this->container->get(Admin\AttachmentMetadata::class);
+		add_action('init', [$metadata_viewer, 'register']);
+
 		$upload_outcome = $this->container->get(Upload\UploadOutcome::class);
 		add_action('init', [$upload_outcome, 'register']);
 
@@ -56,6 +62,13 @@ final class Plugin {
 
 		$og = $this->container->get(Frontend\OpenGraph::class);
 		$og->register();
+
+		$this->container->get(Delivery\ThumbnailGuard::class)->register();
+		$this->container->get(Delivery\DeliveryEndpoint::class)->register();
+		$this->container->get(Delivery\AttachmentBridge::class)->register();
+		$this->container->get(Delivery\HtmlRewriter::class)->register();
+		$this->container->get(Delivery\CacheCleaner::class)->register();
+		$this->container->get(Admin\CacheMaintenance::class)->register();
 	}
 
 	public static function activate(): void {
@@ -66,6 +79,6 @@ final class Plugin {
 	}
 
 	public static function deactivate(): void {
-		// No transients to clear in 2.0.
+		Delivery\CacheCleaner::unschedule();
 	}
 }

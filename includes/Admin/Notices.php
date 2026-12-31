@@ -79,6 +79,15 @@ final class Notices {
 			);
 		}
 
+		if (! empty($settings['on_demand_generation'])) {
+			if (! empty($settings['deliver_webp']) && ! $this->encoder->supports_output_mime('image/webp')) {
+				$problems[] = __('WebP delivery is enabled, but this server cannot encode WebP. Menagerie will use another available format.', 'menagerie');
+			}
+			if (! empty($settings['deliver_avif']) && ! $this->encoder->supports_output_mime('image/avif')) {
+				$problems[] = __('AVIF delivery is enabled, but this server cannot encode AVIF. Menagerie will use another available format.', 'menagerie');
+			}
+		}
+
 		if ($problems === []) {
 			return;
 		}

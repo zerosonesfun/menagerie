@@ -43,6 +43,10 @@ final class AssetLoader {
 			$this->enqueue_converter_assets();
 		}
 
+		if (current_user_can('upload_files')) {
+			$this->enqueue_metadata_assets();
+		}
+
 		$settings = $this->registry->get();
 		if (! empty($settings['show_toasts_admin'])
 			&& current_user_can('upload_files')
@@ -89,11 +93,11 @@ final class AssetLoader {
 	}
 
 	private function is_settings_page(): bool {
-		return isset($_GET['page']) && (string) $_GET['page'] === 'menagerie';
+		return isset($_GET['page']) && is_string($_GET['page']) && (string) wp_unslash($_GET['page']) === 'menagerie';
 	}
 
 	private function is_converter_page(): bool {
-		return isset($_GET['page']) && (string) $_GET['page'] === 'menagerie-image-converter';
+		return isset($_GET['page']) && is_string($_GET['page']) && (string) wp_unslash($_GET['page']) === 'menagerie-image-converter';
 	}
 
 	private function enqueue_admin_settings_style(): void {
@@ -158,6 +162,47 @@ final class AssetLoader {
 					'skipped'          => __('Skipped', 'menagerie'),
 					'failed'           => __('Failed', 'menagerie'),
 					'error'            => __('Something went wrong. Please try again.', 'menagerie'),
+				],
+			]
+		);
+	}
+
+	private function enqueue_metadata_assets(): void {
+		$css_path = MENAGERIE_PATH . 'assets/css/menagerie-metadata.css';
+		$js_path  = MENAGERIE_PATH . 'assets/js/menagerie-metadata.js';
+		if (! is_readable($css_path) || ! is_readable($js_path)) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'menagerie-metadata',
+			MENAGERIE_URL . 'assets/css/menagerie-metadata.css',
+			[],
+			(string) filemtime($css_path)
+		);
+		wp_enqueue_script(
+			'menagerie-metadata',
+			MENAGERIE_URL . 'assets/js/menagerie-metadata.js',
+			[],
+			(string) filemtime($js_path),
+			true
+		);
+		wp_localize_script(
+			'menagerie-metadata',
+			'MenagerieMetadata',
+			[
+				'ajaxUrl' => admin_url('admin-ajax.php'),
+				'nonce'   => wp_create_nonce(\Menagerie\Admin\AttachmentMetadata::NONCE_ACTION),
+				'strings' => [
+					'loading'    => __('Loading metadata…', 'menagerie'),
+					'error'      => __('Metadata could not be loaded.', 'menagerie'),
+					'status'     => __('Privacy status', 'menagerie'),
+					'clean'      => __('GPS removed and verified.', 'menagerie'),
+					'failed'     => __('GPS could not be verified as removed.', 'menagerie'),
+					'present'    => __('This file still contains location metadata.', 'menagerie'),
+					'none'       => __('No location metadata found in this file.', 'menagerie'),
+					'empty'      => __('None', 'menagerie'),
+					'unreadable' => __('Metadata could not be read.', 'menagerie'),
 				],
 			]
 		);

@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Menagerie 2.0.4\n"
+"Project-Id-Version: Menagerie 3.2.0\n"
 "Report-Msgid-Bugs-To: https://wilcosky.com\n"
 "POT-Creation-Date: 2026-11-07\n"
 "PO-Revision-Date: 2026-11-07 12:00-0500\n"
@@ -18,9 +18,9 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: menagerie.php
-#: includes/Admin/SettingsPage.php:28
-#: includes/Admin/SettingsPage.php:29
-#: includes/Admin/SettingsPage.php:44
+#: includes/Admin/SettingsPage.php:30
+#: includes/Admin/SettingsPage.php:31
+#: includes/Admin/SettingsPage.php:46
 msgid "Menagerie"
 msgstr "Menagerie"
 
@@ -32,13 +32,46 @@ msgstr "https://wilcosky.com"
 
 #. Description of the plugin
 #: menagerie.php
-msgid "Optional WebP/AVIF upload conversion, JPEG companions, picture/OG fallback, and bulk library conversion for WordPress 7.1+."
-msgstr "Опциональное преобразование загрузок в WebP/AVIF, JPEG-компаньоны, запасной picture/OG и массовое преобразование медиатеки для WordPress 7.1+."
+msgid "Modern formats, on-demand sizes, responsive delivery, JPEG fallbacks, and GPS privacy in one shared-hosting-friendly plugin."
+msgstr "Современные форматы, размеры по запросу, адаптивная выдача, JPEG-запасные варианты и защита GPS в одном плагине, подходящем для виртуального хостинга."
 
 #. Author of the plugin
 #: menagerie.php
 msgid "Billy Wilcosky"
 msgstr "Billy Wilcosky"
+
+#: includes/Admin/AttachmentMetadata.php:48
+msgid "Image metadata"
+msgstr "Метаданные изображения"
+
+#: includes/Admin/AttachmentMetadata.php:67
+#: includes/Admin/AttachmentMetadata.php:126
+msgid "View metadata"
+msgstr "Показать метаданные"
+
+#: includes/Admin/AttachmentMetadata.php:74
+msgid "Menagerie image metadata"
+msgstr "Метаданные изображения Menagerie"
+
+#: includes/Admin/AttachmentMetadata.php:84
+msgid "Metadata is available for image attachments."
+msgstr "Метаданные доступны для вложений-изображений."
+
+#: includes/Admin/AttachmentMetadata.php:93
+msgid "You cannot view this metadata."
+msgstr "Вы не можете просматривать эти метаданные."
+
+#: includes/Admin/AttachmentMetadata.php:99
+msgid "Image not found."
+msgstr "Изображение не найдено."
+
+#: includes/Admin/AttachmentMetadata.php:104
+msgid "The image file could not be read."
+msgstr "Не удалось прочитать файл изображения."
+
+#: includes/Admin/CacheMaintenance.php:64
+msgid "You are not allowed to manage the image cache."
+msgstr "У вас нет прав управлять кэшем изображений."
 
 #: includes/Admin/ImageConverterAjax.php:42
 #: includes/Admin/ImageConverterAjax.php:86
@@ -52,32 +85,32 @@ msgstr "Недопустимый целевой формат."
 msgid "This host cannot encode %s."
 msgstr "Этот хост не может кодировать %s."
 
-#: includes/Admin/ImageConverterAjax.php:117
+#: includes/Admin/ImageConverterAjax.php:119
 msgid "Unexpected error while converting this image."
 msgstr "Непредвиденная ошибка при преобразовании этого изображения."
 
 #. translators: %d: attachment ID
-#: includes/Admin/ImageConverterAjax.php:130
+#: includes/Admin/ImageConverterAjax.php:132
 #, php-format
 msgid "Attachment #%d"
 msgstr "Вложение #%d"
 
-#: includes/Admin/ImageConverterAjax.php:137
+#: includes/Admin/ImageConverterAjax.php:139
 msgid "Unknown error."
 msgstr "Неизвестная ошибка."
 
-#: includes/Admin/ImageConverterAjax.php:161
+#: includes/Admin/ImageConverterAjax.php:163
 msgid "You are not allowed to convert images."
 msgstr "Вам не разрешено преобразовывать изображения."
 
-#: includes/Admin/ImageConverterAjax.php:167
+#: includes/Admin/ImageConverterAjax.php:169
 msgid "Security check failed. Reload the page and try again."
 msgstr "Проверка безопасности не пройдена. Обновите страницу и попробуйте снова."
 
 #: includes/Admin/ImageConverterPage.php:30
 #: includes/Admin/ImageConverterPage.php:31
 #: includes/Admin/ImageConverterPage.php:67
-#: includes/Admin/SettingsPage.php:169
+#: includes/Admin/SettingsPage.php:262
 msgid "Image Converter"
 msgstr "Конвертер изображений"
 
@@ -119,294 +152,516 @@ msgstr "Этот сервер не может кодировать JPEG. JPEG-к
 msgid "This server may not decode %s. JPEG companions for those uploads may fail. Check Tools → Site Health → Info → Media handling."
 msgstr "Этот сервер может не декодировать %s. JPEG-компаньоны для таких загрузок могут не создаться. Проверьте Инструменты → Здоровье сайта → Сведения → Обработка медиафайлов."
 
-#: includes/Admin/SettingsPage.php:45
-msgid "WordPress 7.1+ handles upload encoding and thumbnails. Menagerie adds JPEG companions for older browsers and social previews, plus Tools → Image Converter for bulk library conversion."
-msgstr "WordPress 7.1+ обрабатывает кодирование загрузок и миниатюры. Menagerie добавляет JPEG-компаньоны для старых браузеров и соцсетей, а также Инструменты → Конвертер изображений для пакетного преобразования."
+#: includes/Admin/Notices.php:84
+msgid "WebP delivery is enabled, but this server cannot encode WebP. Menagerie will use another available format."
+msgstr "Выдача WebP включена, но сервер не может кодировать WebP. Menagerie использует другой доступный формат."
 
-#: includes/Admin/SettingsPage.php:56
+#: includes/Admin/Notices.php:87
+msgid "AVIF delivery is enabled, but this server cannot encode AVIF. Menagerie will use another available format."
+msgstr "Выдача AVIF включена, но сервер не может кодировать AVIF. Menagerie использует другой доступный формат."
+
+#: includes/Admin/SettingsPage.php:47
+msgid "WordPress 7.1+ handles upload encoding. Menagerie can skip unused thumbnails, generate sizes when they are requested, and keep JPEG companions for older browsers and social previews."
+msgstr "WordPress 7.1+ кодирует загрузки. Menagerie может не создавать неиспользуемые миниатюры, генерировать размеры по запросу и сохранять JPEG-компаньоны для старых браузеров и превью."
+
+#: includes/Admin/SettingsPage.php:60
 msgid "Upload output format"
 msgstr "Формат вывода при загрузке"
 
-#: includes/Admin/SettingsPage.php:58
+#: includes/Admin/SettingsPage.php:62
 msgid "Keep as uploaded (WordPress default)"
 msgstr "Оставить как загружено (по умолчанию WordPress)"
 
-#: includes/Admin/SettingsPage.php:59
+#: includes/Admin/SettingsPage.php:63
 msgid "Convert JPEG/PNG to WebP"
 msgstr "Преобразовать JPEG/PNG в WebP"
 
-#: includes/Admin/SettingsPage.php:60
+#: includes/Admin/SettingsPage.php:64
 msgid "Convert JPEG/PNG to AVIF"
 msgstr "Преобразовать JPEG/PNG в AVIF"
 
-#: includes/Admin/SettingsPage.php:63
+#: includes/Admin/SettingsPage.php:67
 msgid "Uses WordPress’s native image_editor_output_format filter. Client-side media processing (Chrome/Edge) and server uploads both honor this. Pair with JPEG companion below for older browsers and social previews."
 msgstr "Использует нативный фильтр WordPress image_editor_output_format. Клиентская обработка медиа (Chrome/Edge) и серверные загрузки его учитывают. Сочетайте с JPEG-компаньоном ниже для старых браузеров и соцсетей."
 
-#: includes/Admin/SettingsPage.php:68
+#: includes/Admin/SettingsPage.php:72
 msgid "JPEG companion"
 msgstr "JPEG-компаньон"
 
-#: includes/Admin/SettingsPage.php:69
+#: includes/Admin/SettingsPage.php:73
 msgid "When an attachment is AVIF or WebP, generate a JPEG companion in uploads (not a Media Library item) for older browsers and social previews. Transparent areas are flattened onto the background color below."
 msgstr "Если вложение AVIF или WebP, создаёт JPEG-компаньон в uploads (не элемент медиатеки) для старых браузеров и соцсетей. Прозрачные области заливаются цветом фона ниже."
 
-#: includes/Admin/SettingsPage.php:74
+#: includes/Admin/SettingsPage.php:78
 msgid "JPEG companion quality (1-100)"
 msgstr "Качество JPEG-компаньона (1–100)"
 
-#: includes/Admin/SettingsPage.php:78
+#: includes/Admin/SettingsPage.php:82
 msgid "Default 75. Used only for companion JPEGs."
 msgstr "По умолчанию 75. Только для JPEG-компаньонов."
 
-#: includes/Admin/SettingsPage.php:82
+#: includes/Admin/SettingsPage.php:86
 msgid "JPEG companion background"
 msgstr "Фон JPEG-компаньона"
 
-#: includes/Admin/SettingsPage.php:84
+#: includes/Admin/SettingsPage.php:88
 msgid "Hex color used when flattening transparency (default #ffffff)."
 msgstr "HEX-цвет при заливке прозрачности (по умолчанию #ffffff)."
 
-#: includes/Admin/SettingsPage.php:88
+#: includes/Admin/SettingsPage.php:92
 msgid "JPEG companion max long edge (px)"
 msgstr "Макс. длинная сторона JPEG-компаньона (px)"
 
-#: includes/Admin/SettingsPage.php:92
+#: includes/Admin/SettingsPage.php:96
 msgid "Cap the longest edge of companion JPEGs (default 2560)."
 msgstr "Ограничивает самую длинную сторону JPEG-компаньонов (по умолчанию 2560)."
 
-#: includes/Admin/SettingsPage.php:96
+#: includes/Admin/SettingsPage.php:100
 msgid "Sized JPEG companions"
 msgstr "JPEG-компаньоны для размеров"
 
-#: includes/Admin/SettingsPage.php:97
+#: includes/Admin/SettingsPage.php:101
 msgid "Also generate JPEG companions for each intermediate size WordPress created for the attachment (used in picture fallback srcset)."
 msgstr "Также создаёт JPEG-компаньоны для каждого промежуточного размера вложения WordPress (для srcset запасного picture)."
 
-#: includes/Admin/SettingsPage.php:102
+#: includes/Admin/SettingsPage.php:106
 msgid "Automatic picture fallback"
 msgstr "Автоматический запасной picture"
 
-#: includes/Admin/SettingsPage.php:103
+#: includes/Admin/SettingsPage.php:107
 msgid "Wrap standard WordPress images that have a JPEG companion in a <picture> element so supporting browsers get AVIF/WebP and others get JPEG (with a JPEG srcset when sized companions exist)."
 msgstr "Оборачивает стандартные изображения WordPress с JPEG-компаньоном в элемент <picture>, чтобы поддерживающие браузеры получали AVIF/WebP, а остальные — JPEG (со srcset JPEG при наличии размерных компаньонов)."
 
-#: includes/Admin/SettingsPage.php:108
+#: includes/Admin/SettingsPage.php:112
+msgid "Remove GPS location from new images"
+msgstr "Удалять GPS-местоположение из новых изображений"
+
+#: includes/Admin/SettingsPage.php:113
+msgid "Strip GPS latitude, longitude, altitude, time, direction, and matching XMP/IPTC location data from new JPEG, PNG, WebP, and AVIF uploads, and from copies Menagerie later converts or generates. Copyright and creator stay. Existing library files are not rewritten until they are processed. If a file cannot be verified clean, Menagerie does not mark it clean and does not serve it publicly."
+msgstr "Удаляет GPS-широту, долготу, высоту, время, направление и соответствующие данные местоположения XMP/IPTC из новых загрузок JPEG, PNG, WebP и AVIF, а также из копий, которые Menagerie позже конвертирует или создаёт. Авторские права и автор сохраняются. Существующие файлы библиотеки не перезаписываются, пока их не обработают. Если файл нельзя подтвердить как очищенный, Menagerie не помечает его как очищенный и не отдаёт его публично."
+
+#: includes/Admin/SettingsPage.php:118
 msgid "Open Graph uses JPEG companion"
 msgstr "Open Graph использует JPEG-компаньон"
 
-#: includes/Admin/SettingsPage.php:109
+#: includes/Admin/SettingsPage.php:119
 msgid "Replace an existing og:image / Twitter image URL with the full-size JPEG companion when that URL maps to the attachment (SEO plugins, Jetpack, or other head output). If nothing else prints og:image, Menagerie adds one."
 msgstr "Заменяет существующий URL og:image / изображения Twitter полноразмерным JPEG-компаньоном, когда этот URL соответствует вложению (SEO-плагины, Jetpack или другой вывод в head). Если больше никто не выводит og:image, Menagerie добавляет свой."
 
-#: includes/Admin/SettingsPage.php:113
+#: includes/Admin/SettingsPage.php:123
+msgid "Image generation"
+msgstr "Генерация изображений"
+
+#: includes/Admin/SettingsPage.php:126
+msgid "On-demand image generation"
+msgstr "Генерация изображений по запросу"
+
+#: includes/Admin/SettingsPage.php:127
+msgid "Create resized copies only when a page or browser asks for them, then reuse the cached copy."
+msgstr "Создаёт уменьшенные копии только когда страница или браузер их запрашивает, затем повторно использует кэш."
+
+#: includes/Admin/SettingsPage.php:132
+msgid "Skip automatic WordPress thumbnails"
+msgstr "Пропускать автоматические миниатюры WordPress"
+
+#: includes/Admin/SettingsPage.php:133
+msgid "On new uploads, keep the original and do not pre-generate thumbnail, medium, large, or theme sizes. Existing thumbnail files are left in place. Requires on-demand generation."
+msgstr "При новых загрузках сохраняет оригинал и не создаёт заранее thumbnail, medium, large и размеры темы. Существующие миниатюры остаются. Нужна генерация по запросу."
+
+#: includes/Admin/SettingsPage.php:138
+msgid "Responsive image delivery"
+msgstr "Адаптивная выдача изображений"
+
+#: includes/Admin/SettingsPage.php:139
+msgid "Add srcset candidates so browsers can download a size that matches the layout and screen density."
+msgstr "Добавляет варианты srcset, чтобы браузер скачивал размер, подходящий макету и плотности экрана."
+
+#: includes/Admin/SettingsPage.php:144
+msgid "Deliver WebP"
+msgstr "Отдавать WebP"
+
+#: includes/Admin/SettingsPage.php:145
+msgid "When the server can encode WebP, offer WebP derivatives to browsers that support it."
+msgstr "Если сервер умеет кодировать WebP, предлагать WebP-производные браузерам с поддержкой."
+
+#: includes/Admin/SettingsPage.php:150
+msgid "Deliver AVIF"
+msgstr "Отдавать AVIF"
+
+#: includes/Admin/SettingsPage.php:151
+msgid "When the server can encode AVIF, offer AVIF derivatives to browsers that support it."
+msgstr "Если сервер умеет кодировать AVIF, предлагать AVIF-производные браузерам с поддержкой."
+
+#: includes/Admin/SettingsPage.php:156
+msgid "Image exclusions"
+msgstr "Исключения изображений"
+
+#: includes/Admin/SettingsPage.php:158
+msgid "One URL fragment per line. Matching images are left unchanged. You can also add the class menagerie-skip to an image."
+msgstr "Один фрагмент URL на строку. Совпавшие изображения не меняются. Также можно добавить класс menagerie-skip."
+
+#: includes/Admin/SettingsPage.php:161
+msgid "Cache management"
+msgstr "Управление кэшем"
+
+#: includes/Admin/SettingsPage.php:164
+msgid "Maximum cache size (MB)"
+msgstr "Максимальный размер кэша (МБ)"
+
+#: includes/Admin/SettingsPage.php:168
+msgid "Default 2048 (2 GB). Only generated copies count. Original uploads are never included."
+msgstr "По умолчанию 2048 (2 ГБ). Учитываются только созданные копии. Оригиналы не входят."
+
+#: includes/Admin/SettingsPage.php:172
+msgid "Remove unused copies after (days)"
+msgstr "Удалять неиспользуемые копии через (дней)"
+
+#: includes/Admin/SettingsPage.php:176
+msgid "Default 30. A copy is unused when it has not been requested for this many days."
+msgstr "По умолчанию 30. Копия считается неиспользуемой, если её не запрашивали столько дней."
+
+#: includes/Admin/SettingsPage.php:180
+msgid "Cleanup frequency"
+msgstr "Частота очистки"
+
+#: includes/Admin/SettingsPage.php:182
+msgid "Daily"
+msgstr "Ежедневно"
+
+#: includes/Admin/SettingsPage.php:183
+msgid "Twice daily"
+msgstr "Дважды в день"
+
+#: includes/Admin/SettingsPage.php:184
+msgid "Weekly"
+msgstr "Еженедельно"
+
+#: includes/Admin/SettingsPage.php:187
+msgid "Cleanup runs in small batches and catches up if a scheduled run was missed."
+msgstr "Очистка идёт небольшими пакетами и догоняет пропущенный запуск."
+
+#: includes/Admin/SettingsPage.php:191
+msgid "Minimum age before size eviction (days)"
+msgstr "Минимальный возраст перед вытеснением по размеру (дней)"
+
+#: includes/Admin/SettingsPage.php:195
+msgid "Default 7. When the cache is over the size limit, newer copies are kept when possible."
+msgstr "По умолчанию 7. Если кэш превышает лимит, более новые копии по возможности сохраняются."
+
+#: includes/Admin/SettingsPage.php:199
+msgid "Cleanup batch size"
+msgstr "Размер пакета очистки"
+
+#: includes/Admin/SettingsPage.php:203
+msgid "Default 100 files per cleanup pass."
+msgstr "По умолчанию 100 файлов за проход очистки."
+
+#: includes/Admin/SettingsPage.php:206
 msgid "Upload toasts"
 msgstr "Уведомления о загрузке"
 
-#: includes/Admin/SettingsPage.php:116
+#: includes/Admin/SettingsPage.php:209
 msgid "Show toasts in the backend (admin)"
 msgstr "Показывать уведомления в админке"
 
-#: includes/Admin/SettingsPage.php:117
+#: includes/Admin/SettingsPage.php:210
 msgid "Turn on or off status messages after Media Library and block editor uploads."
 msgstr "Включает или отключает сообщения о статусе после загрузок в медиатеке и редакторе блоков."
 
-#: includes/Admin/SettingsPage.php:122
+#: includes/Admin/SettingsPage.php:215
 msgid "Show toasts on the frontend"
 msgstr "Показывать уведомления на сайте"
 
-#: includes/Admin/SettingsPage.php:123
+#: includes/Admin/SettingsPage.php:216
 msgid "Turn on or off status messages after front-end uploads (for users who can upload files)."
 msgstr "Включает или отключает сообщения после загрузок на сайте (для пользователей с правом загрузки файлов)."
 
-#: includes/Admin/SettingsPage.php:128
+#: includes/Admin/SettingsPage.php:221
 msgid "Toast message text"
 msgstr "Текст уведомлений"
 
-#: includes/Admin/SettingsPage.php:129
+#: includes/Admin/SettingsPage.php:222
 msgid "Optional. Leave a field blank to use the default (translated when a language pack is available). Max 500 characters each."
 msgstr "Необязательно. Оставьте поле пустым для значения по умолчанию (переводится при наличии языкового пакета). Макс. 500 символов каждое."
 
-#: includes/Admin/SettingsPage.php:133
+#: includes/Admin/SettingsPage.php:226
 msgid "Converted to AVIF"
 msgstr "Преобразовано в AVIF"
 
-#: includes/Admin/SettingsPage.php:139
+#: includes/Admin/SettingsPage.php:232
 msgid "AVIF failed, used WebP"
 msgstr "AVIF не удался, использован WebP"
 
-#: includes/Admin/SettingsPage.php:145
+#: includes/Admin/SettingsPage.php:238
 msgid "Converted to WebP"
 msgstr "Преобразовано в WebP"
 
-#: includes/Admin/SettingsPage.php:151
+#: includes/Admin/SettingsPage.php:244
 msgid "Conversion failed"
 msgstr "Преобразование не удалось"
 
-#: includes/Admin/SettingsPage.php:157
+#: includes/Admin/SettingsPage.php:250
 msgid "JPEG companion created"
 msgstr "JPEG-компаньон создан"
 
-#: includes/Admin/SettingsPage.php:163
+#: includes/Admin/SettingsPage.php:256
 msgid "Dismiss button (accessibility)"
 msgstr "Кнопка закрытия (доступность)"
 
-#: includes/Admin/SettingsPage.php:172
+#: includes/Admin/SettingsPage.php:265
 msgid "Converter quality (1-100)"
 msgstr "Качество конвертера (1–100)"
 
-#: includes/Admin/SettingsPage.php:176
+#: includes/Admin/SettingsPage.php:269
 msgid "Used by Tools → Image Converter when encoding to AVIF, WebP, JPEG, or PNG."
 msgstr "Используется в Инструменты → Конвертер изображений при кодировании в AVIF, WebP, JPEG или PNG."
 
-#: includes/Admin/SettingsPage.php:180
+#: includes/Admin/SettingsPage.php:273
 msgid "Convert when useful"
 msgstr "Преобразовывать, когда полезно"
 
-#: includes/Admin/SettingsPage.php:181
+#: includes/Admin/SettingsPage.php:274
 msgid "Skip re-encoding in the Image Converter when the new file would not be smaller."
 msgstr "Пропускает перекодирование в Конвертере изображений, если новый файл не будет меньше."
 
-#: includes/Admin/SettingsPage.php:186
+#: includes/Admin/SettingsPage.php:279
 msgid "Save Changes"
 msgstr "Сохранить изменения"
 
-#: includes/Assets/AssetLoader.php:141
+#: includes/Admin/SettingsPage.php:292
+msgid "Generated image cache cleared. Original uploads were not deleted."
+msgstr "Кэш созданных изображений очищен. Оригинальные загрузки не удалены."
+
+#. translators: %d: number of cached files removed
+#: includes/Admin/SettingsPage.php:298
+#, php-format
+msgid "Cache cleanup finished. Removed %d generated files. Original uploads were not deleted."
+msgstr "Очистка кэша завершена. Удалено созданных файлов: %d. Оригинальные загрузки не удалены."
+
+#: includes/Admin/SettingsPage.php:308
+msgid "Cache maintenance"
+msgstr "Обслуживание кэша"
+
+#: includes/Admin/SettingsPage.php:309
+msgid "These actions only affect generated copies in the Menagerie cache. They never delete original uploads or Media Library files."
+msgstr "Эти действия затрагивают только созданные копии в кэше Menagerie. Оригиналы и файлы медиатеки не удаляются."
+
+#: includes/Admin/SettingsPage.php:311
+msgid "Current cache size"
+msgstr "Текущий размер кэша"
+
+#: includes/Admin/SettingsPage.php:312
+msgid "Generated copies"
+msgstr "Созданные копии"
+
+#: includes/Admin/SettingsPage.php:313
+msgid "Original images in cache"
+msgstr "Оригинальные изображения в кэше"
+
+#: includes/Admin/SettingsPage.php:315
+msgid "Last cleanup"
+msgstr "Последняя очистка"
+
+#: includes/Admin/SettingsPage.php:316
+msgid "Never"
+msgstr "Никогда"
+
+#: includes/Admin/SettingsPage.php:319
+msgid "Cleanup status"
+msgstr "Статус очистки"
+
+#: includes/Admin/SettingsPage.php:319
+msgid "Not run yet"
+msgstr "Ещё не запускалась"
+
+#: includes/Admin/SettingsPage.php:325
+msgid "Run cache cleanup"
+msgstr "Запустить очистку кэша"
+
+#: includes/Admin/SettingsPage.php:328
+msgid "Delete generated cache files? Original uploads will be kept."
+msgstr "Удалить созданные файлы кэша? Оригинальные загрузки сохранятся."
+
+#: includes/Admin/SettingsPage.php:331
+msgid "Clear generated cache"
+msgstr "Очистить созданный кэш"
+
+#: includes/Assets/AssetLoader.php:145
 msgid "Starting…"
 msgstr "Запуск…"
 
-#: includes/Assets/AssetLoader.php:142
+#: includes/Assets/AssetLoader.php:146
 msgid "Converting…"
 msgstr "Преобразование…"
 
 #. translators: 1: current count, 2: total count
-#: includes/Assets/AssetLoader.php:144
+#: includes/Assets/AssetLoader.php:148
 #, php-format
 msgid "Converting %1$s of %2$s…"
 msgstr "Преобразование %1$s из %2$s…"
 
-#: includes/Assets/AssetLoader.php:145
+#: includes/Assets/AssetLoader.php:149
 msgid "Conversion finished."
 msgstr "Преобразование завершено."
 
-#: includes/Assets/AssetLoader.php:146
+#: includes/Assets/AssetLoader.php:150
 msgid "Convert all Media Library images to the selected format? This cannot be undone."
 msgstr "Преобразовать все изображения медиатеки в выбранный формат? Это действие нельзя отменить."
 
-#: includes/Assets/AssetLoader.php:147
+#: includes/Assets/AssetLoader.php:151
 msgid "No images found in the Media Library."
 msgstr "В медиатеке не найдено изображений."
 
 #. translators: %d: number of converted images
-#: includes/Assets/AssetLoader.php:149
+#: includes/Assets/AssetLoader.php:153
 #, php-format
 msgid "Converted: %d"
 msgstr "Преобразовано: %d"
 
 #. translators: %d: number of skipped images
-#: includes/Assets/AssetLoader.php:151
+#: includes/Assets/AssetLoader.php:155
 #, php-format
 msgid "Skipped: %d"
 msgstr "Пропущено: %d"
 
 #. translators: %d: number of failed images
-#: includes/Assets/AssetLoader.php:153
+#: includes/Assets/AssetLoader.php:157
 #, php-format
 msgid "Failed: %d"
 msgstr "Ошибок: %d"
 
-#: includes/Assets/AssetLoader.php:154
+#: includes/Assets/AssetLoader.php:158
 msgid "Failed conversions"
 msgstr "Неудачные преобразования"
 
 #. translators: %d: number of additional failures not listed
-#: includes/Assets/AssetLoader.php:156
+#: includes/Assets/AssetLoader.php:160
 #, php-format
 msgid "…and %d more."
 msgstr "…и ещё %d."
 
-#: includes/Assets/AssetLoader.php:157
+#: includes/Assets/AssetLoader.php:161
 msgid "Converted"
 msgstr "Преобразовано"
 
-#: includes/Assets/AssetLoader.php:158
+#: includes/Assets/AssetLoader.php:162
 msgid "Skipped"
 msgstr "Пропущено"
 
-#: includes/Assets/AssetLoader.php:159
+#: includes/Assets/AssetLoader.php:163
 msgid "Failed"
 msgstr "Ошибки"
 
-#: includes/Assets/AssetLoader.php:160
+#: includes/Assets/AssetLoader.php:164
 msgid "Something went wrong. Please try again."
 msgstr "Что-то пошло не так. Попробуйте ещё раз."
 
-#: includes/Settings/Registry.php:58
+#: includes/Assets/AssetLoader.php:197
+msgid "Loading metadata…"
+msgstr "Загрузка метаданных…"
+
+#: includes/Assets/AssetLoader.php:198
+msgid "Metadata could not be loaded."
+msgstr "Не удалось загрузить метаданные."
+
+#: includes/Assets/AssetLoader.php:199
+msgid "Privacy status"
+msgstr "Статус конфиденциальности"
+
+#: includes/Assets/AssetLoader.php:200
+msgid "GPS removed and verified."
+msgstr "GPS удалён и проверен."
+
+#: includes/Assets/AssetLoader.php:201
+msgid "GPS could not be verified as removed."
+msgstr "Не удалось подтвердить, что GPS удалён."
+
+#: includes/Assets/AssetLoader.php:202
+msgid "This file still contains location metadata."
+msgstr "Этот файл всё ещё содержит метаданные местоположения."
+
+#: includes/Assets/AssetLoader.php:203
+msgid "No location metadata found in this file."
+msgstr "В этом файле не найдены метаданные местоположения."
+
+#: includes/Assets/AssetLoader.php:204
+msgid "None"
+msgstr "Нет"
+
+#: includes/Assets/AssetLoader.php:205
+msgid "Metadata could not be read."
+msgstr "Не удалось прочитать метаданные."
+
+#: includes/Settings/Registry.php:73
 msgid "Image converted to AVIF successfully and uploaded."
 msgstr "Изображение успешно преобразовано в AVIF и загружено."
 
-#: includes/Settings/Registry.php:59
+#: includes/Settings/Registry.php:74
 msgid "Image couldn't be converted to AVIF; converted to WebP instead and uploaded."
 msgstr "Не удалось преобразовать изображение в AVIF; вместо этого преобразовано в WebP и загружено."
 
-#: includes/Settings/Registry.php:60
+#: includes/Settings/Registry.php:75
 msgid "Image converted to WebP successfully and uploaded."
 msgstr "Изображение успешно преобразовано в WebP и загружено."
 
-#: includes/Settings/Registry.php:61
+#: includes/Settings/Registry.php:76
 msgid "Image couldn't be converted to the selected format; original uploaded."
 msgstr "Не удалось преобразовать изображение в выбранный формат; загружен оригинал."
 
-#: includes/Settings/Registry.php:62
+#: includes/Settings/Registry.php:77
 msgid "JPEG fallback companion created."
 msgstr "Создан запасной JPEG-компаньон."
 
-#: includes/Settings/Registry.php:63
+#: includes/Settings/Registry.php:78
 msgid "Dismiss notification"
 msgstr "Закрыть уведомление"
 
-#: includes/Upload/LibraryConverter.php:54
+#: includes/Upload/LibraryConverter.php:55
 msgid "Invalid attachment."
 msgstr "Недопустимое вложение."
 
-#: includes/Upload/LibraryConverter.php:66
+#: includes/Upload/LibraryConverter.php:67
 msgid "You cannot edit this attachment."
 msgstr "Вы не можете изменить это вложение."
 
-#: includes/Upload/LibraryConverter.php:72
+#: includes/Upload/LibraryConverter.php:73
 msgid "You cannot upload files."
 msgstr "Вы не можете загружать файлы."
 
-#: includes/Upload/LibraryConverter.php:79
-#: includes/Upload/LibraryConverter.php:90
+#: includes/Upload/LibraryConverter.php:80
+#: includes/Upload/LibraryConverter.php:91
 msgid "Not an image."
 msgstr "Это не изображение."
 
-#: includes/Upload/LibraryConverter.php:97
+#: includes/Upload/LibraryConverter.php:98
 msgid "GIF and SVG files are left unchanged."
 msgstr "Файлы GIF и SVG не изменяются."
 
-#: includes/Upload/LibraryConverter.php:108
+#: includes/Upload/LibraryConverter.php:109
 msgid "Already in the target format."
 msgstr "Уже в целевом формате."
 
-#: includes/Upload/LibraryConverter.php:116
+#: includes/Upload/LibraryConverter.php:117
 msgid "File is missing or unreadable."
 msgstr "Файл отсутствует или не читается."
 
-#: includes/Upload/LibraryConverter.php:124
+#: includes/Upload/LibraryConverter.php:125
 msgid "Could not read file size."
 msgstr "Не удалось прочитать размер файла."
 
-#: includes/Upload/LibraryConverter.php:151
+#: includes/Upload/LibraryConverter.php:152
 msgid "Encoding failed (format may be unsupported on this host)."
 msgstr "Ошибка кодирования (формат может не поддерживаться на этом хосте)."
 
-#: includes/Upload/LibraryConverter.php:171
+#: includes/Upload/LibraryConverter.php:168
+msgid "GPS location could not be removed from the converted image."
+msgstr "Не удалось удалить GPS-местоположение из преобразованного изображения."
+
+#: includes/Upload/LibraryConverter.php:188
 msgid "Already small enough; left unchanged."
 msgstr "Уже достаточно мало; без изменений."
 
-#: includes/Upload/LibraryConverter.php:203
+#: includes/Upload/LibraryConverter.php:220
 msgid "Could not regenerate image sizes."
 msgstr "Не удалось пересоздать размеры изображения."
 

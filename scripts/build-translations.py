@@ -41,14 +41,14 @@ add(
 	ja="Billy Wilcosky",
 )
 add(
-	"Optional WebP/AVIF upload conversion, JPEG companions, picture/OG fallback, and bulk library conversion for WordPress 7.1+.",
-	es_ES="Conversión opcional de subidas a WebP/AVIF, compañeros JPEG, fallback picture/OG y conversión masiva de la biblioteca para WordPress 7.1+.",
-	fr_FR="Conversion facultative des envois en WebP/AVIF, compagnons JPEG, secours picture/OG et conversion en masse de la médiathèque pour WordPress 7.1+.",
-	de_DE="Optionale WebP/AVIF-Upload-Konvertierung, JPEG-Begleiter, Picture/OG-Fallback und Massenumwandlung der Mediathek für WordPress 7.1+.",
-	nl_NL="Optionele WebP/AVIF-uploadconversie, JPEG-companions, picture/OG-fallback en bulkconversie van de mediabibliotheek voor WordPress 7.1+.",
-	ru_RU="Опциональное преобразование загрузок в WebP/AVIF, JPEG-компаньоны, запасной picture/OG и массовое преобразование медиатеки для WordPress 7.1+.",
-	zh_CN="可选的 WebP/AVIF 上传转换、JPEG 配套、picture/OG 回退以及媒体库批量转换，适用于 WordPress 7.1+。",
-	ja="任意の WebP/AVIF アップロード変換、JPEG コンパニオン、picture/OG フォールバック、メディアライブラリ一括変換（WordPress 7.1+）。",
+	"Modern formats, on-demand sizes, responsive delivery, JPEG fallbacks, and GPS privacy in one shared-hosting-friendly plugin.",
+	es_ES="Formatos modernos, tamaños bajo demanda, entrega adaptable, alternativas JPEG y privacidad GPS en un solo plugin apto para hosting compartido.",
+	fr_FR="Formats modernes, tailles à la demande, diffusion responsive, solutions JPEG de secours et confidentialité GPS dans une seule extension adaptée à l’hébergement mutualisé.",
+	de_DE="Moderne Formate, Größen bei Bedarf, responsive Auslieferung, JPEG-Fallbacks und GPS-Datenschutz in einem Plugin, das auch für Shared Hosting geeignet ist.",
+	nl_NL="Moderne formaten, formaten op aanvraag, responsive levering, JPEG-fallbacks en GPS-privacy in één plugin die geschikt is voor shared hosting.",
+	ru_RU="Современные форматы, размеры по запросу, адаптивная выдача, JPEG-запасные варианты и защита GPS в одном плагине, подходящем для виртуального хостинга.",
+	zh_CN="现代格式、按需尺寸、响应式交付、JPEG 回退和 GPS 隐私保护，全部集中在一个适合虚拟主机的插件中。",
+	ja="最新フォーマット、オンデマンドサイズ、レスポンシブ配信、JPEG フォールバック、GPS プライバシーを、共用サーバー向けのひとつのプラグインにまとめました。",
 )
 add(
 	"Invalid target format.",
@@ -998,6 +998,692 @@ def format_msgstr(msgstr: str) -> str:
 	return f'msgstr "{po_escape(msgstr)}"'
 
 
+add(
+	'WordPress 7.1+ handles upload encoding. Menagerie can skip unused thumbnails, generate sizes when they are requested, and keep JPEG companions for older browsers and social previews.',
+	es_ES='WordPress 7.1+ gestiona la codificación de subidas. Menagerie puede omitir miniaturas no usadas, generar tamaños cuando se solicitan y conservar compañeros JPEG para navegadores antiguos y vistas previas sociales.',
+	fr_FR='WordPress 7.1+ gère l’encodage des téléversements. Menagerie peut ignorer les miniatures inutiles, générer les tailles à la demande et conserver des compagnons JPEG pour les anciens navigateurs et les aperçus sociaux.',
+	de_DE='WordPress 7.1+ übernimmt die Upload-Kodierung. Menagerie kann ungenutzte Vorschaubilder überspringen, Größen bei Bedarf erzeugen und JPEG-Begleiter für ältere Browser und soziale Vorschauen behalten.',
+	nl_NL='WordPress 7.1+ verzorgt de uploadcodering. Menagerie kan ongebruikte miniaturen overslaan, formaten genereren wanneer ze worden gevraagd en JPEG-companions bewaren voor oudere browsers en sociale voorbeelden.',
+	ru_RU='WordPress 7.1+ кодирует загрузки. Menagerie может не создавать неиспользуемые миниатюры, генерировать размеры по запросу и сохранять JPEG-компаньоны для старых браузеров и превью.',
+	zh_CN='WordPress 7.1+ 负责上传编码。Menagerie 可以跳过未使用的缩略图，在请求时生成尺寸，并为旧浏览器和社交预览保留 JPEG 配套图。',
+	ja='WordPress 7.1+ がアップロードのエンコードを担当します。Menagerie は未使用のサムネイル生成を省略し、要求時にサイズを生成し、古いブラウザとソーシャルプレビュー用の JPEG コンパニオンを保持できます。',
+)
+
+add(
+	'Image generation',
+	es_ES='Generación de imágenes',
+	fr_FR='Génération d’images',
+	de_DE='Bilderzeugung',
+	nl_NL='Afbeeldingen genereren',
+	ru_RU='Генерация изображений',
+	zh_CN='图像生成',
+	ja='画像生成',
+)
+
+add(
+	'On-demand image generation',
+	es_ES='Generación de imágenes bajo demanda',
+	fr_FR='Génération d’images à la demande',
+	de_DE='Bilderzeugung bei Bedarf',
+	nl_NL='Afbeeldingen op aanvraag genereren',
+	ru_RU='Генерация изображений по запросу',
+	zh_CN='按需生成图像',
+	ja='オンデマンド画像生成',
+)
+
+add(
+	'Create resized copies only when a page or browser asks for them, then reuse the cached copy.',
+	es_ES='Crea copias redimensionadas solo cuando una página o un navegador las pide, y luego reutiliza la copia en caché.',
+	fr_FR='Crée des copies redimensionnées seulement lorsqu’une page ou un navigateur les demande, puis réutilise la copie en cache.',
+	de_DE='Erzeugt verkleinerte Kopien nur, wenn eine Seite oder ein Browser sie anfordert, und verwendet die zwischengespeicherte Kopie erneut.',
+	nl_NL='Maakt verkleinde kopieën alleen wanneer een pagina of browser erom vraagt, en hergebruikt daarna de cachekopie.',
+	ru_RU='Создаёт уменьшенные копии только когда страница или браузер их запрашивает, затем повторно использует кэш.',
+	zh_CN='仅在页面或浏览器请求时创建缩放副本，然后复用缓存副本。',
+	ja='ページやブラウザが要求したときだけリサイズしたコピーを作成し、キャッシュしたコピーを再利用します。',
+)
+
+add(
+	'Skip automatic WordPress thumbnails',
+	es_ES='Omitir miniaturas automáticas de WordPress',
+	fr_FR='Ignorer les miniatures automatiques de WordPress',
+	de_DE='Automatische WordPress-Vorschaubilder überspringen',
+	nl_NL='Automatische WordPress-miniaturen overslaan',
+	ru_RU='Пропускать автоматические миниатюры WordPress',
+	zh_CN='跳过 WordPress 自动缩略图',
+	ja='WordPress の自動サムネイルを省略',
+)
+
+add(
+	'On new uploads, keep the original and do not pre-generate thumbnail, medium, large, or theme sizes. Existing thumbnail files are left in place. Requires on-demand generation.',
+	es_ES='En subidas nuevas, conserva el original y no genera de antemano thumbnail, medium, large ni tamaños del tema. Los archivos de miniaturas existentes se dejan. Requiere generación bajo demanda.',
+	fr_FR='Pour les nouveaux téléversements, conserve l’original et ne pré-génère pas thumbnail, medium, large ni les tailles du thème. Les miniatures existantes restent. Nécessite la génération à la demande.',
+	de_DE='Bei neuen Uploads das Original behalten und thumbnail, medium, large oder Theme-Größen nicht vorab erzeugen. Vorhandene Vorschaudateien bleiben. Erfordert Erzeugung bei Bedarf.',
+	nl_NL='Bewaar bij nieuwe uploads het origineel en genereer thumbnail, medium, large of themaformaten niet vooraf. Bestaande miniatuurbestanden blijven staan. Vereist generatie op aanvraag.',
+	ru_RU='При новых загрузках сохраняет оригинал и не создаёт заранее thumbnail, medium, large и размеры темы. Существующие миниатюры остаются. Нужна генерация по запросу.',
+	zh_CN='新上传时保留原图，不预先生成 thumbnail、medium、large 或主题尺寸。已有缩略图文件保持不变。需要开启按需生成。',
+	ja='新規アップロードでは原本を残し、thumbnail、medium、large、テーマサイズを事前生成しません。既存のサムネイルファイルはそのままです。オンデマンド生成が必要です。',
+)
+
+add(
+	'Responsive image delivery',
+	es_ES='Entrega de imágenes adaptable',
+	fr_FR='Diffusion d’images responsive',
+	de_DE='Responsive Bildauslieferung',
+	nl_NL='Responsieve afbeeldingslevering',
+	ru_RU='Адаптивная выдача изображений',
+	zh_CN='响应式图像交付',
+	ja='レスポンシブ画像配信',
+)
+
+add(
+	'Add srcset candidates so browsers can download a size that matches the layout and screen density.',
+	es_ES='Añade candidatos srcset para que el navegador descargue un tamaño acorde al diseño y a la densidad de pantalla.',
+	fr_FR='Ajoute des candidats srcset pour que le navigateur télécharge une taille adaptée à la mise en page et à la densité d’écran.',
+	de_DE='Fügt srcset-Kandidaten hinzu, damit Browser eine Größe passend zu Layout und Bildschirmdichte laden.',
+	nl_NL='Voegt srcset-kandidaten toe zodat browsers een formaat kunnen downloaden dat past bij de layout en schermdichtheid.',
+	ru_RU='Добавляет варианты srcset, чтобы браузер скачивал размер, подходящий макету и плотности экрана.',
+	zh_CN='添加 srcset 候选，让浏览器下载与布局和屏幕密度匹配的尺寸。',
+	ja='レイアウトと画面密度に合うサイズをブラウザが取得できるよう srcset 候補を追加します。',
+)
+
+add(
+	'Deliver WebP',
+	es_ES='Entregar WebP',
+	fr_FR='Diffuser en WebP',
+	de_DE='WebP ausliefern',
+	nl_NL='WebP leveren',
+	ru_RU='Отдавать WebP',
+	zh_CN='交付 WebP',
+	ja='WebP を配信',
+)
+
+add(
+	'When the server can encode WebP, offer WebP derivatives to browsers that support it.',
+	es_ES='Si el servidor puede codificar WebP, ofrece derivados WebP a los navegadores que lo admiten.',
+	fr_FR='Si le serveur peut encoder le WebP, propose des dérivés WebP aux navigateurs qui le prennent en charge.',
+	de_DE='Wenn der Server WebP kodieren kann, WebP-Ableitungen für unterstützende Browser anbieten.',
+	nl_NL='Als de server WebP kan encoderen, WebP-afgeleiden aanbieden aan browsers die dat ondersteunen.',
+	ru_RU='Если сервер умеет кодировать WebP, предлагать WebP-производные браузерам с поддержкой.',
+	zh_CN='当服务器可以编码 WebP 时，向支持的浏览器提供 WebP 衍生图。',
+	ja='サーバーが WebP をエンコードできる場合、対応ブラウザに WebP 派生画像を提供します。',
+)
+
+add(
+	'Deliver AVIF',
+	es_ES='Entregar AVIF',
+	fr_FR='Diffuser en AVIF',
+	de_DE='AVIF ausliefern',
+	nl_NL='AVIF leveren',
+	ru_RU='Отдавать AVIF',
+	zh_CN='交付 AVIF',
+	ja='AVIF を配信',
+)
+
+add(
+	'When the server can encode AVIF, offer AVIF derivatives to browsers that support it.',
+	es_ES='Si el servidor puede codificar AVIF, ofrece derivados AVIF a los navegadores que lo admiten.',
+	fr_FR='Si le serveur peut encoder l’AVIF, propose des dérivés AVIF aux navigateurs qui le prennent en charge.',
+	de_DE='Wenn der Server AVIF kodieren kann, AVIF-Ableitungen für unterstützende Browser anbieten.',
+	nl_NL='Als de server AVIF kan encoderen, AVIF-afgeleiden aanbieden aan browsers die dat ondersteunen.',
+	ru_RU='Если сервер умеет кодировать AVIF, предлагать AVIF-производные браузерам с поддержкой.',
+	zh_CN='当服务器可以编码 AVIF 时，向支持的浏览器提供 AVIF 衍生图。',
+	ja='サーバーが AVIF をエンコードできる場合、対応ブラウザに AVIF 派生画像を提供します。',
+)
+
+add(
+	'Image exclusions',
+	es_ES='Exclusiones de imágenes',
+	fr_FR='Exclusions d’images',
+	de_DE='Bildausschlüsse',
+	nl_NL='Afbeeldingsuitsluitingen',
+	ru_RU='Исключения изображений',
+	zh_CN='图像排除',
+	ja='画像の除外',
+)
+
+add(
+	'One URL fragment per line. Matching images are left unchanged. You can also add the class menagerie-skip to an image.',
+	es_ES='Un fragmento de URL por línea. Las imágenes coincidentes no se modifican. También puedes añadir la clase menagerie-skip a una imagen.',
+	fr_FR='Un fragment d’URL par ligne. Les images correspondantes restent inchangées. Vous pouvez aussi ajouter la classe menagerie-skip à une image.',
+	de_DE='Ein URL-Fragment pro Zeile. Passende Bilder bleiben unverändert. Du kannst einem Bild auch die Klasse menagerie-skip geben.',
+	nl_NL='Eén URL-fragment per regel. Overeenkomende afbeeldingen blijven ongewijzigd. Je kunt ook de class menagerie-skip aan een afbeelding toevoegen.',
+	ru_RU='Один фрагмент URL на строку. Совпавшие изображения не меняются. Также можно добавить класс menagerie-skip.',
+	zh_CN='每行一个 URL 片段。匹配的图像保持不变。也可以给图像添加 menagerie-skip 类。',
+	ja='1 行に 1 つの URL 断片。一致した画像は変更しません。画像に menagerie-skip クラスを付けることもできます。',
+)
+
+add(
+	'Cache management',
+	es_ES='Gestión de caché',
+	fr_FR='Gestion du cache',
+	de_DE='Cache-Verwaltung',
+	nl_NL='Cachebeheer',
+	ru_RU='Управление кэшем',
+	zh_CN='缓存管理',
+	ja='キャッシュ管理',
+)
+
+add(
+	'Maximum cache size (MB)',
+	es_ES='Tamaño máximo de caché (MB)',
+	fr_FR='Taille maximale du cache (Mo)',
+	de_DE='Maximale Cachegröße (MB)',
+	nl_NL='Maximale cachegrootte (MB)',
+	ru_RU='Максимальный размер кэша (МБ)',
+	zh_CN='最大缓存大小（MB）',
+	ja='キャッシュの最大サイズ（MB）',
+)
+
+add(
+	'Default 2048 (2 GB). Only generated copies count. Original uploads are never included.',
+	es_ES='Predeterminado 2048 (2 GB). Solo cuentan las copias generadas. Las subidas originales nunca se incluyen.',
+	fr_FR='Par défaut 2048 (2 Go). Seules les copies générées comptent. Les originaux ne sont jamais inclus.',
+	de_DE='Standard 2048 (2 GB). Es zählen nur erzeugte Kopien. Originale Uploads sind nie enthalten.',
+	nl_NL='Standaard 2048 (2 GB). Alleen gegenereerde kopieën tellen mee. Originele uploads worden nooit meegerekend.',
+	ru_RU='По умолчанию 2048 (2 ГБ). Учитываются только созданные копии. Оригиналы не входят.',
+	zh_CN='默认 2048（2 GB）。只统计生成的副本，从不包含原始上传。',
+	ja='既定値は 2048（2 GB）です。生成コピーだけを数え、元のアップロードは含めません。',
+)
+
+add(
+	'Remove unused copies after (days)',
+	es_ES='Eliminar copias no usadas después de (días)',
+	fr_FR='Supprimer les copies inutilisées après (jours)',
+	de_DE='Ungenutzte Kopien entfernen nach (Tagen)',
+	nl_NL='Ongebruikte kopieën verwijderen na (dagen)',
+	ru_RU='Удалять неиспользуемые копии через (дней)',
+	zh_CN='多少天后删除未使用的副本',
+	ja='未使用コピーを削除するまでの日数',
+)
+
+add(
+	'Default 30. A copy is unused when it has not been requested for this many days.',
+	es_ES='Predeterminado 30. Una copia no se usa si no se ha pedido durante estos días.',
+	fr_FR='Par défaut 30. Une copie est inutilisée si elle n’a pas été demandée pendant ce nombre de jours.',
+	de_DE='Standard 30. Eine Kopie gilt als ungenutzt, wenn sie so viele Tage nicht angefordert wurde.',
+	nl_NL='Standaard 30. Een kopie is ongebruikt als die zoveel dagen niet is opgevraagd.',
+	ru_RU='По умолчанию 30. Копия считается неиспользуемой, если её не запрашивали столько дней.',
+	zh_CN='默认 30。如果这么多天没有被请求，该副本即视为未使用。',
+	ja='既定値は 30 です。この日数のあいだ要求されなければ未使用とみなします。',
+)
+
+add(
+	'Cleanup frequency',
+	es_ES='Frecuencia de limpieza',
+	fr_FR='Fréquence de nettoyage',
+	de_DE='Bereinigungsintervall',
+	nl_NL='Opschoonfrequentie',
+	ru_RU='Частота очистки',
+	zh_CN='清理频率',
+	ja='クリーンアップ頻度',
+)
+
+add(
+	'Daily',
+	es_ES='Diaria',
+	fr_FR='Quotidienne',
+	de_DE='Täglich',
+	nl_NL='Dagelijks',
+	ru_RU='Ежедневно',
+	zh_CN='每天',
+	ja='毎日',
+)
+
+add(
+	'Twice daily',
+	es_ES='Dos veces al día',
+	fr_FR='Deux fois par jour',
+	de_DE='Zweimal täglich',
+	nl_NL='Twee keer per dag',
+	ru_RU='Дважды в день',
+	zh_CN='每天两次',
+	ja='1 日 2 回',
+)
+
+add(
+	'Weekly',
+	es_ES='Semanal',
+	fr_FR='Hebdomadaire',
+	de_DE='Wöchentlich',
+	nl_NL='Wekelijks',
+	ru_RU='Еженедельно',
+	zh_CN='每周',
+	ja='毎週',
+)
+
+add(
+	'Cleanup runs in small batches and catches up if a scheduled run was missed.',
+	es_ES='La limpieza se ejecuta en lotes pequeños y se pone al día si se omitió una ejecución programada.',
+	fr_FR='Le nettoyage s’exécute par petits lots et rattrape une exécution planifiée manquée.',
+	de_DE='Die Bereinigung läuft in kleinen Stapeln und holt einen verpassten geplanten Lauf nach.',
+	nl_NL='Opschonen gebeurt in kleine batches en haalt een gemiste geplande run in.',
+	ru_RU='Очистка идёт небольшими пакетами и догоняет пропущенный запуск.',
+	zh_CN='清理按小批量运行，如果错过计划任务会补跑。',
+	ja='クリーンアップは小さな単位で実行され、予定された実行を逃した場合は後から追いつきます。',
+)
+
+add(
+	'Minimum age before size eviction (days)',
+	es_ES='Edad mínima antes de expulsar por tamaño (días)',
+	fr_FR='Âge minimum avant éviction pour taille (jours)',
+	de_DE='Mindestalter vor Größenverdrängung (Tage)',
+	nl_NL='Minimumleeftijd voor verwijdering bij grootte (dagen)',
+	ru_RU='Минимальный возраст перед вытеснением по размеру (дней)',
+	zh_CN='因容量清理前的最短保留天数',
+	ja='容量超過で削除するまでの最小日数',
+)
+
+add(
+	'Default 7. When the cache is over the size limit, newer copies are kept when possible.',
+	es_ES='Predeterminado 7. Si la caché supera el límite, se conservan las copias más nuevas cuando es posible.',
+	fr_FR='Par défaut 7. Si le cache dépasse la limite, les copies plus récentes sont conservées si possible.',
+	de_DE='Standard 7. Wenn der Cache das Limit überschreitet, bleiben neuere Kopien nach Möglichkeit erhalten.',
+	nl_NL='Standaard 7. Als de cache de limiet overschrijdt, blijven nieuwere kopieën waar mogelijk behouden.',
+	ru_RU='По умолчанию 7. Если кэш превышает лимит, более новые копии по возможности сохраняются.',
+	zh_CN='默认 7。缓存超过大小限制时，会尽量保留较新的副本。',
+	ja='既定値は 7 です。キャッシュが上限を超えた場合、可能な範囲で新しいコピーを残します。',
+)
+
+add(
+	'Cleanup batch size',
+	es_ES='Tamaño del lote de limpieza',
+	fr_FR='Taille du lot de nettoyage',
+	de_DE='Stapelgröße der Bereinigung',
+	nl_NL='Batchgrootte voor opschonen',
+	ru_RU='Размер пакета очистки',
+	zh_CN='清理批量大小',
+	ja='クリーンアップのバッチサイズ',
+)
+
+add(
+	'Default 100 files per cleanup pass.',
+	es_ES='Predeterminado 100 archivos por pasada de limpieza.',
+	fr_FR='Par défaut 100 fichiers par passe de nettoyage.',
+	de_DE='Standard 100 Dateien pro Bereinigungsdurchlauf.',
+	nl_NL='Standaard 100 bestanden per opschoonronde.',
+	ru_RU='По умолчанию 100 файлов за проход очистки.',
+	zh_CN='默认每次清理 100 个文件。',
+	ja='既定では 1 回のクリーンアップで 100 ファイルです。',
+)
+
+add(
+	'Cache maintenance',
+	es_ES='Mantenimiento de caché',
+	fr_FR='Maintenance du cache',
+	de_DE='Cache-Wartung',
+	nl_NL='Cacheonderhoud',
+	ru_RU='Обслуживание кэша',
+	zh_CN='缓存维护',
+	ja='キャッシュのメンテナンス',
+)
+
+add(
+	'These actions only affect generated copies in the Menagerie cache. They never delete original uploads or Media Library files.',
+	es_ES='Estas acciones solo afectan a las copias generadas en la caché de Menagerie. Nunca borran subidas originales ni archivos de la mediateca.',
+	fr_FR='Ces actions ne concernent que les copies générées dans le cache Menagerie. Elles ne suppriment jamais les originaux ni les fichiers de la médiathèque.',
+	de_DE='Diese Aktionen betreffen nur erzeugte Kopien im Menagerie-Cache. Originale Uploads und Mediathek-Dateien werden nie gelöscht.',
+	nl_NL='Deze acties gelden alleen voor gegenereerde kopieën in de Menagerie-cache. Ze verwijderen nooit originele uploads of mediabibliotheekbestanden.',
+	ru_RU='Эти действия затрагивают только созданные копии в кэше Menagerie. Оригиналы и файлы медиатеки не удаляются.',
+	zh_CN='这些操作只影响 Menagerie 缓存中的生成副本，绝不会删除原始上传或媒体库文件。',
+	ja='これらの操作は Menagerie キャッシュ内の生成コピーだけに作用します。元のアップロードやメディアライブラリのファイルは削除しません。',
+)
+
+add(
+	'Current cache size',
+	es_ES='Tamaño actual de la caché',
+	fr_FR='Taille actuelle du cache',
+	de_DE='Aktuelle Cachegröße',
+	nl_NL='Huidige cachegrootte',
+	ru_RU='Текущий размер кэша',
+	zh_CN='当前缓存大小',
+	ja='現在のキャッシュサイズ',
+)
+
+add(
+	'Generated copies',
+	es_ES='Copias generadas',
+	fr_FR='Copies générées',
+	de_DE='Erzeugte Kopien',
+	nl_NL='Gegenereerde kopieën',
+	ru_RU='Созданные копии',
+	zh_CN='已生成副本',
+	ja='生成済みコピー',
+)
+
+add(
+	'Original images in cache',
+	es_ES='Imágenes originales en caché',
+	fr_FR='Images originales dans le cache',
+	de_DE='Originalbilder im Cache',
+	nl_NL='Originele afbeeldingen in cache',
+	ru_RU='Оригинальные изображения в кэше',
+	zh_CN='缓存中的原图',
+	ja='キャッシュ内の元画像',
+)
+
+add(
+	'Last cleanup',
+	es_ES='Última limpieza',
+	fr_FR='Dernier nettoyage',
+	de_DE='Letzte Bereinigung',
+	nl_NL='Laatste opschoning',
+	ru_RU='Последняя очистка',
+	zh_CN='上次清理',
+	ja='前回のクリーンアップ',
+)
+
+add(
+	'Never',
+	es_ES='Nunca',
+	fr_FR='Jamais',
+	de_DE='Nie',
+	nl_NL='Nooit',
+	ru_RU='Никогда',
+	zh_CN='从未',
+	ja='未実施',
+)
+
+add(
+	'Cleanup status',
+	es_ES='Estado de la limpieza',
+	fr_FR='État du nettoyage',
+	de_DE='Bereinigungsstatus',
+	nl_NL='Opschoonstatus',
+	ru_RU='Статус очистки',
+	zh_CN='清理状态',
+	ja='クリーンアップ状態',
+)
+
+add(
+	'Not run yet',
+	es_ES='Aún no se ha ejecutado',
+	fr_FR='Pas encore exécuté',
+	de_DE='Noch nicht ausgeführt',
+	nl_NL='Nog niet uitgevoerd',
+	ru_RU='Ещё не запускалась',
+	zh_CN='尚未运行',
+	ja='まだ実行されていません',
+)
+
+add(
+	'Run cache cleanup',
+	es_ES='Ejecutar limpieza de caché',
+	fr_FR='Lancer le nettoyage du cache',
+	de_DE='Cache-Bereinigung ausführen',
+	nl_NL='Cacheopschoning uitvoeren',
+	ru_RU='Запустить очистку кэша',
+	zh_CN='运行缓存清理',
+	ja='キャッシュのクリーンアップを実行',
+)
+
+add(
+	'Clear generated cache',
+	es_ES='Vaciar caché generada',
+	fr_FR='Vider le cache généré',
+	de_DE='Erzeugten Cache leeren',
+	nl_NL='Gegenereerde cache wissen',
+	ru_RU='Очистить созданный кэш',
+	zh_CN='清除生成的缓存',
+	ja='生成キャッシュを消去',
+)
+
+add(
+	'Delete generated cache files? Original uploads will be kept.',
+	es_ES='¿Borrar los archivos de caché generados? Las subidas originales se conservarán.',
+	fr_FR='Supprimer les fichiers de cache générés ? Les originaux seront conservés.',
+	de_DE='Erzeugte Cache-Dateien löschen? Originale Uploads bleiben erhalten.',
+	nl_NL='Gegenereerde cachebestanden verwijderen? Originele uploads blijven behouden.',
+	ru_RU='Удалить созданные файлы кэша? Оригинальные загрузки сохранятся.',
+	zh_CN='删除生成的缓存文件？原始上传会保留。',
+	ja='生成されたキャッシュファイルを削除しますか？元のアップロードは残ります。',
+)
+
+add(
+	'Generated image cache cleared. Original uploads were not deleted.',
+	es_ES='Caché de imágenes generadas vaciada. Las subidas originales no se borraron.',
+	fr_FR='Cache d’images générées vidé. Les originaux n’ont pas été supprimés.',
+	de_DE='Cache erzeugter Bilder geleert. Originale Uploads wurden nicht gelöscht.',
+	nl_NL='Cache met gegenereerde afbeeldingen gewist. Originele uploads zijn niet verwijderd.',
+	ru_RU='Кэш созданных изображений очищен. Оригинальные загрузки не удалены.',
+	zh_CN='已清除生成的图像缓存。原始上传未被删除。',
+	ja='生成画像のキャッシュを消去しました。元のアップロードは削除していません。',
+)
+
+add(
+	'Cache cleanup finished. Removed %d generated files. Original uploads were not deleted.',
+	es_ES='Limpieza de caché terminada. Se eliminaron %d archivos generados. Las subidas originales no se borraron.',
+	fr_FR='Nettoyage du cache terminé. %d fichiers générés supprimés. Les originaux n’ont pas été supprimés.',
+	de_DE='Cache-Bereinigung abgeschlossen. %d erzeugte Dateien entfernt. Originale Uploads wurden nicht gelöscht.',
+	nl_NL='Cacheopschoning voltooid. %d gegenereerde bestanden verwijderd. Originele uploads zijn niet verwijderd.',
+	ru_RU='Очистка кэша завершена. Удалено созданных файлов: %d. Оригинальные загрузки не удалены.',
+	zh_CN='缓存清理完成。已删除 %d 个生成文件。原始上传未被删除。',
+	ja='キャッシュのクリーンアップが完了しました。生成ファイルを %d 件削除しました。元のアップロードは削除していません。',
+)
+
+add(
+	'WebP delivery is enabled, but this server cannot encode WebP. Menagerie will use another available format.',
+	es_ES='La entrega WebP está activada, pero este servidor no puede codificar WebP. Menagerie usará otro formato disponible.',
+	fr_FR='La diffusion WebP est activée, mais ce serveur ne peut pas encoder le WebP. Menagerie utilisera un autre format disponible.',
+	de_DE='WebP-Auslieferung ist aktiv, aber dieser Server kann WebP nicht kodieren. Menagerie verwendet ein anderes verfügbares Format.',
+	nl_NL='WebP-levering is ingeschakeld, maar deze server kan WebP niet encoderen. Menagerie gebruikt een ander beschikbaar formaat.',
+	ru_RU='Выдача WebP включена, но сервер не может кодировать WebP. Menagerie использует другой доступный формат.',
+	zh_CN='已启用 WebP 交付，但此服务器无法编码 WebP。Menagerie 将改用其他可用格式。',
+	ja='WebP 配信は有効ですが、このサーバーは WebP をエンコードできません。Menagerie は利用可能な別形式を使います。',
+)
+
+add(
+	'AVIF delivery is enabled, but this server cannot encode AVIF. Menagerie will use another available format.',
+	es_ES='La entrega AVIF está activada, pero este servidor no puede codificar AVIF. Menagerie usará otro formato disponible.',
+	fr_FR='La diffusion AVIF est activée, mais ce serveur ne peut pas encoder l’AVIF. Menagerie utilisera un autre format disponible.',
+	de_DE='AVIF-Auslieferung ist aktiv, aber dieser Server kann AVIF nicht kodieren. Menagerie verwendet ein anderes verfügbares Format.',
+	nl_NL='AVIF-levering is ingeschakeld, maar deze server kan AVIF niet encoderen. Menagerie gebruikt een ander beschikbaar formaat.',
+	ru_RU='Выдача AVIF включена, но сервер не может кодировать AVIF. Menagerie использует другой доступный формат.',
+	zh_CN='已启用 AVIF 交付，但此服务器无法编码 AVIF。Menagerie 将改用其他可用格式。',
+	ja='AVIF 配信は有効ですが、このサーバーは AVIF をエンコードできません。Menagerie は利用可能な別形式を使います。',
+)
+
+add(
+	'You are not allowed to manage the image cache.',
+	es_ES='No tienes permiso para gestionar la caché de imágenes.',
+	fr_FR='Vous n’êtes pas autorisé à gérer le cache d’images.',
+	de_DE='Du darfst den Bild-Cache nicht verwalten.',
+	nl_NL='Je mag de afbeeldingscache niet beheren.',
+	ru_RU='У вас нет прав управлять кэшем изображений.',
+	zh_CN='你无权管理图像缓存。',
+	ja='画像キャッシュを管理する権限がありません。',
+)
+
+add(
+	"Image metadata",
+	es_ES="Metadatos de la imagen",
+	fr_FR="Métadonnées de l’image",
+	de_DE="Bildmetadaten",
+	nl_NL="Afbeeldingsmetadata",
+	ru_RU="Метаданные изображения",
+	zh_CN="图像元数据",
+	ja="画像メタデータ",
+)
+add(
+	"View metadata",
+	es_ES="Ver metadatos",
+	fr_FR="Voir les métadonnées",
+	de_DE="Metadaten anzeigen",
+	nl_NL="Metadata bekijken",
+	ru_RU="Показать метаданные",
+	zh_CN="查看元数据",
+	ja="メタデータを表示",
+)
+add(
+	"Menagerie image metadata",
+	es_ES="Metadatos de imagen de Menagerie",
+	fr_FR="Métadonnées d’image Menagerie",
+	de_DE="Menagerie-Bildmetadaten",
+	nl_NL="Menagerie-afbeeldingsmetadata",
+	ru_RU="Метаданные изображения Menagerie",
+	zh_CN="Menagerie 图像元数据",
+	ja="Menagerie の画像メタデータ",
+)
+add(
+	"Metadata is available for image attachments.",
+	es_ES="Los metadatos están disponibles para los archivos de imagen.",
+	fr_FR="Les métadonnées sont disponibles pour les fichiers image.",
+	de_DE="Metadaten sind für Bildanhänge verfügbar.",
+	nl_NL="Metadata is beschikbaar voor afbeeldingsbijlagen.",
+	ru_RU="Метаданные доступны для вложений-изображений.",
+	zh_CN="图像附件可以查看元数据。",
+	ja="画像添付ファイルのメタデータを表示できます。",
+)
+add(
+	"You cannot view this metadata.",
+	es_ES="No puedes ver estos metadatos.",
+	fr_FR="Vous ne pouvez pas voir ces métadonnées.",
+	de_DE="Du kannst diese Metadaten nicht ansehen.",
+	nl_NL="Je kunt deze metadata niet bekijken.",
+	ru_RU="Вы не можете просматривать эти метаданные.",
+	zh_CN="你无法查看这些元数据。",
+	ja="このメタデータを表示する権限がありません。",
+)
+add(
+	"Image not found.",
+	es_ES="No se encontró la imagen.",
+	fr_FR="Image introuvable.",
+	de_DE="Bild nicht gefunden.",
+	nl_NL="Afbeelding niet gevonden.",
+	ru_RU="Изображение не найдено.",
+	zh_CN="未找到图像。",
+	ja="画像が見つかりません。",
+)
+add(
+	"The image file could not be read.",
+	es_ES="No se pudo leer el archivo de imagen.",
+	fr_FR="Le fichier image n’a pas pu être lu.",
+	de_DE="Die Bilddatei konnte nicht gelesen werden.",
+	nl_NL="Het afbeeldingsbestand kon niet worden gelezen.",
+	ru_RU="Не удалось прочитать файл изображения.",
+	zh_CN="无法读取图像文件。",
+	ja="画像ファイルを読み取れませんでした。",
+)
+add(
+	"Remove GPS location from new images",
+	es_ES="Quitar la ubicación GPS de las imágenes nuevas",
+	fr_FR="Supprimer la localisation GPS des nouvelles images",
+	de_DE="GPS-Standort aus neuen Bildern entfernen",
+	nl_NL="GPS-locatie uit nieuwe afbeeldingen verwijderen",
+	ru_RU="Удалять GPS-местоположение из новых изображений",
+	zh_CN="从新图像中移除 GPS 位置",
+	ja="新しい画像から GPS 位置情報を削除",
+)
+add(
+	"Strip GPS latitude, longitude, altitude, time, direction, and matching XMP/IPTC location data from new JPEG, PNG, WebP, and AVIF uploads, and from copies Menagerie later converts or generates. Copyright and creator stay. Existing library files are not rewritten until they are processed. If a file cannot be verified clean, Menagerie does not mark it clean and does not serve it publicly.",
+	es_ES="Quita la latitud, longitud, altitud, hora, dirección GPS y los datos de ubicación XMP/IPTC equivalentes de las subidas nuevas JPEG, PNG, WebP y AVIF, y de las copias que Menagerie convierta o genere después. Se conservan el copyright y el autor. Los archivos que ya están en la biblioteca no se reescriben hasta que se procesan. Si un archivo no se puede verificar como limpio, Menagerie no lo marca como limpio y no lo sirve públicamente.",
+	fr_FR="Supprime la latitude, la longitude, l’altitude, l’heure, la direction GPS et les données de localisation XMP/IPTC correspondantes des nouveaux envois JPEG, PNG, WebP et AVIF, ainsi que des copies que Menagerie convertit ou génère ensuite. Le copyright et l’auteur sont conservés. Les fichiers déjà présents dans la bibliothèque ne sont pas réécrits tant qu’ils ne sont pas traités. Si un fichier ne peut pas être vérifié comme propre, Menagerie ne le marque pas comme propre et ne le diffuse pas publiquement.",
+	de_DE="Entfernt GPS-Breite, -Länge, -Höhe, -Zeit, -Richtung und passende XMP/IPTC-Ortsdaten aus neuen JPEG-, PNG-, WebP- und AVIF-Uploads sowie aus Kopien, die Menagerie später konvertiert oder erzeugt. Urheberrecht und Urheber bleiben erhalten. Vorhandene Mediathek-Dateien werden erst umgeschrieben, wenn sie verarbeitet werden. Wenn eine Datei nicht als bereinigt bestätigt werden kann, markiert Menagerie sie nicht als bereinigt und liefert sie nicht öffentlich aus.",
+	nl_NL="Verwijdert GPS-breedtegraad, lengtegraad, hoogte, tijd, richting en bijbehorende XMP/IPTC-locatiegegevens uit nieuwe JPEG-, PNG-, WebP- en AVIF-uploads, en uit kopieën die Menagerie later converteert of genereert. Copyright en maker blijven behouden. Bestaande bibliotheekbestanden worden niet herschreven totdat ze worden verwerkt. Als een bestand niet als schoon kan worden geverifieerd, markeert Menagerie het niet als schoon en serveert het niet openbaar.",
+	ru_RU="Удаляет GPS-широту, долготу, высоту, время, направление и соответствующие данные местоположения XMP/IPTC из новых загрузок JPEG, PNG, WebP и AVIF, а также из копий, которые Menagerie позже конвертирует или создаёт. Авторские права и автор сохраняются. Существующие файлы библиотеки не перезаписываются, пока их не обработают. Если файл нельзя подтвердить как очищенный, Menagerie не помечает его как очищенный и не отдаёт его публично.",
+	zh_CN="从新的 JPEG、PNG、WebP 和 AVIF 上传中，以及 Menagerie 之后转换或生成的副本中，去除 GPS 纬度、经度、海拔、时间、方向以及对应的 XMP/IPTC 位置数据。版权和创作者信息会保留。媒体库中已有的文件在被处理之前不会被改写。如果无法确认文件已清理干净，Menagerie 不会将其标为已清理，也不会公开提供该文件。",
+	ja="新しい JPEG、PNG、WebP、AVIF のアップロードと、Menagerie が後から変換または生成するコピーから、GPS の緯度・経度・高度・時刻・方向、および対応する XMP/IPTC の位置情報を削除します。著作権と作成者は残します。既存のライブラリファイルは処理されるまで書き換えません。クリーンだと確認できないファイルは、クリーンとは表示せず、公開配信もしません。",
+)
+add(
+	"Loading metadata…",
+	es_ES="Cargando metadatos…",
+	fr_FR="Chargement des métadonnées…",
+	de_DE="Metadaten werden geladen…",
+	nl_NL="Metadata laden…",
+	ru_RU="Загрузка метаданных…",
+	zh_CN="正在加载元数据…",
+	ja="メタデータを読み込み中…",
+)
+add(
+	"Metadata could not be loaded.",
+	es_ES="No se pudieron cargar los metadatos.",
+	fr_FR="Les métadonnées n’ont pas pu être chargées.",
+	de_DE="Metadaten konnten nicht geladen werden.",
+	nl_NL="Metadata kon niet worden geladen.",
+	ru_RU="Не удалось загрузить метаданные.",
+	zh_CN="无法加载元数据。",
+	ja="メタデータを読み込めませんでした。",
+)
+add(
+	"Privacy status",
+	es_ES="Estado de privacidad",
+	fr_FR="État de confidentialité",
+	de_DE="Datenschutzstatus",
+	nl_NL="Privacystatus",
+	ru_RU="Статус конфиденциальности",
+	zh_CN="隐私状态",
+	ja="プライバシー状態",
+)
+add(
+	"GPS removed and verified.",
+	es_ES="GPS eliminado y verificado.",
+	fr_FR="GPS supprimé et vérifié.",
+	de_DE="GPS entfernt und bestätigt.",
+	nl_NL="GPS verwijderd en geverifieerd.",
+	ru_RU="GPS удалён и проверен.",
+	zh_CN="已移除并验证 GPS。",
+	ja="GPS を削除し、確認しました。",
+)
+add(
+	"GPS could not be verified as removed.",
+	es_ES="No se pudo verificar que el GPS se hubiera eliminado.",
+	fr_FR="Impossible de vérifier que le GPS a été supprimé.",
+	de_DE="Es konnte nicht bestätigt werden, dass GPS entfernt wurde.",
+	nl_NL="Er kon niet worden geverifieerd dat GPS is verwijderd.",
+	ru_RU="Не удалось подтвердить, что GPS удалён.",
+	zh_CN="无法确认 GPS 已被移除。",
+	ja="GPS が削除されたことを確認できませんでした。",
+)
+add(
+	"This file still contains location metadata.",
+	es_ES="Este archivo todavía contiene metadatos de ubicación.",
+	fr_FR="Ce fichier contient encore des métadonnées de localisation.",
+	de_DE="Diese Datei enthält noch Standortmetadaten.",
+	nl_NL="Dit bestand bevat nog locatiemetadata.",
+	ru_RU="Этот файл всё ещё содержит метаданные местоположения.",
+	zh_CN="此文件仍包含位置元数据。",
+	ja="このファイルにはまだ位置メタデータがあります。",
+)
+add(
+	"No location metadata found in this file.",
+	es_ES="No se encontraron metadatos de ubicación en este archivo.",
+	fr_FR="Aucune métadonnée de localisation n’a été trouvée dans ce fichier.",
+	de_DE="In dieser Datei wurden keine Standortmetadaten gefunden.",
+	nl_NL="In dit bestand is geen locatiemetadata gevonden.",
+	ru_RU="В этом файле не найдены метаданные местоположения.",
+	zh_CN="此文件中未找到位置元数据。",
+	ja="このファイルに位置メタデータは見つかりませんでした。",
+)
+add(
+	"None",
+	es_ES="Ninguno",
+	fr_FR="Aucun",
+	de_DE="Keine",
+	nl_NL="Geen",
+	ru_RU="Нет",
+	zh_CN="无",
+	ja="なし",
+)
+add(
+	"Metadata could not be read.",
+	es_ES="No se pudieron leer los metadatos.",
+	fr_FR="Les métadonnées n’ont pas pu être lues.",
+	de_DE="Metadaten konnten nicht gelesen werden.",
+	nl_NL="Metadata kon niet worden gelezen.",
+	ru_RU="Не удалось прочитать метаданные.",
+	zh_CN="无法读取元数据。",
+	ja="メタデータを読み取れませんでした。",
+)
+add(
+	"GPS location could not be removed from the converted image.",
+	es_ES="No se pudo quitar la ubicación GPS de la imagen convertida.",
+	fr_FR="La localisation GPS n’a pas pu être supprimée de l’image convertie.",
+	de_DE="Der GPS-Standort konnte nicht aus dem konvertierten Bild entfernt werden.",
+	nl_NL="De GPS-locatie kon niet uit de geconverteerde afbeelding worden verwijderd.",
+	ru_RU="Не удалось удалить GPS-местоположение из преобразованного изображения.",
+	zh_CN="无法从转换后的图像中移除 GPS 位置。",
+	ja="変換後の画像から GPS 位置情報を削除できませんでした。",
+)
+
 LOCALES = {
 	"es_ES": "Spanish",
 	"fr_FR": "French",
@@ -1028,7 +1714,7 @@ def main() -> None:
 			"#",
 			'msgid ""',
 			'msgstr ""',
-			'"Project-Id-Version: Menagerie 2.0.4\\n"',
+			'"Project-Id-Version: Menagerie 3.2.0\\n"',
 			'"Report-Msgid-Bugs-To: https://wilcosky.com\\n"',
 			'"POT-Creation-Date: 2026-11-07\\n"',
 			'"PO-Revision-Date: 2026-11-07 12:00-0500\\n"',

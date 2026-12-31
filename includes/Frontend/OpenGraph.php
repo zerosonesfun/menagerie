@@ -554,7 +554,7 @@ final class OpenGraph {
 			return null;
 		}
 
-		$this->companion->ensure_from_attachment($attachment_id);
+		$this->companion->ensure_from_attachment($attachment_id, null, true);
 		return $this->companion->get_info($attachment_id);
 	}
 
@@ -676,17 +676,20 @@ final class OpenGraph {
 			}
 		}
 
-		// Path-only match under /wp-content/uploads/
+		// Path-only match against the real uploads base path, including custom upload dirs.
 		$path = wp_parse_url($url, PHP_URL_PATH);
 		if (! is_string($path) || $path === '') {
 			return null;
 		}
-		$marker = '/wp-content/uploads/';
-		$pos    = strpos($path, $marker);
-		if ($pos === false) {
+		$base_path = wp_parse_url((string) $uploads['baseurl'], PHP_URL_PATH);
+		if (! is_string($base_path) || $base_path === '') {
 			return null;
 		}
-		$relative = ltrim(substr($path, $pos + strlen($marker)), '/');
+		$base_path = trailingslashit($base_path);
+		if (! str_starts_with($path, $base_path) && ! str_starts_with(trailingslashit($path), $base_path)) {
+			return null;
+		}
+		$relative = ltrim(substr($path, strlen(untrailingslashit($base_path))), '/');
 		return $relative !== '' ? $relative : null;
 	}
 

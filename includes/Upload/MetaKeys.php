@@ -43,4 +43,12 @@ final class MetaKeys {
 	 * converted_avif | fallback_webp | converted_webp | failed_keep_original | companion_only | none
 	 */
 	public const UPLOAD_OUTCOME = '_menagerie_upload_outcome';
+
+	/** clean | failed | unverified | quarantined after a GPS privacy pass. */
+	public const GPS_STATUS = '_menagerie_gps_status';
+
+	public const GPS_ERROR = '_menagerie_gps_error';
+
+	/** JSON map of quarantined files that must not be served publicly. */
+	public const GPS_QUARANTINE = '_menagerie_gps_quarantine';
 }

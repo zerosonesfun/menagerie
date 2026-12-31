@@ -18,6 +18,9 @@ final class Registry {
 
 	public const SETTINGS_GROUP = 'menagerie';
 
+	/** @var array<string, mixed>|null */
+	private ?array $cached = null;
+
 	public function get_option_name(): string {
 		return self::OPTION_NAME;
 	}
@@ -37,6 +40,18 @@ final class Registry {
 			'og_jpeg_companion'      => true,
 			'converter_quality'      => 85,
 			'convert_when_useful'    => true,
+			'on_demand_generation'   => true,
+			'skip_wp_thumbnails'     => true,
+			'responsive_delivery'    => true,
+			'deliver_webp'           => true,
+			'deliver_avif'           => true,
+			'strip_gps_metadata'     => true,
+			'image_exclusions'       => '',
+			'cache_max_mb'           => 2048,
+			'cache_inactive_days'    => 30,
+			'cache_cleanup'          => 'daily',
+			'cache_min_age_days'     => 7,
+			'cache_batch_size'       => 100,
 			'show_toasts_admin'      => true,
 			'show_toasts_frontend'   => true,
 			'toast_converted_avif'   => '',
@@ -103,22 +118,29 @@ final class Registry {
 			$stored = [];
 		}
 		if (! is_array($value)) {
-			return $this->coerce($this->merge_with_legacy($defaults, $stored));
+			$this->cached = $this->coerce($this->merge_with_legacy($defaults, $stored));
+			return $this->cached;
 		}
 
-		return $this->coerce($this->merge_with_legacy($defaults, $stored, $value));
+		$this->cached = $this->coerce($this->merge_with_legacy($defaults, $stored, $value));
+		return $this->cached;
 	}
 
 	/**
 	 * @return array<string, mixed>
 	 */
 	public function get(): array {
+		if ($this->cached !== null) {
+			return $this->cached;
+		}
+
 		$stored = get_option(self::OPTION_NAME, []);
 		if (! is_array($stored)) {
 			$stored = [];
 		}
 
-		return $this->coerce($this->merge_with_legacy($this->get_defaults(), $stored));
+		$this->cached = $this->coerce($this->merge_with_legacy($this->get_defaults(), $stored));
+		return $this->cached;
 	}
 
 	/**
@@ -159,6 +181,46 @@ final class Registry {
 		$out['convert_when_useful']  = ! empty($merged['convert_when_useful']);
 		$out['show_toasts_admin']    = ! empty($merged['show_toasts_admin']);
 		$out['show_toasts_frontend'] = ! empty($merged['show_toasts_frontend']);
+
+		$out['on_demand_generation'] = ! empty($merged['on_demand_generation']);
+		$out['skip_wp_thumbnails']   = ! empty($merged['skip_wp_thumbnails']);
+		$out['responsive_delivery']  = ! empty($merged['responsive_delivery']);
+		$out['deliver_webp']         = ! empty($merged['deliver_webp']);
+		$out['deliver_avif']         = ! empty($merged['deliver_avif']);
+		$out['strip_gps_metadata']   = array_key_exists('strip_gps_metadata', $merged)
+			? ! empty($merged['strip_gps_metadata'])
+			: true;
+		$out['image_exclusions']     = $this->sanitize_exclusions($merged['image_exclusions'] ?? '');
+
+		$out['cache_max_mb'] = $this->sanitize_int_range(
+			$merged['cache_max_mb'] ?? null,
+			(int) $defaults['cache_max_mb'],
+			64,
+			102400
+		);
+		$out['cache_inactive_days'] = $this->sanitize_int_range(
+			$merged['cache_inactive_days'] ?? null,
+			(int) $defaults['cache_inactive_days'],
+			1,
+			3650
+		);
+		$out['cache_min_age_days'] = $this->sanitize_int_range(
+			$merged['cache_min_age_days'] ?? null,
+			(int) $defaults['cache_min_age_days'],
+			0,
+			365
+		);
+		$out['cache_batch_size'] = $this->sanitize_int_range(
+			$merged['cache_batch_size'] ?? null,
+			(int) $defaults['cache_batch_size'],
+			10,
+			1000
+		);
+
+		$cleanup = isset($merged['cache_cleanup']) ? (string) $merged['cache_cleanup'] : (string) $defaults['cache_cleanup'];
+		$out['cache_cleanup'] = in_array($cleanup, [ 'daily', 'twicedaily', 'weekly' ], true)
+			? $cleanup
+			: (string) $defaults['cache_cleanup'];
 
 		$jq = isset($merged['jpeg_companion_quality']) ? (int) $merged['jpeg_companion_quality'] : (int) $defaults['jpeg_companion_quality'];
 		$out['jpeg_companion_quality'] = min(100, max(1, $jq));
@@ -210,5 +272,49 @@ final class Registry {
 	private function sanitize_dimension(mixed $raw, int $fallback): int {
 		$n = is_numeric($raw) ? (int) $raw : $fallback;
 		return min(8192, max(1, $n));
+	}
+
+	private function sanitize_int_range(mixed $raw, int $fallback, int $min, int $max): int {
+		$n = is_numeric($raw) ? (int) $raw : $fallback;
+		return min($max, max($min, $n));
+	}
+
+	private function sanitize_exclusions(mixed $raw): string {
+		if (! is_string($raw)) {
+			return '';
+		}
+		$raw = wp_strip_all_tags($raw);
+		$lines = preg_split('/\r\n|\r|\n/', $raw);
+		if (! is_array($lines)) {
+			return '';
+		}
+		$clean = [];
+		foreach ($lines as $line) {
+			$line = trim((string) $line);
+			if ($line === '' || strlen($line) > 200) {
+				continue;
+			}
+			$clean[] = $line;
+			if (count($clean) >= 100) {
+				break;
+			}
+		}
+		return implode("\n", $clean);
+	}
+
+	/**
+	 * Whether on-demand derivative generation is active.
+	 */
+	public function on_demand_enabled(): bool {
+		$settings = $this->get();
+		return ! empty($settings['on_demand_generation']);
+	}
+
+	/**
+	 * Skip WordPress intermediate files only while on-demand delivery can replace them.
+	 */
+	public function skip_thumbnails_enabled(): bool {
+		$settings = $this->get();
+		return ! empty($settings['on_demand_generation']) && ! empty($settings['skip_wp_thumbnails']);
 	}
 }

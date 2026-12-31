@@ -35,7 +35,7 @@ final class ImageConverterAjax {
 	public function ajax_start(): void {
 		$this->guard();
 
-		$target = isset($_POST['target']) ? sanitize_key((string) wp_unslash($_POST['target'])) : '';
+		$target = isset($_POST['target']) && is_string($_POST['target']) ? sanitize_key((string) wp_unslash($_POST['target'])) : '';
 		$mime   = $this->encoder->mime_for_target($target);
 		if ($mime === null) {
 			wp_send_json_error(
@@ -79,7 +79,7 @@ final class ImageConverterAjax {
 			@set_time_limit(120);
 		}
 
-		$target = isset($_POST['target']) ? sanitize_key((string) wp_unslash($_POST['target'])) : '';
+		$target = isset($_POST['target']) && is_string($_POST['target']) ? sanitize_key((string) wp_unslash($_POST['target'])) : '';
 		$mime   = $this->encoder->mime_for_target($target);
 		if ($mime === null) {
 			wp_send_json_error(
@@ -101,8 +101,10 @@ final class ImageConverterAjax {
 			);
 		}
 
-		$offset = isset($_POST['offset']) ? max(0, (int) $_POST['offset']) : 0;
-		$ids    = $this->query_image_attachment_ids($offset, self::BATCH_SIZE);
+		$offset = isset($_POST['offset']) && is_scalar($_POST['offset']) ? max(0, (int) $_POST['offset']) : 0;
+		$batch  = $this->query_image_attachment_batch($offset, self::BATCH_SIZE);
+		$ids    = $batch['ids'];
+		$total  = $batch['total'];
 
 		$converted = 0;
 		$skipped   = 0;
@@ -141,7 +143,7 @@ final class ImageConverterAjax {
 
 		$processed   = count($ids);
 		$next_offset = $offset + $processed;
-		$done        = $processed < self::BATCH_SIZE;
+		$done        = $processed < 1 || $next_offset >= $total;
 
 		wp_send_json_success(
 			[
@@ -188,9 +190,9 @@ final class ImageConverterAjax {
 	}
 
 	/**
-	 * @return list<int>
+	 * @return array{ids: list<int>, total: int}
 	 */
-	private function query_image_attachment_ids(int $offset, int $limit): array {
+	private function query_image_attachment_batch(int $offset, int $limit): array {
 		$query = new \WP_Query(
 			[
 				'post_type'              => 'attachment',
@@ -201,7 +203,7 @@ final class ImageConverterAjax {
 				'orderby'                => 'ID',
 				'order'                  => 'ASC',
 				'fields'                 => 'ids',
-				'no_found_rows'          => true,
+				'no_found_rows'          => false,
 				'update_post_meta_cache' => false,
 				'update_post_term_cache' => false,
 			]
@@ -212,6 +214,9 @@ final class ImageConverterAjax {
 			$ids[] = (int) $id;
 		}
 
-		return $ids;
+		return [
+			'ids'   => $ids,
+			'total' => (int) $query->found_posts,
+		];
 	}
 }

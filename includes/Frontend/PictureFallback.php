@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Menagerie\Frontend;
 
+use Menagerie\Delivery\AttachmentBridge;
 use Menagerie\Settings\Registry;
 use Menagerie\Upload\JpegCompanion;
 
@@ -22,7 +23,8 @@ if (! defined('ABSPATH')) {
 final class PictureFallback {
 	public function __construct(
 		private Registry $registry,
-		private JpegCompanion $companion
+		private JpegCompanion $companion,
+		private AttachmentBridge $bridge
 	) {
 	}
 
@@ -77,6 +79,10 @@ final class PictureFallback {
 		}
 
 		$info = $this->companion->get_info($attachment_id);
+		if ($info === null && $this->companion->attachment_is_modern_image($attachment_id)) {
+			$this->companion->ensure_from_attachment($attachment_id);
+			$info = $this->companion->get_info($attachment_id);
+		}
 		if ($info === null) {
 			return $html;
 		}
@@ -124,6 +130,19 @@ final class PictureFallback {
 		}
 
 		$jpeg_srcset = $this->companion->get_fallback_srcset($attachment_id, $size);
+		$settings_now = $this->registry->get();
+		$companion_srcset_ok = $jpeg_srcset !== null && ! $this->jpeg_srcset_missing_files($jpeg_srcset['srcset']);
+		$companion_srcset_responsive = $companion_srcset_ok && $this->srcset_has_multiple_widths($jpeg_srcset['srcset']);
+		if (! $companion_srcset_ok || (! empty($settings_now['on_demand_generation']) && ! $companion_srcset_responsive)) {
+			$on_demand = $this->bridge->jpeg_srcset($attachment_id, $size);
+			if ($on_demand !== null) {
+				$jpeg_srcset = $on_demand;
+				$on_demand_src = $this->bridge->jpeg_url_for_size($attachment_id, $size);
+				if (is_string($on_demand_src) && $on_demand_src !== '') {
+					$fallback_src = $on_demand_src;
+				}
+			}
+		}
 
 		/*
 		 * Mutate the original <img> so data-*, aria-*, title, and Interactivity API
@@ -171,5 +190,28 @@ final class PictureFallback {
 			return $candidate;
 		}
 		return 'full';
+	}
+
+	private function srcset_has_multiple_widths(string $srcset): bool {
+		return preg_match_all('/\s\d+w\b/', $srcset) >= 2;
+	}
+
+	private function jpeg_srcset_missing_files(string $srcset): bool {
+		$uploads = wp_get_upload_dir();
+		if (! empty($uploads['error']) || empty($uploads['baseurl']) || empty($uploads['basedir'])) {
+			return false;
+		}
+		foreach (explode(',', $srcset) as $candidate) {
+			$url = preg_split('/\s+/', trim($candidate))[0] ?? '';
+			if (! is_string($url) || $url === '' || ! str_starts_with($url, trailingslashit((string) $uploads['baseurl']))) {
+				continue;
+			}
+			$rel  = ltrim(substr($url, strlen(untrailingslashit((string) $uploads['baseurl']))), '/');
+			$file = path_join((string) $uploads['basedir'], rawurldecode($rel));
+			if (! is_readable($file)) {
+				return true;
+			}
+		}
+		return false;
 	}
 }
