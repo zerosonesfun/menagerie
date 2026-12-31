@@ -503,7 +503,7 @@ msgstr "Menagerie 工具"
 
 #: includes/Admin/ToolsPage.php:79
 #: includes/Admin/ToolsPage.php:122
-msgid "Thumbnail cleanup"
+msgid "Thumbnail Cleanup"
 msgstr "缩略图清理"
 
 #: includes/Admin/ToolsPage.php:123
@@ -712,7 +712,7 @@ msgid "Already in the target format."
 msgstr "已是目标格式。"
 
 #: includes/Upload/LibraryConverter.php:117
-#: includes/Upload/ThumbnailCleanup.php:48
+#: includes/Upload/ThumbnailCleanup.php:65
 msgid "File is missing or unreadable."
 msgstr "文件缺失或不可读。"
 
@@ -736,35 +736,35 @@ msgstr "已经足够小；未作更改。"
 msgid "Could not regenerate image sizes."
 msgstr "无法重新生成图片尺寸。"
 
-#: includes/Upload/ThumbnailCleanup.php:33
+#: includes/Upload/ThumbnailCleanup.php:42
 msgid "On-demand image generation must be on before thumbnails can be cleaned up."
 msgstr "清理缩略图之前必须开启按需图片生成。"
 
-#: includes/Upload/ThumbnailCleanup.php:40
+#: includes/Upload/ThumbnailCleanup.php:49
 msgid "Not an image attachment."
 msgstr "不是图片附件。"
 
-#: includes/Upload/ThumbnailCleanup.php:56
-msgid "Uploads folder is not available."
-msgstr "上传文件夹不可用。"
-
-#: includes/Upload/ThumbnailCleanup.php:64
-msgid "Attachment file is outside the uploads folder."
-msgstr "附件文件位于上传文件夹之外。"
-
-#: includes/Upload/ThumbnailCleanup.php:79
+#: includes/Upload/ThumbnailCleanup.php:57
 msgid "GIF and SVG files are left alone."
 msgstr "GIF 和 SVG 文件保持不变。"
 
-#: includes/Upload/ThumbnailCleanup.php:126
+#: includes/Upload/ThumbnailCleanup.php:73
+msgid "Uploads folder is not available."
+msgstr "上传文件夹不可用。"
+
+#: includes/Upload/ThumbnailCleanup.php:81
+msgid "Attachment file is outside the uploads folder."
+msgstr "附件文件位于上传文件夹之外。"
+
+#: includes/Upload/ThumbnailCleanup.php:133
 msgid "Some thumbnail files could not be deleted."
 msgstr "部分缩略图文件无法删除。"
 
-#: includes/Upload/ThumbnailCleanup.php:139
+#: includes/Upload/ThumbnailCleanup.php:150
 msgid "No thumbnail files to remove."
 msgstr "没有可删除的缩略图文件。"
 
-#: includes/Upload/ThumbnailCleanup.php:145
+#: includes/Upload/ThumbnailCleanup.php:156
 msgid "Thumbnails removed."
 msgstr "缩略图已删除。"
 

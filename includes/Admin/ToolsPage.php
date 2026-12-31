@@ -76,7 +76,7 @@ final class ToolsPage {
 		echo '<h1>' . esc_html__('Menagerie', 'menagerie') . '</h1>';
 		echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__('Menagerie tools', 'menagerie') . '">';
 		$this->render_tab_link(self::TAB_CONVERTER, __('Image Converter', 'menagerie'), $tab);
-		$this->render_tab_link(self::TAB_CLEANUP, __('Thumbnail cleanup', 'menagerie'), $tab);
+		$this->render_tab_link(self::TAB_CLEANUP, __('Thumbnail Cleanup', 'menagerie'), $tab);
 		echo '</nav>';
 
 		if ($tab === self::TAB_CLEANUP) {
@@ -119,7 +119,7 @@ final class ToolsPage {
 		$on_demand    = $this->registry->on_demand_enabled();
 
 		echo '<div class="menagerie-cleanup-wrap">';
-		echo '<h2>' . esc_html__('Thumbnail cleanup', 'menagerie') . '</h2>';
+		echo '<h2>' . esc_html__('Thumbnail Cleanup', 'menagerie') . '</h2>';
 		echo '<p class="description">' . esc_html__(
 			'Delete WordPress thumbnail files already in the Media Library. Originals, attachment posts, and full JPEG companions stay. After this, Menagerie creates sizes on demand and stores them in the cache.',
 			'menagerie'

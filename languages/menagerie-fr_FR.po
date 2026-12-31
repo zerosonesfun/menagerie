@@ -503,7 +503,7 @@ msgstr "Outils Menagerie"
 
 #: includes/Admin/ToolsPage.php:79
 #: includes/Admin/ToolsPage.php:122
-msgid "Thumbnail cleanup"
+msgid "Thumbnail Cleanup"
 msgstr "Nettoyage des miniatures"
 
 #: includes/Admin/ToolsPage.php:123
@@ -712,7 +712,7 @@ msgid "Already in the target format."
 msgstr "Déjà au format cible."
 
 #: includes/Upload/LibraryConverter.php:117
-#: includes/Upload/ThumbnailCleanup.php:48
+#: includes/Upload/ThumbnailCleanup.php:65
 msgid "File is missing or unreadable."
 msgstr "Le fichier est manquant ou illisible."
 
@@ -736,35 +736,35 @@ msgstr "Déjà assez petit ; laissé inchangé."
 msgid "Could not regenerate image sizes."
 msgstr "Impossible de régénérer les tailles d’image."
 
-#: includes/Upload/ThumbnailCleanup.php:33
+#: includes/Upload/ThumbnailCleanup.php:42
 msgid "On-demand image generation must be on before thumbnails can be cleaned up."
 msgstr "La génération d’images à la demande doit être activée avant de pouvoir nettoyer les miniatures."
 
-#: includes/Upload/ThumbnailCleanup.php:40
+#: includes/Upload/ThumbnailCleanup.php:49
 msgid "Not an image attachment."
 msgstr "Ce n’est pas une pièce jointe image."
 
-#: includes/Upload/ThumbnailCleanup.php:56
-msgid "Uploads folder is not available."
-msgstr "Le dossier des téléversements n’est pas disponible."
-
-#: includes/Upload/ThumbnailCleanup.php:64
-msgid "Attachment file is outside the uploads folder."
-msgstr "Le fichier de la pièce jointe se trouve hors du dossier des téléversements."
-
-#: includes/Upload/ThumbnailCleanup.php:79
+#: includes/Upload/ThumbnailCleanup.php:57
 msgid "GIF and SVG files are left alone."
 msgstr "Les fichiers GIF et SVG restent inchangés."
 
-#: includes/Upload/ThumbnailCleanup.php:126
+#: includes/Upload/ThumbnailCleanup.php:73
+msgid "Uploads folder is not available."
+msgstr "Le dossier des téléversements n’est pas disponible."
+
+#: includes/Upload/ThumbnailCleanup.php:81
+msgid "Attachment file is outside the uploads folder."
+msgstr "Le fichier de la pièce jointe se trouve hors du dossier des téléversements."
+
+#: includes/Upload/ThumbnailCleanup.php:133
 msgid "Some thumbnail files could not be deleted."
 msgstr "Certains fichiers de miniatures n’ont pas pu être supprimés."
 
-#: includes/Upload/ThumbnailCleanup.php:139
+#: includes/Upload/ThumbnailCleanup.php:150
 msgid "No thumbnail files to remove."
 msgstr "Aucun fichier de miniature à supprimer."
 
-#: includes/Upload/ThumbnailCleanup.php:145
+#: includes/Upload/ThumbnailCleanup.php:156
 msgid "Thumbnails removed."
 msgstr "Miniatures supprimées."
 

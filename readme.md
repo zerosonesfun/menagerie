@@ -43,7 +43,7 @@ You also get upload toasts, **Tools > Menagerie**, a **View metadata** action in
 3. Leave the defaults on, or change upload format, fallbacks, cache limits, and the GPS setting.
 4. Upload images as usual.
 
-To convert images already in the Media Library, use **Tools > Menagerie > Image Converter**. To remove existing WordPress thumbnail files so later visits can rebuild those sizes in the Menagerie cache, use **Tools > Menagerie > Thumbnail cleanup**.
+To convert images already in the Media Library, use **Tools > Menagerie > Image Converter**. To remove existing WordPress thumbnail files so later visits can rebuild those sizes in the Menagerie cache, use **Tools > Menagerie > Thumbnail Cleanup**.
 
 ## FAQ
 
@@ -53,11 +53,11 @@ Menagerie covers conversion, on-demand resizing, responsive delivery, JPEG fallb
 
 ### Will this break images that are already on my site?
 
-No. Existing originals stay where they are. Thumbnail files already on disk keep working until you run **Thumbnail cleanup**. Menagerie creates a new copy when a requested size file is missing. Clearing the cache never deletes Media Library files.
+No. Existing originals stay where they are. Thumbnail files already on disk keep working until you run **Thumbnail Cleanup**. Menagerie creates a new copy when a requested size file is missing. Clearing the cache never deletes Media Library files.
 
 ### Does Menagerie delete my original uploads?
 
-Originals and full JPEG companions stay in place. Cache cleanup only removes generated copies in `uploads/menagerie-cache/`. **Thumbnail cleanup** is a separate admin action. It deletes WordPress intermediate size files and sized JPEG companions, and it does not delete originals, attachment posts, or the full JPEG companion. The exception for GPS is a new upload that still cannot be verified clean after GPS removal. That file is moved out of the public uploads path so location data is not served.
+Originals and full JPEG companions stay in place. Cache cleanup only removes generated copies in `uploads/menagerie-cache/`. **Thumbnail Cleanup** is a separate admin action. It deletes WordPress intermediate size files and sized JPEG companions, and it does not delete originals, attachment posts, or the full JPEG companion. The exception for GPS is a new upload that still cannot be verified clean after GPS removal. That file is moved out of the public uploads path so location data is not served.
 
 ### Why skip WordPress thumbnails?
 
@@ -77,7 +77,7 @@ Use **Tools > Menagerie > Image Converter**. Pick a format and run the batch. Qu
 
 ### How do I remove old WordPress thumbnails?
 
-Use **Tools > Menagerie > Thumbnail cleanup**. Turn on **On-demand image generation** first. Cleanup deletes existing size files and sized JPEG companions, then later page views generate those sizes into `uploads/menagerie-cache/`. Originals stay. Direct links to old thumbnail URLs can 404 after cleanup, including CSS or hotlinked `-300x200.jpg` files, until a page Menagerie can rewrite requests that size again. Cleanup is an explicit admin action. It does not run on plugin update.
+Use **Tools > Menagerie > Thumbnail Cleanup**. Turn on **On-demand image generation** first. Cleanup deletes existing size files and sized JPEG companions, then later page views generate those sizes into `uploads/menagerie-cache/`. Originals stay. Direct links to old thumbnail URLs can 404 after cleanup, including CSS or hotlinked `-300x200.jpg` files, until a page Menagerie can rewrite requests that size again. Cleanup is an explicit admin action. It does not run on plugin update.
 
 ### Are GIFs and SVGs converted?
 
@@ -111,8 +111,8 @@ Menagerie generates one requested size at a time, stores it in the cache, and cl
 
 ### 3.2.1
 
-- Tools menu is now **Menagerie**, with **Image Converter** and **Thumbnail cleanup** tabs. Old **Tools > Image Converter** links redirect to the converter tab.
-- Thumbnail cleanup deletes existing WordPress size files, leftover `-WxH` files, and sized JPEG companions, then clears size metadata so on-demand delivery can rebuild those sizes in the cache. Originals, scaled backups, and full JPEG companions stay.
+- Tools menu is now **Menagerie**, with **Image Converter** and **Thumbnail Cleanup** tabs. Old **Tools > Image Converter** links redirect to the converter tab.
+- Thumbnail Cleanup deletes existing WordPress size files, leftover `-WxH` files, and sized JPEG companions, then clears size metadata so on-demand delivery can rebuild those sizes in the cache. Originals, scaled backups, and full JPEG companions stay.
 - Cleanup is batched, requires confirmation, and refuses to run when on-demand image generation is off.
 - Media Library metadata is shown as text, so field names and values cannot inject HTML.
 

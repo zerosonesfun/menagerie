@@ -503,7 +503,7 @@ msgstr "Herramientas de Menagerie"
 
 #: includes/Admin/ToolsPage.php:79
 #: includes/Admin/ToolsPage.php:122
-msgid "Thumbnail cleanup"
+msgid "Thumbnail Cleanup"
 msgstr "Limpieza de miniaturas"
 
 #: includes/Admin/ToolsPage.php:123
@@ -712,7 +712,7 @@ msgid "Already in the target format."
 msgstr "Ya está en el formato de destino."
 
 #: includes/Upload/LibraryConverter.php:117
-#: includes/Upload/ThumbnailCleanup.php:48
+#: includes/Upload/ThumbnailCleanup.php:65
 msgid "File is missing or unreadable."
 msgstr "El archivo falta o no se puede leer."
 
@@ -736,35 +736,35 @@ msgstr "Ya es suficientemente pequeño; se dejó sin cambios."
 msgid "Could not regenerate image sizes."
 msgstr "No se pudieron regenerar los tamaños de imagen."
 
-#: includes/Upload/ThumbnailCleanup.php:33
+#: includes/Upload/ThumbnailCleanup.php:42
 msgid "On-demand image generation must be on before thumbnails can be cleaned up."
 msgstr "La generación de imágenes bajo demanda debe estar activa antes de limpiar las miniaturas."
 
-#: includes/Upload/ThumbnailCleanup.php:40
+#: includes/Upload/ThumbnailCleanup.php:49
 msgid "Not an image attachment."
 msgstr "No es un adjunto de imagen."
 
-#: includes/Upload/ThumbnailCleanup.php:56
-msgid "Uploads folder is not available."
-msgstr "La carpeta de subidas no está disponible."
-
-#: includes/Upload/ThumbnailCleanup.php:64
-msgid "Attachment file is outside the uploads folder."
-msgstr "El archivo del adjunto está fuera de la carpeta de subidas."
-
-#: includes/Upload/ThumbnailCleanup.php:79
+#: includes/Upload/ThumbnailCleanup.php:57
 msgid "GIF and SVG files are left alone."
 msgstr "Los archivos GIF y SVG no se modifican."
 
-#: includes/Upload/ThumbnailCleanup.php:126
+#: includes/Upload/ThumbnailCleanup.php:73
+msgid "Uploads folder is not available."
+msgstr "La carpeta de subidas no está disponible."
+
+#: includes/Upload/ThumbnailCleanup.php:81
+msgid "Attachment file is outside the uploads folder."
+msgstr "El archivo del adjunto está fuera de la carpeta de subidas."
+
+#: includes/Upload/ThumbnailCleanup.php:133
 msgid "Some thumbnail files could not be deleted."
 msgstr "No se pudieron eliminar algunos archivos de miniaturas."
 
-#: includes/Upload/ThumbnailCleanup.php:139
+#: includes/Upload/ThumbnailCleanup.php:150
 msgid "No thumbnail files to remove."
 msgstr "No hay archivos de miniaturas que eliminar."
 
-#: includes/Upload/ThumbnailCleanup.php:145
+#: includes/Upload/ThumbnailCleanup.php:156
 msgid "Thumbnails removed."
 msgstr "Miniaturas eliminadas."
 

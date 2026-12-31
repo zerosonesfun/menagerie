@@ -1724,7 +1724,7 @@ add(
 	ja="Menagerie ツール",
 )
 add(
-	"Thumbnail cleanup",
+	"Thumbnail Cleanup",
 	es_ES="Limpieza de miniaturas",
 	fr_FR="Nettoyage des miniatures",
 	de_DE="Miniaturansichten bereinigen",
